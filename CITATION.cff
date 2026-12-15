@@ -1,30 +1,25 @@
-# Citation metadata for the archived release.
-# TODO before release: replace the placeholder author entries with the final
-# author list from manuscript/05_title_page.md, and add the GitHub repository URL.
 cff-version: 1.2.0
 message: "If you use this code or these derived tables, please cite the article and the archived release."
 title: "Rank correlation above threshold does not certify an annotated compartment: analysis code and frozen tables"
 type: software
+authors:
+  - family-names: "Lu"
+    given-names: "Xiutao"
+    affiliation: "The University of Hong Kong"
 version: "1.0.0"
 date-released: "2026-12-15"
 license: MIT
+repository-code: "https://github.com/yitaoyitaoyitao/xfer-diagnosis"
 keywords:
   - single-cell
   - cell-type annotation
   - reproducibility
   - reporting standard
   - rank correlation
-authors:
-  - family-names: "Author1"
-    given-names: "Given"
-  - family-names: "Author2"
-    given-names: "Given"
 preferred-citation:
   type: article
   title: "A rank correlation above threshold does not certify that an annotated compartment is fit for quantitative use"
   year: 2026
   authors:
-    - family-names: "Author1"
-      given-names: "Given"
-    - family-names: "Author2"
-      given-names: "Given"
+    - family-names: "Lu"
+      given-names: "Xiutao"
