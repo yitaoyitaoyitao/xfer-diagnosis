@@ -30,11 +30,9 @@ All datasets analysed are public and are cited in Methods 4.1 with their accessi
 `GSE198732`). No new data were generated.
 
 Derived tables supporting every number in the text are provided as Additional files 1–5 (Methods 5.1).
-The analysis code is plain Python; the repository URL is ⟨待填：仓库地址⟩.
-
-> ⚠ **投稿前必须落地**：Genome Biology 要求代码可获取。当前稿件写的是「listed in the repository README」，
-> 但仓库尚未建立。需在投稿前把 `code/` 与 `results/` 推到公开仓库（GitHub + Zenodo 归档取 DOI），
-> 并把 DOI 填进 Methods 5 与本节。
+The analysis code is plain Python and is openly available at https://github.com/yitaoyitaoyitao/xfer-diagnosis, archived at Zenodo (DOI:
+10.5281/zenodo.25238311; concept DOI for all versions: 10.5281/zenodo.25238310). Raw input data (~43 GB) and intermediate `.h5ad`
+files are not redistributed; download links and checksums are given in the repository README.
 
 ## Competing interests
 
@@ -93,7 +91,7 @@ The analysis code is plain Python; the repository URL is ⟨待填：仓库地�
 - [ ] 通讯作者 ORCID 已提供
 - [ ] 全体作者已批准投稿（Cover letter 需声明）
 - [ ] 内容未在他处发表或投稿（Cover letter 需声明）
-- [ ] 数据可得性声明已写（本节已写，仓库 DOI 待补）
+- [x] 数据可得性声明已写（本节已写，仓库 DOI 已补）
 - [ ] 图件 alt text 已提供（Genome Biology 要求在图注下方以 `Alt text:` 开头）
 - [ ] 图片分辨率 ≥ 300 dpi（现有 PDF 为 fonttype 42 矢量，PNG 为 300 dpi，符合）
 - [ ] 参考文献格式符合期刊要求（现为 Vancouver 风格，投稿系统会要求 Oxford SCIMED 或 BMC 风格，需二次格式化）

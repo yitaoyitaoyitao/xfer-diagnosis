@@ -136,8 +136,8 @@ files (Additional files 1–3). The analysis scripts are plain Python, are liste
 in the repository README, and regenerate every table from the raw cohort files with fixed seeds. Every
 number quoted in the text is bound to a value in a results table by an executable check that fails if the
 two disagree, and the md5 of every results table is recorded, so that a table changed without a
-corresponding change in the text is detected rather than discussed. The repository URL will be given at
-submission.
+corresponding change in the text is detected rather than discussed. The repository is openly available
+at https://github.com/yitaoyitaoyitao/xfer-diagnosis and archived at Zenodo (DOI: 10.5281/zenodo.25238311; concept DOI for all versions: 10.5281/zenodo.25238310).
 
 ## 5.1　Additional files
 
