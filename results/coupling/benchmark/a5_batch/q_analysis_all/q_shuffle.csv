@@ -1,0 +1,15 @@
+﻿dataset,rule,n_donors,n_perm,rho_obs,perm_med,perm_p025,perm_p975,obs_minus_perm_med,verdict
+01ff5cf0,ruleA,15,1000,0.4679,0.55,0.3321,0.8146,-0.0821,no_effect
+01ff5cf0,ruleB,13,1000,0.6978,0.7582,0.4669,0.967,-0.0604,no_effect
+01ff5cf0,ruleC,14,1000,0.5604,0.6923,0.3845,0.9386,-0.1319,no_effect
+01ff5cf0,markerCOL1A1,15,1000,0.0393,0.0607,-0.125,0.225,-0.0214,no_effect
+01ff5cf0,markerPDGFRA,15,1000,0.8571,0.8607,0.8143,0.9464,-0.0036,no_effect
+05a8c945,ruleA,284,1000,0.9829,0.9486,0.9256,0.9648,0.0343,alignment_protects
+05a8c945,ruleB,265,1000,0.9436,0.8963,0.8606,0.9268,0.0474,alignment_protects
+05a8c945,ruleC,260,1000,0.9566,0.9198,0.8909,0.944,0.0367,alignment_protects
+05a8c945,markerCOL1A1,281,1000,0.9725,0.9487,0.9329,0.9605,0.0238,alignment_protects
+05a8c945,markerPDGFRA,244,1000,0.9194,0.8966,0.8708,0.9167,0.0227,alignment_protects
+31f657dc,ruleA,12,1000,0.8462,0.8252,0.6643,0.9441,0.021,no_effect
+31f657dc,ruleB,10,1000,0.9394,0.8788,0.4667,0.9758,0.0606,no_effect
+31f657dc,ruleC,12,1000,0.9091,0.8671,0.8252,0.9301,0.042,no_effect
+31f657dc,markerCOL1A1,12,1000,0.7566,0.7203,0.4406,0.8742,0.0363,no_effect

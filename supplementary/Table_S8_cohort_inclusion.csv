@@ -1,0 +1,7 @@
+﻿cohort,organ,condition,source,screened_samples,retained_donors,excluded,exclusion_reason,target_cells_median,target_cells_min,target_cells_max,frozen_refs
+05a8c945,colon,tumour,CELLxGENE,588,285,303,"author-annotated target-lineage cells < 20, or other cells < 100 (Methods 4.1; a5_gate.py MIN_FIB / MIN_NONFIB)",250,20,8506,"F123, F125"
+CZI_TNBC101,breast,tumour (TNBC),CELLxGENE,29,29,0,-,222,55,2741,F168
+GSE198732,breast,normal (reduction mammoplasty),GEO,26,26,0,-,325.5,48,3318,F167
+GSE176078,breast,tumour,GEO,26,23,3,"author-annotated fibroblasts < 20 (8, 15 and 13); drawn as open symbols in Figs. 1b, 2b",185,23,1292,"F169, F170, F171"
+01ff5cf0,lung,tumour-adjacent normal,CELLxGENE,18,15,3,"author-annotated target-lineage cells < 20, or other cells < 100 (Methods 4.1; a5_gate.py MIN_FIB / MIN_NONFIB)",128,33,547,F121
+31f657dc,pancreas,fetal normal,CELLxGENE,20,12,8,"author-annotated target-lineage cells < 20, or other cells < 100 (Methods 4.1; a5_gate.py MIN_FIB / MIN_NONFIB)",87,21,811,"F122, F124"

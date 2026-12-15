@@ -1,0 +1,13 @@
+# Large inputs and intermediates: not tracked in this repository
+raw/
+*.h5ad
+*.h5
+output/
+
+# Python / OS noise
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

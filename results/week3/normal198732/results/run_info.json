@@ -1,0 +1,22 @@
+{
+  "script": "21_process_198732.py",
+  "dataset": "GSE198732",
+  "source_tissue": "healthy breast, reduction mammoplasty (28 donors)",
+  "cells_used": "Sort == Live_singlet only (unsorted live singlet gate)",
+  "seed": 0,
+  "params": {
+    "min_cells": 300,
+    "min_genes": 200,
+    "max_pct_mt": 20.0,
+    "min_fib": 30,
+    "target_sum": 10000.0,
+    "sfrp4_thr_lognorm": [
+      1.0,
+      2.0
+    ]
+  },
+  "endpoint_definition": "sfrp4_frac1_fibA = fraction of ruleA fibroblasts with log1p(CP10K) SFRP4 >= 1.0",
+  "n_donors_in": 28,
+  "n_ok": 26,
+  "elapsed_s": 11.7
+}

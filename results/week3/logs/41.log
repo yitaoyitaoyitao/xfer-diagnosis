@@ -1,0 +1,37 @@
+读取元数据与 raw counts ...
+  矩阵 427,823 x 32,354，组装 CSR（raw counts, float32）...
+含 fibroblast 的供者 29 例（101 例中）：[np.str_('P101'), np.str_('P14'), np.str_('P15'), np.str_('P25'), np.str_('P40'), np.str_('P43'), np.str_('P44'), np.str_('P45')]...
+[1/29] P101 cells=14350 fib=55 CAFs=45 frac1=0.327 (ruleA 0.080) prec=0.21 rec=1.00 2s
+[2/29] P14 cells=1845 fib=103 CAFs=103 frac1=0.078 (ruleA 0.034) prec=0.37 rec=0.84 0s
+[3/29] P15 cells=1069 fib=519 CAFs=2 frac1=0.091 (ruleA 0.091) prec=1.00 rec=1.00 0s
+[4/29] P25 cells=1780 fib=56 CAFs=56 frac1=0.464 (ruleA 0.371) prec=0.80 rec=1.00 1s
+[5/29] P40 cells=4209 fib=165 CAFs=5 frac1=0.224 (ruleA 0.116) prec=0.50 rec=1.00 1s
+[6/29] P43 cells=5314 fib=88 CAFs=87 frac1=0.170 (ruleA 0.101) prec=0.59 rec=1.00 1s
+[7/29] P44 cells=2867 fib=98 CAFs=26 frac1=0.827 (ruleA 0.743) prec=0.90 rec=1.00 1s
+[8/29] P45 cells=8185 fib=145 CAFs=138 frac1=0.483 (ruleA 0.305) prec=0.62 rec=1.00 1s
+[9/29] P59 cells=4891 fib=725 CAFs=10 frac1=0.084 (ruleA 0.079) prec=0.75 rec=1.00 1s
+[10/29] P6 cells=2076 fib=76 CAFs=75 frac1=0.487 (ruleA 0.252) prec=0.52 rec=1.00 0s
+[11/29] P60 cells=5947 fib=336 CAFs=322 frac1=0.182 (ruleA 0.087) prec=0.47 rec=1.00 1s
+[12/29] P61 cells=4966 fib=355 CAFs=5 frac1=0.110 (ruleA 0.084) prec=0.76 rec=0.99 1s
+[13/29] P62 cells=3209 fib=717 CAFs=713 frac1=0.614 (ruleA 0.573) prec=0.93 rec=1.00 1s
+[14/29] P63 cells=5304 fib=2219 CAFs=2219 frac1=0.369 (ruleA 0.367) prec=0.99 rec=1.00 1s
+[15/29] P65 cells=3022 fib=177 CAFs=85 frac1=0.333 (ruleA 0.279) prec=0.82 rec=1.00 1s
+[16/29] P66 cells=5499 fib=151 CAFs=2 frac1=0.046 (ruleA 0.023) prec=0.49 rec=0.99 1s
+[17/29] P70 cells=5298 fib=346 CAFs=120 frac1=0.564 (ruleA 0.273) prec=0.48 rec=1.00 1s
+[18/29] P71 cells=3356 fib=412 CAFs=4 frac1=0.046 (ruleA 0.043) prec=0.88 rec=1.00 0s
+[19/29] P72 cells=2261 fib=844 CAFs=780 frac1=0.688 (ruleA 0.656) prec=0.95 rec=1.00 1s
+[20/29] P73 cells=3502 fib=67 CAFs=59 frac1=0.806 (ruleA 0.495) prec=0.61 rec=1.00 0s
+[21/29] P74 cells=8891 fib=74 CAFs=4 frac1=0.865 (ruleA 0.428) prec=0.49 rec=1.00 1s
+[22/29] P79 cells=5761 fib=2741 CAFs=64 frac1=0.073 (ruleA 0.067) prec=0.89 rec=1.00 1s
+[23/29] P80 cells=5063 fib=447 CAFs=1 frac1=0.049 (ruleA 0.048) prec=0.79 rec=1.00 1s
+[24/29] P81 cells=2294 fib=307 CAFs=215 frac1=0.450 (ruleA 0.422) prec=0.94 rec=1.00 1s
+[25/29] P85 cells=6835 fib=67 CAFs=12 frac1=0.075 (ruleA 0.018) prec=0.24 rec=1.00 1s
+[26/29] P86 cells=6415 fib=607 CAFs=413 frac1=0.437 (ruleA 0.344) prec=0.78 rec=1.00 1s
+[27/29] P87 cells=6992 fib=222 CAFs=10 frac1=0.910 (ruleA 0.486) prec=0.52 rec=1.00 1s
+[28/29] P90 cells=6032 fib=186 CAFs=6 frac1=0.247 (ruleA 0.095) prec=0.35 rec=1.00 1s
+[29/29] P97 cells=4476 fib=1461 CAFs=2 frac1=0.029 (ruleA 0.029) prec=0.94 rec=1.00 1s
+/home/xiutao/exDrive/smb_share/PaperA_manual_check/code/week3_upstream/41_process_tnbc101.py:254: FutureWarning: `__version__` is deprecated, use `importlib.metadata.version('scanpy')` instead
+  "software": {"python": sys.version.split()[0], "scanpy": sc.__version__,
+
+完成 29 例，失败 0 例，用时 59.5s
+写出 results/week3/tnbc101/results_tnbc101/per_donor_metrics.csv

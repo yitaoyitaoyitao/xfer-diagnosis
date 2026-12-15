@@ -1,0 +1,13 @@
+{
+  "script": "12_author_annot.py",
+  "time": "2026-12-15 13:56:11",
+  "seed": 0,
+  "annotation": "author celltype_major == CAFs",
+  "qc": {
+    "min_genes": 200,
+    "max_mt": 20.0,
+    "min_caf": 5
+  },
+  "sfrp4_pos_threshold_lognorm": 1.0,
+  "note": "指标定义与 02 相同，仅注释来源改为作者标注"
+}

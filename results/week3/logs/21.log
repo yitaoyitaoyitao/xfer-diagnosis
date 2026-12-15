@@ -1,0 +1,30 @@
+从 week3 导入 COMPARTMENT=['fib', 'immune', 'endo', 'epi'] 基因数=32738
+[1/28] RM142 cells=1241 fibA=107(0.09) authFib=64 frac1_fibA=0.121 frac1_fibAuth=0.172 agree=0.50
+[2/28] RM166 cells=456 fibA=89(0.20) authFib=120 frac1_fibA=0.169 frac1_fibAuth=0.150 agree=0.71
+[3/28] RM169 cells=471 fibA=101(0.21) authFib=105 frac1_fibA=0.059 frac1_fibAuth=0.048 agree=0.50
+[4/28] RM172 失败：QC 后细胞数不足（110 < 300）
+[5/28] RM176 失败：QC 后细胞数不足（171 < 300）
+[6/28] RM181 cells=1110 fibA=419(0.38) authFib=730 frac1_fibA=0.017 frac1_fibAuth=0.014 agree=0.55
+[7/28] RM183 cells=476 fibA=101(0.21) authFib=130 frac1_fibA=0.050 frac1_fibAuth=0.031 agree=0.63
+[8/28] RM192 cells=839 fibA=54(0.06) authFib=48 frac1_fibA=0.222 frac1_fibAuth=0.271 agree=0.62
+[9/28] RM193 cells=647 fibA=169(0.26) authFib=230 frac1_fibA=0.083 frac1_fibAuth=0.061 agree=0.61
+[10/28] RM198 cells=2563 fibA=614(0.24) authFib=1064 frac1_fibA=0.078 frac1_fibAuth=0.051 agree=0.56
+[11/28] RM203 cells=1033 fibA=273(0.26) authFib=350 frac1_fibA=0.212 frac1_fibAuth=0.174 agree=0.74
+[12/28] RM216 cells=617 fibA=163(0.26) authFib=166 frac1_fibA=0.098 frac1_fibAuth=0.096 agree=0.85
+[13/28] RM222 cells=812 fibA=120(0.15) authFib=105 frac1_fibA=0.033 frac1_fibAuth=0.038 agree=0.70
+[14/28] RM231 cells=1346 fibA=460(0.34) authFib=566 frac1_fibA=0.030 frac1_fibAuth=0.028 agree=0.73
+[15/28] RM234 cells=2134 fibA=135(0.06) authFib=135 frac1_fibA=0.030 frac1_fibAuth=0.030 agree=0.70
+[16/28] RM248 cells=2012 fibA=458(0.23) authFib=460 frac1_fibA=0.105 frac1_fibAuth=0.109 agree=0.94
+[17/28] RM249 cells=1598 fibA=100(0.06) authFib=74 frac1_fibA=0.120 frac1_fibAuth=0.176 agree=0.66
+[18/28] RM253 cells=664 fibA=155(0.23) authFib=262 frac1_fibA=0.226 frac1_fibAuth=0.141 agree=0.56
+[19/28] RM261 cells=731 fibA=191(0.26) authFib=330 frac1_fibA=0.173 frac1_fibAuth=0.112 agree=0.55
+[20/28] RM263 cells=4203 fibA=943(0.22) authFib=806 frac1_fibA=0.076 frac1_fibAuth=0.078 agree=0.81
+[21/28] RM264 cells=4080 fibA=816(0.20) authFib=2294 frac1_fibA=0.105 frac1_fibAuth=0.047 agree=0.34
+[22/28] RM272 cells=6035 fibA=2336(0.39) authFib=3318 frac1_fibA=0.175 frac1_fibAuth=0.164 agree=0.67
+[23/28] RM273 cells=2525 fibA=412(0.16) authFib=497 frac1_fibA=0.073 frac1_fibAuth=0.060 agree=0.77
+[24/28] RM274 cells=768 fibA=155(0.20) authFib=393 frac1_fibA=0.058 frac1_fibAuth=0.038 agree=0.38
+[25/28] RM278 cells=779 fibA=213(0.27) authFib=275 frac1_fibA=0.061 frac1_fibAuth=0.062 agree=0.72
+[26/28] RM282 cells=4961 fibA=919(0.19) authFib=1087 frac1_fibA=0.122 frac1_fibAuth=0.105 agree=0.69
+[27/28] RM288 cells=1423 fibA=328(0.23) authFib=563 frac1_fibA=0.189 frac1_fibAuth=0.115 agree=0.57
+[28/28] RM307 cells=738 fibA=251(0.34) authFib=321 frac1_fibA=0.064 frac1_fibAuth=0.047 agree=0.64
+完成：ok=26/28，耗时 12s

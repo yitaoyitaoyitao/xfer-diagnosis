@@ -1,0 +1,35 @@
+# Supplementary Table S8. Samples screened, donors retained and exclusions per cohort
+
+| Cohort | Organ | Condition | Source | Screened samples | Retained donors | Excluded | Exclusion reason | Target cells per retained donor, median (range) | Frozen refs |
+|---|---|---|---|---|---|---|---|---|---|
+| `05a8c945` | colon | tumour | CELLxGENE | 588 | 285 | 303 | author-annotated target-lineage cells < 20, or other cells < 100 (Methods 4.1; a5_gate.py MIN_FIB / MIN_NONFIB) | 250 (20–8506) | F123, F125 |
+| `CZI_TNBC101` | breast | tumour (TNBC) | CELLxGENE | 29 | 29 | 0 | - | 222 (55–2741) | F168 |
+| `GSE198732` | breast | normal (reduction mammoplasty) | GEO | 26 | 26 | 0 | - | 325.5 (48–3318) | F167 |
+| `GSE176078` | breast | tumour | GEO | 26 | 23 | 3 | author-annotated fibroblasts < 20 (8, 15 and 13); drawn as open symbols in Figs. 1b, 2b | 185 (23–1292) | F169, F170, F171 |
+| `01ff5cf0` | lung | tumour-adjacent normal | CELLxGENE | 18 | 15 | 3 | author-annotated target-lineage cells < 20, or other cells < 100 (Methods 4.1; a5_gate.py MIN_FIB / MIN_NONFIB) | 128 (33–547) | F121 |
+| `31f657dc` | pancreas | fetal normal | CELLxGENE | 20 | 12 | 8 | author-annotated target-lineage cells < 20, or other cells < 100 (Methods 4.1; a5_gate.py MIN_FIB / MIN_NONFIB) | 87 (21–811) | F122, F124 |
+| **Total** | | | | **707** | **390** | **317** | | | |
+
+**Notes.**
+
+1. Inclusion rule (Methods 4.1): a donor is retained when the authors' annotation contains at least 20 target-lineage cells (fibroblast, stellate, pericyte, mesenchymal or stromal) and at least 100 other cells; the other cells are kept because the misassigned population is the subject of the analysis.
+2. One sample per donor in all six cohorts; for the two GEO cohorts (`GSE176078`, `GSE198732`) a sample is one GSM sample.
+3. `GSE176078`: 26 sequenced samples from 26 donors, 23 retained. The 3 excluded samples have 8, 15 and 13 author-annotated fibroblasts and are drawn as open symbols in Figs. 1b and 2b. Cohort-level statistics use the 23 retained donors (rho 0.935 [F01], pooled precision 0.628 [F47]); using all 26 sequenced samples gives rho 0.867 [F170] and pooled precision 0.573 [F171].
+4. The per-donor table (Additional file 1, Table S1; 704 rows) contains the 314 screened but excluded donors of the three CELLxGENE cohorts plus the 390 retained donors; the 3 excluded `GSE176078` samples never enter it, hence 704 = 707 − 3.
+5. `GSE161529` (40 samples: 13 normal, 8 TNBC, 19 ER+) is not part of the six-cohort matrix. It is a week-3 reference cohort used only for cross-cohort checks and is listed here for completeness; it is not included in the totals above.
+
+---
+
+## 中文对照（内部核对）
+
+| 队列 | 器官 | 条件 | 来源 | 测序样本数 | 纳入供者数 | 剔除数 | 剔除理由 | 保留供者目标细胞中位（范围） |
+|---|---|---|---|---|---|---|---|---|
+| `05a8c945` | colon | tumour | CELLxGENE | 588 | 285 | 303 | 作者注释目标谱系细胞 <20 或其余细胞 <100（Methods 4.1） | 250（20–8506） |
+| `CZI_TNBC101` | breast | tumour (TNBC) | CELLxGENE | 29 | 29 | 0 | - | 222（55–2741） |
+| `GSE198732` | breast | normal (reduction mammoplasty) | GEO | 26 | 26 | 0 | - | 325.5（48–3318） |
+| `GSE176078` | breast | tumour | GEO | 26 | 23 | 3 | 作者注释成纤维细胞 <20（8、15、13）；图 1b、2b 空心点 | 185（23–1292） |
+| `01ff5cf0` | lung | tumour-adjacent normal | CELLxGENE | 18 | 15 | 3 | 作者注释目标谱系细胞 <20 或其余细胞 <100（Methods 4.1） | 128（33–547） |
+| `31f657dc` | pancreas | fetal normal | CELLxGENE | 20 | 12 | 8 | 作者注释目标谱系细胞 <20 或其余细胞 <100（Methods 4.1） | 87（21–811） |
+| **合计** | | | | **707** | **390** | **317** | | |
+
+注：`GSE161529`（40 例：13 正常、8 TNBC、19 ER+）是 week-3 参照队列，只用于跨队列核对，不并入六队列主矩阵，也不计入合计。

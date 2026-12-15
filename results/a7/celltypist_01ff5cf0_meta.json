@@ -1,0 +1,13 @@
+{
+  "generated": "2026-12-15T08:50:30",
+  "dataset": "01ff5cf0",
+  "models": [
+    "Human_Lung_Atlas",
+    "Immune_All_Low"
+  ],
+  "celltypist": "1.7.1",
+  "python": "3.10.22",
+  "scanpy": "1.10.4",
+  "n_rows": 18,
+  "elapsed_sec": 324.5
+}

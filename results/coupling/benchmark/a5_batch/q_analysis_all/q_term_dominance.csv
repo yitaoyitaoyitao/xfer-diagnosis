@@ -1,0 +1,16 @@
+﻿dataset,rule,n_donors,rho_obs,rho_sel_only,rho_mix_only,dist_sel,dist_mix,reconstructed_by,ratio_pooled,precision_pooled,recall_pooled,error_type
+01ff5cf0,ruleA,15,0.4679,0.9821,0.4893,0.5142,0.0214,mixing,1.295,0.7528,0.9747,over_call
+01ff5cf0,ruleB,14,0.6835,1.0,0.6835,0.3165,0.0,mixing,1.14,0.848,0.9667,over_call
+01ff5cf0,ruleC,15,0.5714,1.0,0.5179,0.4286,0.0535,mixing,1.157,0.8419,0.9743,over_call
+01ff5cf0,markerCOL1A1,15,0.0393,0.9679,-0.025,0.9286,0.0643,mixing,4.21,0.2094,0.8814,over_call
+01ff5cf0,markerPDGFRA,15,0.8571,0.9571,0.875,0.1,0.0179,mixing,0.439,0.911,0.3996,under_call
+05a8c945,ruleA,285,0.9829,0.999,0.9834,0.0161,0.0005,mixing,1.129,0.8424,0.9512,over_call
+05a8c945,ruleB,279,0.9452,0.9985,0.9462,0.0533,0.001,mixing,1.263,0.7763,0.9808,over_call
+05a8c945,ruleC,274,0.9576,0.9791,0.9862,0.0215,0.0286,selection,0.946,0.9511,0.9002,under_call
+05a8c945,markerCOL1A1,285,0.9725,0.9953,0.9812,0.0228,0.0087,mixing,1.038,0.782,0.8116,over_call
+05a8c945,markerPDGFRA,285,0.879,0.8974,0.9845,0.0184,0.1055,selection,0.451,0.9111,0.4109,under_call
+31f657dc,ruleA,12,0.8462,0.986,0.8462,0.1398,0.0,mixing,2.864,0.2701,0.7736,over_call
+31f657dc,ruleB,10,0.9394,0.9879,0.9273,0.0485,0.0121,mixing,6.634,0.1348,0.8941,over_call
+31f657dc,ruleC,12,0.9091,0.993,0.9021,0.0839,0.007,mixing,1.067,0.8614,0.9188,over_call
+31f657dc,markerCOL1A1,12,0.7566,0.8811,0.7762,0.1245,0.0196,mixing,0.603,0.5113,0.3085,under_call
+31f657dc,markerPDGFRA,12,-0.2314,0.1268,0.5954,0.3582,0.8268,selection,0.157,0.7493,0.1173,under_call

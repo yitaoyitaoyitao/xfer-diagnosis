@@ -1,0 +1,30 @@
+{
+  "generated": "2026-12-15T08:07:07",
+  "cohort": "gse198732",
+  "root": "raw/GSE198732",
+  "reuses": "a5_gate.py 的 COMPARTMENT/AUDIT/ruleA/ruleB/ruleC/marker 判据逐字复用",
+  "a5_md5_note": "见 a6_merge_units.py 的 run_info",
+  "qc": {
+    "min_genes": 200,
+    "min_cells": 3,
+    "max_mt": 20.0,
+    "min_cells_donor": 300
+  },
+  "min_fib": 20,
+  "min_nonfib": 100,
+  "bulk_r": 0.8,
+  "marker_rules": {
+    "COL1A1": 1.0,
+    "PDGFRA": 1.0
+  },
+  "seed": 0,
+  "blas_threads_rule_b": 1,
+  "env_omp_num_threads": "<unset>",
+  "python": "3.10.22",
+  "anndata": "0.11.4",
+  "scanpy": "1.10.4",
+  "numpy": "2.0.2",
+  "n_rows": 28,
+  "n_ok": 26,
+  "elapsed_sec": 43.0
+}

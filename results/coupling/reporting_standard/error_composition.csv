@@ -1,0 +1,3 @@
+﻿cohort,n,fp,fn,fp_share,fn_share,direction
+GSE176078,23,3847,40,0.9897,0.0103,over-calling
+GSE198732,26,729,5140,0.1242,0.8758,under-calling

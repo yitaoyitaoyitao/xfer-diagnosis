@@ -1,0 +1,13 @@
+{
+  "generated": "2026-12-15T10:42:40",
+  "dataset": "31f657dc",
+  "models": [
+    "Fetal_Human_Pancreas",
+    "Immune_All_Low"
+  ],
+  "celltypist": "1.7.1",
+  "python": "3.10.22",
+  "scanpy": "1.10.4",
+  "n_rows": 20,
+  "elapsed_sec": 295.9
+}

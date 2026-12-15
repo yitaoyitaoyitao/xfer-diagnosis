@@ -1,0 +1,4 @@
+﻿metric,scope,value,note
+parity_mu_bar,GSE198732（n=26）,0.6956,合并产额 mu_bar = sum(called)/sum(author)
+parity_bound_beta,GSE198732（n=26）,0.3629,状态偏差为 0 的耦合区间 |beta| <= 该值（= ln(1/mu_bar)，正文写 0.36）
+ep_bias_inside_max_abs,GSE198732，|beta|<=bound 的档位,0.0078,边界内 ep_bias 绝对值最大（应接近 0）

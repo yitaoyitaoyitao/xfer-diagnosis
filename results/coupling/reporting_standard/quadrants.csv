@@ -1,0 +1,6 @@
+﻿cell,n_units,note
+pass_pass,15,
+pass_fail,5,
+fail_pass,6,
+fail_fail,4,
+total,30,应等于 30

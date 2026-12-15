@@ -1,0 +1,4 @@
+GSE176078: 26/26 例通过最小 QC；GSE161529: 37 例（剔除 ER+ 重复 ['GSM4909299', 'GSM4909306']）
+敏感性（fib>=100）： {'new': {'n': 20, 'n_tnbc': 8, 'n_er': 8, 'n_a': 8, 'n_b': 8, 'median_a': 0.11164961872509041, 'median_b': 0.21653052906171025, 'diff_median': -0.10488091033661984, 'p_two_sided': 0.23449883449883446, 'cliffs_delta': -0.375}, 'ref': {'n': 34, 'n_tnbc': 7, 'n_er': 14, 'n_a': 7, 'n_b': 14, 'median_a': 0.1658291457286432, 'median_b': 0.21977231329690344, 'diff_median': -0.05394316756826023, 'p_two_sided': 0.48796009631922954, 'cliffs_delta': -0.20408163265306123}}
+
+已写出 results/week3/gse176078/results_cross/expand_report.md 与 fig_expand_cohort.png

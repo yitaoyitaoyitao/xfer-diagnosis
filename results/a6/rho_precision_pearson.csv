@@ -1,0 +1,2 @@
+﻿scope,n_units,metric,pearson,note
+30 单元（6 数据集 × 5 规则）,30,rho vs precision_pooled,0.237236,摘要「weakly related」的量化依据；pooled 口径，未做 n 归一化

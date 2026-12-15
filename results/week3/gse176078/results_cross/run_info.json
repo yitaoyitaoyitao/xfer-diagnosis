@@ -1,0 +1,55 @@
+{
+  "script": "11_crosscohort.py",
+  "time": "2026-12-15 14:14:21",
+  "seed": 0,
+  "new_cohort": "GSE176078",
+  "ref_cohort": "GSE161529",
+  "n_new": 26,
+  "n_ref": 37,
+  "ref_er_dropped": [
+    "GSM4909299",
+    "GSM4909306"
+  ],
+  "min_qc": {
+    "min_fib": 30,
+    "min_cells": 300
+  },
+  "excluded_low_conf_new": [],
+  "excluded_low_conf_ref": [
+    "GSM4909320"
+  ],
+  "sensitivity_min_fib": {
+    "new": {
+      "n": 20,
+      "n_tnbc": 8,
+      "n_er": 8,
+      "n_a": 8,
+      "n_b": 8,
+      "median_a": 0.11164961872509041,
+      "median_b": 0.21653052906171025,
+      "diff_median": -0.10488091033661984,
+      "p_two_sided": 0.23449883449883446,
+      "cliffs_delta": -0.375
+    },
+    "ref": {
+      "n": 34,
+      "n_tnbc": 7,
+      "n_er": 14,
+      "n_a": 7,
+      "n_b": 14,
+      "median_a": 0.1658291457286432,
+      "median_b": 0.21977231329690344,
+      "diff_median": -0.05394316756826023,
+      "p_two_sided": 0.48796009631922954,
+      "cliffs_delta": -0.20408163265306123
+    }
+  },
+  "sha256_16": {
+    "new_metrics": "4c00a78f50c0ce67",
+    "ref_metrics": "7b81ea51b9a20a94"
+  },
+  "main": "sfrp4_frac1_fibA",
+  "alpha": 0.05,
+  "delta_min": 0.33,
+  "caveat": "GSE176078 has no normal tissue; TNBC vs Normal n unchanged"
+}

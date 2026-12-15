@@ -1,0 +1,13 @@
+{
+  "generated": "2026-12-15T10:37:40",
+  "dataset": "05a8c945",
+  "models": [
+    "Human_Colorectal_Cancer",
+    "Immune_All_Low"
+  ],
+  "celltypist": "1.7.1",
+  "python": "3.10.22",
+  "scanpy": "1.10.4",
+  "n_rows": 588,
+  "elapsed_sec": 6428.1
+}
