@@ -26,7 +26,9 @@ bias = 2 beta / ln 2. Markers: the two observed cohorts, in which the reported c
 (GSE176078) and 0.61 [F96] (GSE198732) of the true contrast.
 (**d**) State-endpoint bias (observed minus true log2 fold change) against beta for the same two structures;
 markers are the observed cohorts. The sign is opposite to that in panel c: over the measured range an
-abundance enrichment is understated and a state shift is overstated.
+abundance enrichment is understated and a state shift is overstated. ep_bias is defined as observed minus true log2 fold change, so a positive value means the state
+contrast is overstated (observed larger than true), not attenuated; the compression named in panel c
+applies to the abundance contrast, in the opposite direction.
 (**e**) Null cohorts with no true group difference. Vertical axis: percentage of simulated cohorts in which
 rho passes the threshold and a between-group test on the observed endpoint is significant (p < 0.05), as a
 function of beta, for each cohort structure. The rate depends on both beta and the error structure. In the
@@ -48,8 +50,8 @@ and each sign of beta.
 0.937 [F32]，beta = 1 时降至 0.676 [F31]。实测耦合位于两条曲线的平缓段。
 （c）丰度对比偏差（观测减真实的 log2 倍数变化）对 beta。直线为恒等式 bias = 2 beta / ln 2；标记点为两个实测队列，
 报出对比分别为真实对比的 0.73 [F95]（GSE176078）与 0.61 [F96]（GSE198732）。
-（d）同样两种结构下，状态终点偏差（观测减真实的 log2 倍数变化）对 beta；标记点为实测队列。符号与面板 c 相反：
-在实测区间内，丰度富集被低报，状态位移被高报。
+（d）同样两种结构下，状态终点偏差（观测减真实的 log2 倍数变化）对 beta；标记点为实测队列。偏差按「观测减真实」定义，
+故正号表示状态对比被高报（观测大于真实），不是被压缩；压缩指面板 c 中丰度对比的方向，二者相反。
 （e）无真实组间差异的零效应队列。纵轴为「rho 过线且观测终点的组间检验显著（p < 0.05）」的模拟队列占比，
 横轴为 beta，两种错误结构各一条曲线。该比例同时随 beta 与错误结构变化。漏检结构（GSE198732）在 beta = -0.35 时，
 96.7% [F26] 的模拟队列（95% CI 94.0-98.2%）[F27] [F28] 同时满足两个条件；过判结构（GSE176078）在同一 beta 下为
@@ -68,7 +70,7 @@ and each sign of beta.
 | b beta = 0.2 与 beta = 1 的 rho | 同表 | F32、F31 |
 | c 恒等式直线 | 公式 2 beta / ln 2，非拟合 | — |
 | c 两个实测压缩倍数 | `empirical_coupling.csv` · `comp_inflate` | F95、F96 |
-| d 实测标记点 | 同表 · `ep_bias` | **未冻结**（见缺口 1） |
+| d 实测标记点 | 同表 · `ep_bias`（obs − true；正号 = 高报） | **未冻结**（见缺口 1） |
 | e 两条曲线 | `null_fpr.csv` · `rho_pass_and_sig` | 仅 beta = -0.35 两点已冻结（F26–F29） |
 | f 四个格子的数值 | 公式 exp(2 beta) 在耦合强度两端处的取值 | 未冻结（定义值） |
 

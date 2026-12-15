@@ -25,7 +25,7 @@ or a p-value.
 parity the precision bound 1/ratio is the binding one, below parity the recall bound ratio is. The two
 measured cohorts sit on opposite sides (GSE198732 ratio 0.78 [F06], GSE176078 ratio 1.72 [F03]) and are
 therefore constrained by different bounds, which is why a single accuracy number cannot describe both.
-(**c**) Cost of the third bound as its threshold moves (132 donor-by-rule combinations). At the threshold in use the two costs are balanced; relaxing the threshold lowers the false-cancellation
+(**c**) Cost of the third bound as its threshold moves (132 donor-by-rule combinations: 27 donors x 5 rules, minus 3 donors without ruleB, KNUH12, HPAP036, HPAP040). At the threshold in use the two costs are balanced; relaxing the threshold lowers the false-cancellation
 cost but raises the missed-failure cost, and the literal single-marker definition would discard more than
 half of the adequate units. The operating points are tabulated in Additional file 4 (Table S7).
 
@@ -42,7 +42,7 @@ half of the adequate units. The operating points are tabulated in Additional fil
 （b）两条计数界哪一条有效，取决于调用比在 1 的哪一侧：过判时紧的是 precision ≤ 1/ratio，
 漏检时紧的是 recall ≤ ratio。实测两队列分居两侧（GSE198732 ratio 0.78 [F06]、GSE176078
 ratio 1.72 [F03]），因此受不同界的约束——这正是单一准确率数字无法同时描述两者的原因。
-（c）第三条界的代价随阈值变化（132 个供者×规则组合）。在实际采用的阈值上两种代价大致相当；放宽阈值会降低
+（c）第三条界的代价随阈值变化（132 个供者×规则组合 = 27 供者 × 5 规则 − 3 个缺 ruleB 的供者 KNUH12、HPAP036、HPAP040）。在实际采用的阈值上两种代价大致相当；放宽阈值会降低
 假性取消、同时抬高漏掉的失败；而按单 marker 的字面定义，会打掉一半以上合格的单元。
 具体工作点在 Additional file 4（Table S7）里。
 
@@ -66,10 +66,11 @@ ratio 1.72 [F03]），因此受不同界的约束——这正是单一准确率�
    需在 `a_text_support.py` 落表并补断言。目前它们只出现在 `A_R2_CALIBRATION.md` 的表里。
 2. **b 面板的纵轴与点不同义**：曲线是「上界」，实心点是「实测 precision」。这是有意的——
    想让人看到点落在界下方多少——但**图注必须写明**，否则会被读成「实测值就是界」。
-3. **18/18 的口径已核对**：`compress_donors.csv` 里 `purInd ≥ 0.5` 恰有 18 个组合，
-   其中 precision < 0.5 的也是 18 个（脚本已断言）。此前 `A_REPORTING_STANDARD.md` 写的是
-   「132 个组合中 18 个」，与本口径一致。
-
+3. **18/18 的口径已核对**：`r2_donors.csv`（132 行）里 `purInd ≥ 0.5` 恰有 18 个组合，
+   其中 precision < 0.5 的也是 18 个（2026-12-15 复算）。此前 `A_REPORTING_STANDARD.md` 写的是
+   「132 个组合中 18 个」，与本口径一致。**132 vs 126 已闭合**：旧中间产物 `compress_donors.csv`
+   （126 行）已废弃并删除；现行唯一口径是 `r2_donors.csv` 的 132 个组合（27 供者 × 5 规则 = 135 满格，
+   缺 3 个 ruleB：KNUH12、HPAP036、HPAP040），全部 132 行三口径与 precision 完整无缺。
 ## 样式约定
 
 - 负号用 ASCII，`axes.unicode_minus=False`；PDF fonttype 42。

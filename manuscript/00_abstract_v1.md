@@ -1,8 +1,8 @@
-# 摘要草稿 v4（主轴 A：秩相关不证明域可定量使用）
+# 摘要草稿 v5（主轴 A：秩相关不证明域可定量使用）
 
 > 目标期刊：Genome Biology（Research 类型）；被拒后转 GigaScience
 > 结构：Background → Results → Conclusions（Genome Biology 要求摘要分这三节，且摘要内不引参考文献）
-> 英文实测 **360 词**（不含节标题、`[Fn]` 编号与关键词）；`[Fn]` 为内部校验编号，投稿时删除
+> 英文实测 **344 词**（不含节标题、`[Fn]` 编号与关键词；v5 较 v4 压 13 词）；`[Fn]` 为内部校验编号，投稿版由 `code/40_clean_submission.py` 删除
 > ⚠ Genome Biology 官方的 Research 页面本轮未能打开。350 词上限与三节结构来自同出版社（BMC）其他期刊的
 > 官方页面，属旁证；投稿前须在官方页面确认。
 > 相对 v3 的改动见文末「本次改动（v3 → v4）」
@@ -12,32 +12,31 @@
 ## 英文稿
 
 **Background.** Single-cell atlases are sorted into cell compartments by marker gating or label transfer
-before any comparison, and the compartments then serve as denominators for abundance and cell-state
-analyses. The usual check is a cross-donor rank correlation
-(Spearman rho) between the computed and the author-annotated compartment, with rho >= 0.85 treated as
-a pass. We asked whether a statistic that certifies an ordering can stand in for
-quantitative fidelity.
+before comparison, and these compartments serve as denominators for abundance and cell-state analyses.
+The usual check is a cross-donor Spearman rank correlation between computed and author-annotated
+compartments, with rho >= 0.85 treated as a pass. We asked whether a statistic that certifies an ordering
+can stand in for quantitative fidelity.
 
 **Results.** We applied five gating rules to six datasets from four organs (390 donors; three tumour and
 three non-tumour samples) and scored every call against the authors' labels, taken as a reference rather
-than as truth. For the baseline rule rho ran from 0.468 [F41] to 0.983 [F46] while pooled precision ran
-from 0.270 [F99] to 0.928 [F49], and the rank association between the two changed sign across rules
+than truth. For the baseline rule rho ran from 0.468 [F41] to 0.983 [F46] while pooled precision ran
+from 0.270 [F99] to 0.928 [F49], and the rank association between them changed sign across rules
 (30 dataset-by-rule units; from -0.43 [F115] to +0.66 [F118]). At the donor counts in common use the
 threshold has little resolution: a gate making no classification error, resampled from the observed
-counts, gave a median rho of 0.804 [F108] in the pancreas (12 donors) and 0.882 [F110] in lung
-(15 donors), so a correct gate would fail more often than it passes. rho also follows the cross-donor
-dispersion of the endpoint displacement rather than its magnitude (a descriptive relation, as its slope
-varies between organs). In lung, freezing the contamination share raised rho from 0.468 [F41] to 0.929
-[F131], whereas freezing the positive rate among misassigned cells left it at 0.486 [F130]. The error reaches abundance contrasts: in one breast
-cohort a true contrast of 3.97-fold [F87] was reported as 2.90-fold [F88]. An automated annotator raised
-pancreatic precision from 0.262 [F119] to 0.909 [F120] while rho moved from 0.885 [F116] to 0.938 [F117];
-that annotator was trained on author labels and is not an independent reference.
+counts, gave a median rho of 0.804 [F108] in pancreas (12 donors) and 0.882 [F110] in lung (15 donors),
+so a correct gate would fail more often than it passes. rho also follows the cross-donor dispersion, not
+the magnitude, of the endpoint displacement (a descriptive relation whose slope varies between organs).
+In lung, freezing the contamination share raised rho from 0.468 [F41] to 0.929 [F131], whereas freezing
+the positive rate among misassigned cells left it at 0.486 [F130]. The error reaches abundance contrasts:
+in one breast cohort a true contrast of 3.97-fold [F87] was reported as 2.90-fold [F88]. An automated
+annotator raised pancreatic precision from 0.262 [F119] to 0.909 [F120] while rho moved from 0.885
+[F116] to 0.938 [F117]; that annotator was trained on author labels and is not an independent reference.
 
-**Conclusions.** A rank correlation above the conventional threshold reports that an ordering survived,
-not that a compartment is quantitatively usable, and from counts alone only upper bounds on precision
-and recall can be obtained. We propose reporting donor counts, the call ratio per donor, off-target
-purity and, where reference counts exist, the endpoint displacement: disqualifiers that can exclude an
-unusable transfer but cannot certify a usable one.
+**Conclusions.** A rank correlation above the conventional threshold reports a surviving ordering, not a
+quantitatively usable compartment, and from counts alone only upper bounds on precision and recall can be
+obtained. We propose reporting donor counts, the call ratio per donor, off-target purity and, where
+reference counts exist, the endpoint displacement: disqualifiers that can exclude an unusable transfer
+but cannot certify a usable one.
 
 **Keywords:** cell type annotation; label transfer; rank correlation; single-cell atlas; annotation
 error; reporting standard
