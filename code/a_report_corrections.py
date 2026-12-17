@@ -4,12 +4,12 @@
 
 起因（两处命名/口径错误，都在 v2 里被读者当成结论用了）
 ------------------------------------------------------
-1. **`rho_floor_observed_p.csv` 的 floor_med 不是「地板」。**
-   它的构造是 k=0（门控零错判）时 rho 的中位数。零错判的门控 rho 应当很高，
-   高于它才叫「比无错判还好」，低于它只能说明「比无错判还差」——都不是下界。
-   表里 position 列已经写了 below/inside/above，正文却一律读成 floor。
-   本脚本把它重命名为 ceil_med（零错判门控的 rho 中位 = 该 n 下 rho 的**天花板**），
-   并单列 rho_obs - ceil_med 与位置，避免再被读成下界。
+1. **`rho_floor_observed_p.csv` 的 floor_med 不是「地板」，也不是零错判门控的结局。**
+   它的构造是 k=0（均值上无位移）、把作者域比例固定、仅从 n_i 个目标细胞重抽端点估计
+   得到的 rho 参考分布；真正零错判时 p̂_i=p_i、rho=1。
+   故 0.804/0.882/0.968 是有限细胞端点抽样的参考中位，不是「零错判门控会失败」的证据。
+   表里 position 列已经写了 below/inside/above。本脚本把它改名为 ceil_med
+   （端点抽样参考中位），并单列 rho_obs - ceil_med 与位置，避免再被读成下界或零错判结局。
    ⚠ 不改原产物（AGENTS.md R7），只另生成一张名字正确的表。
 
 2. **`rho_precision_pearson.csv` 只给了 30 单元的 Pearson。**
@@ -79,16 +79,18 @@ def table_floor():
             "ceil_lo": r["floor_lo"],
             "ceil_hi": r["floor_hi"],
             "halfwidth": r["halfwidth"],
-            "rho_minus_ceil": "%.4f" % (obs - ceil),
+            # 沿用源表残差，避免由已四舍五入的 obs/ceil 再相减造成末位差 1（v4 修订）
+            "rho_minus_ceil": r["rho_minus_floor_med"],
             "position": r["position"],
             "P_pooled": r["P_pooled"],
-            "note": "ceil_med = k=0 门控的 rho 中位；低于它 = 比零错判门控还差，不是「触地板」",
+            "note": "ceil_med = 端点抽样参考中位（p 固定、n_i 细胞重抽端点；非零错判门控结局）；低于它 = 观测排序比纯抽样参考更差，不是「触地板」",
         })
     write("floor_gate_correct.csv", rows, list(rows[0].keys()))
 
-    # 自检 A：改名不得改值
+    # 自检 A：改名不得改值；残差与源表逐格一致
     for a, b in zip(src, rows):
         assert a["rho_obs"] == b["rho_obs"] and a["floor_med"] == b["ceil_med"], "改名时动了值"
+        assert a["rho_minus_floor_med"] == b["rho_minus_ceil"], "残差与源表不一致"
     # 自检 B：胰腺 ruleA 的零错判门控中位必须 < 0.85（这是摘要那句的证据）
     t = [r for r in rows if r["dataset"] == "31f657dc" and r["rule"] == "ruleA"][0]
     assert float(t["ceil_med"]) < 0.85, "胰腺零错判门控中位 %.4f 未低于 0.85" % float(t["ceil_med"])
@@ -99,8 +101,9 @@ def table_floor():
 
 # ---------------------------------------------------------------- 表 2：precision 跟随哪个矩
 def table_moments():
-    d = read("rho_floor_observed_p.csv")          # 15 行 = 3 器官 × 5 规则
-    assert len(d) == 15, "期望 15 个单元，实得 %d" % len(d)
+    three = {"01ff5cf0", "05a8c945", "31f657dc"}
+    d = [r for r in read("rho_floor_observed_p.csv") if r["dataset"] in three]
+    assert len(d) == 15, "三器官子集应为 15 个单元（3 器官 × 5 规则），实得 %d" % len(d)
     y = [float(r["P_pooled"]) for r in d]
     rows = []
     for label, key, expect in (
@@ -139,7 +142,7 @@ def table_moments():
 
 
 if __name__ == "__main__":
-    print("[1] floor_gate_correct.csv  改名 + 3 项自检通过")
+    print("[1] floor_gate_correct.csv  端点抽样参考改名 + 3 项自检通过")
     f = table_floor()
     print("[2] precision_moments.csv  复算 + 2 项自检通过")
     m = table_moments()

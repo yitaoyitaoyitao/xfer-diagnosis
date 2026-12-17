@@ -1,0 +1,10 @@
+{
+  "seed": 0,
+  "n_rep": 2000,
+  "p_range": [
+    0.05,
+    0.35
+  ],
+  "note": "k=0（无错判）；rho 的离散只来自端点估计的细胞抽样",
+  "per_donor": "results/coupling/benchmark/a5_batch/q_analysis/q_donor_level.csv"
+}

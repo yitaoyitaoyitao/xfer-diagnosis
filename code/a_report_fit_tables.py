@@ -61,7 +61,8 @@ def pearson(x, y):
 
 
 def fit_sd():
-    d = read(RS / "rho_floor_observed_p.csv")
+    three = {"01ff5cf0", "05a8c945", "31f657dc"}
+    d = [r for r in read(RS / "rho_floor_observed_p.csv") if r["dataset"] in three]
     assert len(d) == 15, "期望 15 单元（3 器官 × 5 规则），实得 %d" % len(d)
     NOTE_ALL = "rho ≈ a + b·sd(d)/sd(p)；仅 3 器官的经验关系，不得外推为机制"
     NOTE_ORGAN = "分器官斜率差异达 10 倍，说明同一轴线在不同器官上形式不同"

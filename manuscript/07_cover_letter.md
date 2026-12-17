@@ -24,9 +24,11 @@ a reason why no cheap replacement exists.
 
 1. Across 30 dataset-by-rule units, rank correlation and annotation precision dissociate, and the rank
    association between them does not even keep its sign across rules.
-2. At the donor counts in common use (12–15), a gate that makes *no classification error* attains a
-   median rank correlation below the conventional threshold, so a pass carries no upward information.
-   The threshold is a property of the sample size, not of the method.
+2. At the donor counts in common use (12–15), a finite-cell endpoint-sampling reference — which holds
+   each donor's observed author proportion fixed and re-estimates the endpoint from its target cells —
+   has a median rank correlation of 0.804 [F108] in the pancreas (12 donors) and 0.882 [F110] in lung
+   (15 donors), with a pancreatic half-width of 0.279 [F101], so the conventional threshold has little
+   resolution at these sample sizes. The threshold is a property of the sample size, not of the method.
 3. Precision and recall have exact *upper* bounds computable from two counts, and no lower bound exists
    without labels. A certificate is therefore structurally impossible; only disqualifiers are available.
    We turn this into a four-item reporting set (donor counts, call ratio, off-target purity, endpoint

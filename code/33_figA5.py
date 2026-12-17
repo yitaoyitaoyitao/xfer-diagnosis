@@ -9,8 +9,9 @@ a  主矩阵：6 数据集 × 5 规则的 **rho** 与 **precision** 两张热图
    读法只有一个：两张图颜色对不上。若 rho 能代替 precision，两图应逐格同色。
    三处反例已用黑框标出——胰腺 ruleB（rho 0.939 / P 0.135）、肺 COL1A1（rho 0.039 / P 0.209）、
    胰腺 PDGFRA（rho −0.231 / P 0.749）：红蓝方向完全颠倒。
-b  阈值没有分辨力：横轴每供者目标细胞数（中位），纵轴 rho。竖条是零错判门控的 95% 区间，
-   空心点是实测。落在竖条内 =「与完全正确的门控分不开」。n=12/15 的两个队列竖条横跨阈值线。
+b  阈值没有分辨力：横轴每供者目标细胞数（中位），纵轴 rho。竖条是有限细胞端点抽样参考
+   （固定作者比例、按 n_i 细胞重估端点）的 95% 区间，空心点是实测。竖条横跨阈值线
+   表示在该目标细胞数下抽样波动本身就能跨线。
 c  跨 30 单元 rho 与 precision 的散点，按规则分色；Spearman 与 Pearson 标在图上，
    两者都由数据算出、不手写。
 
@@ -42,7 +43,7 @@ DS_ORDER = ["01ff5cf0", "05a8c945", "31f657dc", "CZI_TNBC101", "GSE176078", "GSE
 DS_LABEL = {
     "01ff5cf0": "lung\n(adj. normal)",
     "05a8c945": "colon\n(tumour)",
-    "31f657dc": "pancreas\n(fetal normal)",
+    "31f657dc": "pancreas\n(normal, adult)",
     "CZI_TNBC101": "breast TNBC\n(tumour)",
     "GSE176078": "breast\n(tumour)",
     "GSE198732": "breast\n(normal)",
@@ -177,15 +178,16 @@ def panel_b(ax, M):
     floor = read("coupling/reporting_standard/floor_gate_correct.csv")
     corpus = {r["dataset"]: r for r in read("coupling/reporting_standard/corpus_cohort.csv")}
 
+    seen = set()
     for r in floor:
+        if r["dataset"] in seen:
+            continue
+        seen.add(r["dataset"])
         x = float(corpus[r["dataset"]]["target_cells_median"])
         lo, hi, med = float(r["ceil_lo"]), float(r["ceil_hi"]), float(r["ceil_med"])
-        main = r["rule"] == "ruleA"
-        ax.plot([x, x], [lo, hi], color=C_BLUE if main else C_GREY,
-                lw=2.4 if main else 1.1, alpha=0.9 if main else 0.40,
+        ax.plot([x, x], [lo, hi], color=C_BLUE, lw=2.2, alpha=0.85,
                 solid_capstyle="round", zorder=2)
-        ax.plot([x], [med], marker="_", ms=12 if main else 7,
-                color=C_BLUE if main else C_GREY, zorder=3)
+        ax.plot([x], [med], marker="_", ms=11, color=C_BLUE, zorder=3)
 
     for ds in DS_ORDER:
         x = float(corpus[ds]["target_cells_median"])
@@ -204,7 +206,7 @@ def panel_b(ax, M):
     ax.set_ylim(-0.42, 1.08)
     ax.set_title("b   resolution at the donor counts in use", loc="left", fontsize=10, pad=6)
     ax.text(0.03, 0.035,
-            "vertical bars: 95% interval for a gate with\nno classification error;  hollow circles:\nobserved, one per rule",
+            "vertical bars: 95% endpoint-sampling reference\n(fixed author proportion, re-estimated\nfrom n target cells); hollow circles:\nobserved, one per rule",
             transform=ax.transAxes, fontsize=7.4, va="bottom", color="#333333", linespacing=1.45)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
@@ -221,7 +223,8 @@ def panel_c(ax, M):
     xs = [M[k]["P"] for k in M]
     ys = [M[k]["rho"] for k in M]
     ax.axhline(0.85, color=C_RED, lw=1.0, ls=(0, (4, 3)))
-    ax.axvline(0.75, color=C_GREY, lw=1.0, ls=(0, (4, 3)))
+    ax.axvline(0.60, color=C_GREY, lw=1.0, ls=(0, (4, 3)))
+    ax.text(0.605, -0.36, "usable line 0.60", fontsize=6.8, color=C_GREY, va="bottom")
     ax.set_xlabel("pooled precision")
     ax.set_ylabel("Spearman rho")
     ax.set_title("c   the same 30 units, paired", loc="left", fontsize=10, pad=6)

@@ -1,0 +1,22 @@
+﻿metric,value,note
+n_units,30,30 个数据集×规则单元（6 队列 × 5 规则）
+rho_pass_n,20,endpoint rho >= 0.85 的单元数
+rho_fail_n,10,endpoint rho < 0.85 的单元数
+precision_usable_n,25,pooled precision >= 0.60 的单元数
+precision_low_n,5,pooled precision < 0.60 的单元数
+pass_pass_n,18,rho 过线且 precision 达标的单元数
+pass_fail_n,2,rho 过线而 precision 不足（漏放）的单元数
+fail_pass_n,7,rho 未过线而 precision 达标（误排除）的单元数
+fail_fail_n,3,rho 未过线且 precision 不足的单元数
+pass_rate_among_low,0.4000,precision<0.60 的单元中 rho 过线的比例（漏放率 2/5）
+fail_rate_among_usable,0.2800,precision>=0.60 的单元中 rho 未过线的比例（误排除率 7/25）
+disagreement_rate,0.3000,两条线判定不一致的单元占比（9/30）
+comp_rho_pass_n,17,区室占比口径 rho >= 0.85 的单元数（敏感性）
+comp_rho_fail_n,13,区室占比口径 rho < 0.85 的单元数（敏感性）
+comp_pass_pass_n,16,区室占比口径：rho 过线且 precision 达标
+comp_pass_fail_n,1,区室占比口径：rho 过线而 precision 不足（漏放）
+comp_fail_pass_n,9,区室占比口径：rho 未过线而 precision 达标（误排除）
+comp_fail_fail_n,4,区室占比口径：rho 未过线且 precision 不足
+comp_pass_rate_among_low,0.2000,区室占比口径漏放率（1/5）
+comp_fail_rate_among_usable,0.3600,区室占比口径误排除率（9/25）
+comp_disagreement_rate,0.3333,区室占比口径不一致率（10/30）

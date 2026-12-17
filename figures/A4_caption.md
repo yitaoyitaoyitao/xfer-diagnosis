@@ -38,6 +38,8 @@ both structures it is close to zero near beta = 0.
 (**f**) Sign of the abundance bias and of the state bias for each error mode (over-calling, under-calling)
 and each sign of beta.
 
+**Alt text:** Six-panel figure on abundance-coupled annotation error. (a) Per-sample yield factor against true compartment fraction for two cohorts, with fitted coupling beta of −0.158 and −0.246. (b) Cross-sample rho against beta, flat over the measured couplings. (c) Abundance-contrast bias against beta following the line 2 beta / ln 2. (d) State-endpoint bias against beta, with sign opposite to panel c. (e) False-pass rate of null cohorts against beta. (f) Sign table of abundance and state biases by error mode and beta sign.
+
 ## 中文对照（内部核对，不投）
 
 **图 4　注释误差与丰度耦合时，丰度对比与状态对比沿相反方向被缩放。**

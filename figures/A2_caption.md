@@ -25,6 +25,8 @@ with 88% [F153] of its errors being missed cells. The pooled values printed in t
 26 sequenced samples of GSE176078 (pooled precision 0.573 [F171]), before the donor-inclusion rule of Methods;
 on the 23 retained donors the pooled precision is 0.628 [F47].
 
+**Alt text:** Two-panel figure. (a) Cohort-level Spearman rho against precision for three breast cohorts, with simulated over-calling and under-calling curves staying above the rho 0.85 pass line while crossing the precision 0.60 line. (b) Per-sample precision against log-scale call ratio for the same cohorts, with the count-based upper bound precision = 1/ratio; GSE176078 sits above parity and GSE198732 below it.
+
 ## 中文对照（内部核对，不投）
 
 **图 2　三个乳腺队列的注释精度不同，秩相关却同样偏高。**

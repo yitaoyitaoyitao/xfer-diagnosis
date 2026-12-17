@@ -15,17 +15,21 @@ directly across the two halves; if rho could stand in for precision the two halv
 cell. Boxed cells are cases where the two disagree in opposite directions: pancreas with cluster-level
 gating (rho 0.939 [F43], precision 0.135 [F42]), lung with the `COL1A1` threshold (rho 0.039 [F150],
 precision 0.209 [F137]), and pancreas with the `PDGFRA` threshold (rho -0.231 [F54], precision 0.749
-[F151]). Of the 30 units, 15 meet both criteria [F159], 5 pass the correlation threshold with precision below the
-usable line [F160], 6 fail it with precision at or above that line [F161], and 4 meet neither [F162].
-(**b**) Observed rho against the median number of target cells per donor, with the central interval that
-a gate making **no classification error** would produce at the same donor and cell counts (vertical bars,
-2,000 resamples per cohort); a horizontal bar marks the median of that interval. Cohorts with a small
-median target-cell count (pancreas, lung) have intervals that straddle the conventional threshold, so at
-those sample sizes a perfect gate fails as often as it passes. The two interval endpoints for the colon
-and pancreatic cohorts are reported in Table 1 [F108] [F109].
-(**c**) The same 30 units with rho against pooled precision, coloured by rule. The rank association
+[F151]). Of the 30 units, 18 meet both criteria [F159], 2 pass the correlation threshold with precision below the
+usable line [F160], 7 fail it with precision at or above that line [F161], and 3 meet neither [F162].
+(**b**) Observed rho against the median number of target cells per donor, with the finite-cell
+endpoint-sampling reference at the same donor and cell counts: each donor's observed author proportion
+is held fixed and the endpoint is re-estimated from its target cells (vertical bars, 95% interval over
+2,000 draws per cohort; horizontal bar, median). At small target-cell counts (pancreas median 87 cells)
+the reference interval straddles the conventional threshold; the reference is a sampling distribution,
+not the outcome of an error-free gate, which would give rho = 1. The interval endpoints for the colon and
+pancreatic cohorts are reported in Additional file 1 (Table S6) [F108] [F109].
+(**c**) The same 30 units with rho against pooled precision, coloured by rule (dashed lines: rho = 0.85
+and pooled precision = 0.60). The rank association
 does not keep its sign across rules (-0.43 [F115] for cluster-level gating against +0.66 [F118] for the
 `PDGFRA` threshold), which is why no single monotone summary is shown.
+
+**Alt text:** Three-panel figure over 30 dataset-by-rule units. (a) Paired heatmaps of Spearman rho and pooled precision for six datasets by five gating rules, with three boxed cells where the two disagree in opposite directions. (b) Observed rho against median target cells per donor, with finite-cell endpoint-sampling reference intervals. (c) rho against pooled precision coloured by rule, with reference lines at rho 0.85 and pooled precision 0.60.
 
 ## 中文对照（内部核对用，不投）
 
@@ -33,11 +37,12 @@ does not keep its sign across rules (-0.43 [F115] for cluster-level gating again
 （a）左半为 Spearman rho、右半为合并 precision，行是六个数据集、列是五条门控规则。两半共用一套
 色标，因此可以逐格直接比色：若 rho 能代替 precision，两半应逐格同色。黑框是三处方向相反的反例——
 胰腺簇级门控（rho 0.939 [F43] / 精度 0.135 [F42]）、肺 COL1A1 阈值（rho 0.039 [F150] /
-精度 0.209 [F137]）、胰腺 PDGFRA 阈值（rho −0.231 [F54] / 精度 0.749 [F151]）。按 rho 的约定线与 precision 的可用线分四格：两边都达标 15 个 [F159]、rho 过线而精度不足
-5 个 [F160]、rho 未过线而精度达标 6 个 [F161]、两边都不达标 4 个 [F162]。
-（b）实测 rho 对每供者目标细胞数中位；竖条是**零错判门控**在同一供者数与细胞数下的中心区间
-（每队列 2,000 次重抽），横杠是其中位。胰腺、肺这两个目标细胞数少的队列，区间横跨约定阈值——
-在这些样本量下一个完美门控也会有一半机会不通过。结肠与胰腺两个区间的端点见表 1 [F108] [F109]。（c）同 30 单元，rho 对合并 precision，按规则
+精度 0.209 [F137]）、胰腺 PDGFRA 阈值（rho −0.231 [F54] / 精度 0.749 [F151]）。按 rho 的约定线与 precision 的可用线分四格：两边都达标 18 个 [F159]、rho 过线而精度不足
+2 个 [F160]、rho 未过线而精度达标 7 个 [F161]、两边都不达标 3 个 [F162]。
+（b）实测 rho 对每供者目标细胞数中位；竖条是同一供者数与细胞数下的**有限细胞端点抽样参考**：
+固定每个供者实测作者域比例、只从目标细胞重估端点（每队列 2,000 次重抽的 95% 区间），横杠是中位。
+目标细胞数少时（胰腺中位 87 个细胞）参考区间横跨约定阈值；该参考是抽样分布，不是零错判门控的
+结局——真正零错判时 rho = 1。结肠与胰腺区间的端点见 Additional file 1（Table S6）[F108] [F109]。（c）同 30 单元，rho 对合并 precision，按规则
 分色。秩关联随规则改变符号（簇级门控 −0.43 [F115] 对 PDGFRA 阈值 +0.66 [F118]），因此不给
 出单一单调摘要。
 

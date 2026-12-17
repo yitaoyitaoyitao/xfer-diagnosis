@@ -10,29 +10,47 @@ and the authors' annotation can stand in for quantitative fidelity. It reports s
 five gating rules, a per-donor identity that separates the two error directions, simulations that show
 which failures a rank correlation cannot see, and an exclusion-based reporting standard.
 
-The manuscript is in `manuscript/` (Markdown sources); the submission tables are in `supplementary/`.
+The manuscript is in `manuscript/` (Markdown sources); the submission texts and figure upload files
+are in `manuscript/submission/`; the submission tables are in `supplementary/`.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
-| `code/` | Analysis pipeline (Python). Entry point: `code/analysis_script.sh` (regions `0`–`5` run in order). `code/freeze.py` is the verification tool. |
-| `results/` | 114 frozen result files (CSV tables plus small JSON/Markdown run records) produced by the pipeline. Every number quoted in the text is read from here. |
+| `code/` | Analysis pipeline (Python). Entry point: `code/analysis_script.sh` (regions `manual_download`, `0b`–`6` run in order). `code/freeze.py` is the verification tool; `code/a8_decision_table.py` builds the 30-unit decision table. |
+| `results/` | 163 frozen result files (CSV tables plus small JSON/Markdown run records) produced by the pipeline. Every number quoted in the text is read from here. |
 | `figures/` | `A1`–`A6` (Fig. 1–6) as PNG and PDF, captions (`A*_caption.md`) and the figure index (`README.md`). |
-| `manuscript/` | Abstract, main text (English and Chinese), Methods, references, title page, declarations, cover letter. |
+| `manuscript/` | Abstract, main text (English and Chinese), Methods, references, title page, declarations, cover letter, and the submission texts (`manuscript/submission/`). |
 | `supplementary/` | Additional files 1–5 (`Additional_file_1.xlsx` = Tables S1–S6, `_2.pdf`, `_3.csv`, `_4.xlsx` = S7, `_5.xlsx` = S8) and their CSV versions; see `supplementary/README.md`. |
-| `FREEZE.md`, `freeze_manifest.json` | 146 assertions binding each number in the text and figures to a result table, plus md5 of all 173 registered files. |
+| `FREEZE.md`, `freeze_manifest.json` | 248 assertions binding each number in the text and figures to a result table, plus md5 of all 247 registered files. |
 
 ## What is not in this repository
 
 | Excluded | Size | How to obtain it |
 |---|---|---|
-| `raw/` | ~43 GB | Public downloads from GEO and CELLxGENE. URLs and md5 checksums are in `code/analysis_script.sh` (region `manual_download`) and `code/00.raw_data_download/`. |
+| `raw/` | ~43 GB | Public downloads from GEO and CELLxGENE. Download URLs are in `code/analysis_script.sh` (region `manual_download`) and `code/Raw_data_download/`; checksums are listed below. |
 | `*.h5ad` (26 files under `results/week3/gse176078/results/fib_h5ad/`) | ~714 MB | Per-sample fibroblast objects saved by `code/week3_upstream/02_process_samples.py --save-h5ad`; they are intermediates, not inputs to any table in `results/`. |
 | Python caches, notebook artefacts | — | Ignored by `.gitignore`. |
 
 No count in the paper depends on the excluded `.h5ad` files: all frozen tables are CSV, and
 `python code/freeze.py --verify` passes on this repository as it stands.
+
+## Checksums
+
+Raw inputs (recorded in the `manual_download` region of `code/analysis_script.sh`):
+
+| File | md5 |
+|---|---|
+| `01ff5cf0.h5ad` | `c87ff876073d46e9f0839b2b36908711` |
+| `05a8c945.h5ad` | `2738c54c6328ea54d2275057a7f2ab5e` |
+| `31f657dc.h5ad` | `6fed4b486749683c6fc93d183dc4ee06` |
+| `CZI_TNBC101.h5ad` | `0a9dfadc36fb833a23170fcd63cd9e83` |
+| `GSE198732/GSE198732_RM.metadata.rds.gz` | `e0691b9b0bdc9494d3f4ed2cb0500e7c` |
+| `GSE198732/GSE198732_RM.raw.counts.matrix.rds.gz` | `65f5fca2a325793896dbc5b53f0155f9` |
+
+The 26 `GSE176078` tar files are downloaded by `code/Raw_data_download/09_fetch_gse176078.py`, which
+records the sha256 of each tar in `raw/GSE176078/manifest.tsv`. md5 values for every registered
+repository file (247 files) are in `freeze_manifest.json`.
 
 ## Data sources
 
@@ -68,7 +86,7 @@ Per-cohort screened/retained sample counts and exclusion reasons are in `supplem
 # 2. run the pipeline from the repository root
 bash code/analysis_script.sh            # regions 0 -> 5, paths relative to the repository root
 # 3. verify every quoted number and file hash
-python code/freeze.py --verify          # expect: 146 assertions pass, 173 files, change/add/missing = 0
+python code/freeze.py --verify          # expect: 248 assertions pass, 247 files, change/add/missing = 0
 ```
 
 `code/freeze.py --audit` regenerates `FREEZE.md` and `freeze_manifest.json` from disk; `--verify`
@@ -76,10 +94,10 @@ checks them and exits non-zero on any mismatch.
 
 ## Verification
 
-- `python code/freeze.py --verify` -> **146/146 assertions pass**, 173 registered files, 0 changed,
+- `python code/freeze.py --verify` -> **248/248 assertions pass**, 247 registered files, 0 changed,
   0 added, 0 missing.
-- `manuscript/` still contains submission placeholders (`⟨…⟩`) for author list, funding and competing
-  interests; these are the only unfilled fields.
+- `manuscript/` still contains submission placeholders (`⟨…⟩`) for author list, affiliations, corresponding
+  author, ORCID, funding, competing interests and CRediT roles; these are the only unfilled fields.
 
 ## Licence
 
@@ -93,6 +111,8 @@ If you use this code or these tables, cite the article and the archived release:
 
 - Article: *A rank correlation above threshold does not certify that an annotated compartment is fit
   for quantitative use* (2026), manuscript in `manuscript/`.
-- Archive: Zenodo, release v1.0.0, DOI: [10.5281/zenodo.25238311](https://doi.org/10.5281/zenodo.25238311)
+- Release: v1.1.0 (2026-12-17), matching manuscript v4 (248 assertions, 247 files).
+- Archive: Zenodo release v1.0.0, DOI: [10.5281/zenodo.25238311](https://doi.org/10.5281/zenodo.25238311)
   (concept DOI for all versions: [10.5281/zenodo.25238310](https://doi.org/10.5281/zenodo.25238310); metadata in `CITATION.cff`).
+  A Zenodo version for v1.1.0 will be archived under the same concept DOI.
 - Code repository: https://github.com/yitaoyitaoyitao/xfer-diagnosis

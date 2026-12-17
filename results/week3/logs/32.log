@@ -1,5 +1,0 @@
-     cohort  n  n_unit  rho_endpoint  precision_median  recall_median  ratio_median  precision_pooled  recall_pooled
-  GSE176078 23 samples      0.934783          0.581699       1.000000      1.719101          0.628094       0.993881
-  GSE198732 26 samples      0.898803          0.950021       0.735227      0.780966          0.927693       0.645346
-CZI/ARTEMIS 29  donors      0.928571          0.748447       1.000000      1.332414          0.780976       0.997240
-DONE -> /home/xiutao/exDrive/smb_share/PaperA_manual_check/figures

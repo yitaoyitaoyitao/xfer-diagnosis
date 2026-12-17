@@ -1,0 +1,2 @@
+﻿dataset,n_donors,n_pairs,model_main,jaccard_author_ruleA_median,jaccard_author_celltypist_median,jaccard_ruleA_celltypist_median,rho_author_ruleA,rho_author_celltypist,rho_ruleA_celltypist,precision_ruleA_pooled,precision_celltypist_pooled,rho_gap_ac_minus_ab,precision_gap_c_minus_b
+31f657dc,19,15,Adult_Human_Pancreas,0.2566,1.0,0.2541,0.9065,1.0,0.9065,0.2618,0.9982,0.0935,0.7364

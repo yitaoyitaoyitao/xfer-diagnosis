@@ -29,6 +29,8 @@ increases (log-normal sigma, horizontal axis): analytic (dashed) and with sampli
 across simulated cohorts). The contamination share of GSE176078 is held fixed at its observed level. Over
 the range shown rho stays close to the observed value 0.935 [F01] and above the conventional pass line.
 
+**Alt text:** Four-panel dilution simulation in the GSE176078 structure. (a) Cross-sample rho stays high, from 1.00 at k = 0 to 0.995 at k = 0.95. (b) Simulated per-sample precision falls to 0.512 at k = 0.95, near the bound 1/(1+k). (c) In the precision–recall plane, over-calling and under-calling form two orthogonal arms while rank stays perfect. (d) rho remains near the observed 0.935 as the dispersion of k increases.
+
 ## 中文对照（内部核对，不投）
 
 **图 3　均匀稀释保住终点排序，同时降低注释精度。**

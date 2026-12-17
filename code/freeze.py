@@ -54,6 +54,7 @@ BANDS = [
     ("F70", "F79", "跨单元秩相关（C2 承重）", "results/a6/cross_unit_spearman.csv"),
     ("F80", "F99", "新增分析（按报告顺延）", "—"),
     ("F100", "F199", "写作期补充（摘要/正文引用时按需补，2026-12-14 起）", "—"),
+    ("F200", "F299", "DSH 数据核对后的 v3 修订（2026-12-17 起）", "—"),
 ]
 
 
@@ -194,7 +195,9 @@ A = [
      "胰腺 rho(作者, ruleA)", "§5"),
     # 2026-12-14 补：结肠 ruleA 的 precision（真交集 165764/205633）。
     # 与 A-6 的 0.842（F45）只差 0.036，但分母定义不同（A-6 用 gate_per_donor 的 tp/called，
-    # A-7 用 a7 表的 n_inter/n，两者供者集相同、细胞集相同），差异来自 CellTypist 的 kept 对齐。
+    # A-7 用 a7 表的 n_inter/n）。2026-12-16 更正：差异**不是** kept 对齐（本期 kept 恒等于全体，
+    # n_dropped=0），而是供者纳入规则不同（A-6 主矩阵结肠 285 个供者，需作者成纤维 ≥20；
+    # A-7 对照 533 个 ok 供者、只要求 ≥300 细胞且可配对）。
     ("F69", "a7/a7_summary.csv", {"dataset": "05a8c945"}, "precision_ruleA_pooled", 0.806,
      "结肠 ruleA 合并 precision（n=533；旧误值 0.139）", "§5"),
     # 摘要 v2 补：小样本地板（与 F81/F82/F83 配成完整一组）
@@ -231,15 +234,15 @@ A = [
      {"scope": "全 15 单元（3 器官 × 5 规则）"}, "slope", -0.6721,
      "截距 1.2315；与 F104 的 R² 同源，摘要 v3 写「rho 跟随 sd(d)/sd(p)」时同时引两者", "摘要/结论"),
     ("F108", "coupling/reporting_standard/floor_gate_correct.csv",
-     {"dataset": "31f657dc"}, "ceil_med", 0.8042,
-     "胰腺 n=12：**零错判**门控的 rho 中位（v2 误称「floor」；它低于 0.85，故正确门控反而多半不通过）",
+     {"dataset": "31f657dc", "rule": "ruleA"}, "ceil_med", 0.8042,
+     "胰腺 n=12：有限细胞端点抽样参考的 rho 中位（固定作者比例、按 n_i 重抽端点；非零错判门控结局，零错判时 rho=1）",
      "摘要/§1"),
     ("F109", "coupling/reporting_standard/floor_gate_correct.csv",
-     {"dataset": "05a8c945"}, "ceil_med", 0.9677,
-     "结肠 n=285：零错判门控的 rho 中位（大样本下天花板才收窄）", "摘要/§1"),
+     {"dataset": "05a8c945", "rule": "ruleA"}, "ceil_med", 0.9677,
+     "结肠 n=285：端点抽样参考的 rho 中位（参考分位随样本量收窄）", "摘要/§1"),
     ("F110", "coupling/reporting_standard/floor_gate_correct.csv",
-     {"dataset": "01ff5cf0"}, "ceil_med", 0.8821,
-     "肺 n=15：零错判门控的 rho 中位", "摘要/§1"),
+     {"dataset": "01ff5cf0", "rule": "ruleA"}, "ceil_med", 0.8821,
+     "肺 n=15：端点抽样参考的 rho 中位", "摘要/§1"),
     ("F111", "a6/summary_pooled_plus.csv", {"dataset": "01ff5cf0", "rule": "ruleA"},
      "n_donors", 15, "肺 ruleA 进主矩阵的供者数（a7 对照为 12 个可配对供者，口径不同）", "摘要/§5"),
     ("F112", "a6/summary_pooled_plus.csv", {"dataset": "31f657dc", "rule": "ruleA"},
@@ -273,7 +276,7 @@ A = [
     ("F119", "a7/a7_summary.csv", {"dataset": "31f657dc"}, "precision_ruleA_pooled", 0.2618,
      "胰腺 ruleA 合并 precision（= F61 的未舍入值；与 F116 同一批供者）", "摘要/结果"),
     ("F120", "a7/a7_summary.csv", {"dataset": "31f657dc"}, "precision_celltypist_pooled", 0.9095,
-     "胰腺 CellTypist 合并 precision（= F60 的未舍入值；与 F117 同一批供者）", "摘要/结果"),
+     "胰腺 CellTypist 合并 precision（Fetal_Human_Pancreas 模型；v2 起仅作敏感性，正文改引 F172–F174）", "敏感性"),
 
     # ===== 正文期补充（2026-12-14 起，写 §Methods/§Results/§Discussion 时按需补）=====
     # 产物由 `code/a_text_support.py` 生成（只读既有表，不重跑任何分析），六项自检全过。
@@ -329,11 +332,11 @@ A = [
      "author", 2765, "肺 COL1A1 的作者参考细胞数", "§Results 2.2"),
     ("F143", "a6/rho_endpoint_plus.csv", {"dataset": "01ff5cf0", "rule": "markerPDGFRA"},
      "rho", 0.8571, "肺 PDGFRA 的 rho（与结肠 0.879 同量级、precision 亦同，见报告标准 §2 对冲反例）", "§Results"),
-    # §2.3 的「实测值 vs 零错判中位」需要逐单元的差额与百分比位置——原表只有 floor_med，
-    # 差额由 a_report_corrections 落在 ceil_med 表里（rho_minus_ceil / halfwidth / position）
+    # §2.3 的「实测值 vs 端点抽样参考中位」需要逐单元的差额与百分比位置——原表只有 floor_med，
+    # 差额由 a_report_corrections 落在 ceil_med 表里（沿用源表残差；rho_minus_ceil / halfwidth / position）
     ("F144", "coupling/reporting_standard/floor_gate_correct.csv",
      {"dataset": "05a8c945", "rule": "ruleA"}, "rho_minus_ceil", 0.0151,
-     "结肠 ruleA：实测 rho 减零错判中位（全文唯一为正的单元）", "§Results 2.3"),
+     "结肠 ruleA：实测 rho 减端点抽样参考中位（沿用源表残差 0.0151；ruleA 中唯一为正；30 单元中另有 CZI ruleC 为正）", "§Results 2.3"),
     ("F145", "dilution/real_points.csv", {"cohort": "GSE198732"}, "recall_median", 0.735,
      "198732 逐样本 recall 中位（正文「召回 0.735」；合并口径是 0.645，两个不可混）", "§Results 2.3"),
     # 肺基线单元的 rho：与 F41 同值、不同规则标签。**两条编号指向同一个数是有意的**——
@@ -378,13 +381,13 @@ A = [
      "最极端一例的作者参考细胞数（= 真阳，不是作者 CAF 总数）", "Fig.1b"),
     # 图 5 图注的四象限计数（此前只有文字，没有产物）
     ("F159", "coupling/reporting_standard/quadrants.csv", {"cell": "pass_pass"},
-     "n_units", 15, "rho 过线且 precision 达标：15 个单元", "Fig.5a"),
+     "n_units", 18, "rho≥0.85 且 precision≥0.60（可用线）：18 个单元", "Fig.5a"),
     ("F160", "coupling/reporting_standard/quadrants.csv", {"cell": "pass_fail"},
-     "n_units", 5, "**rho 过线但 precision 不达标**：5 个单元（假通过）", "Fig.5a"),
+     "n_units", 2, "**rho 过线但 precision 低于可用线 0.60**：2 个单元（假通过）", "Fig.5a"),
     ("F161", "coupling/reporting_standard/quadrants.csv", {"cell": "fail_pass"},
-     "n_units", 6, "rho 未过线但 precision 达标：6 个单元（反向）", "Fig.5a"),
+     "n_units", 7, "rho 未过线但 precision ≥0.60：7 个单元（反向）", "Fig.5a"),
     ("F162", "coupling/reporting_standard/quadrants.csv", {"cell": "fail_fail"},
-     "n_units", 4, "两边都不达标：4 个单元", "Fig.5a"),
+     "n_units", 3, "两边都不达标：3 个单元", "Fig.5a"),
     # 图 2 图注（A2）：第三个乳腺队列的队列级点，此前只有合并口径（F51）
     ("F163", "dilution/A2_points.csv", {"cohort": "CZI/ARTEMIS"},
      "precision_median", 0.748, "CZI/ARTEMIS 逐供者 precision 中位（图 2a 标注「P 0.75」；合并口径见 F51）", "Fig.2a"),
@@ -414,6 +417,77 @@ A = [
      {"subset": "n=26  全部样本（含作者 CAF<20 的 3 例）"},
      "precision_pooled", 0.573,
      "GSE176078 全部 26 个测序样本的合并 precision（与主口径 F47 对照）", "§2.3 / Fig.2b"),
+
+    # ===== v2 改写：胰腺 CellTypist 成人模型网格（2026-12-16）=====
+    # 背景：31f657dc 是成人正常胰腺（20 供者 22–77 岁），原 A-7 用 Fetal_Human_Pancreas 时
+    # 写进摘要/§2.6 的 0.909/0.938 只在胎儿模型下成立；v2 改为 4 个含基质类的成人模型网格，
+    # 三个单研究模型（Fasolino/Tosti/Muraro）为跨研究参考，合并模型为同源天花板。
+    ("F172", "a7_adult/a7b_model_comparison.csv", {"key": "AdultFasolino", "set": "own"},
+     "precC", 0.7342,
+     "胰腺：成人单研究模型（Fasolino）合并 precision（三个单研究模型的下限，v2 摘要/§2.6）", "摘要/§2.6"),
+    ("F173", "a7_adult/a7b_model_comparison.csv", {"key": "AdultMuraro", "set": "own"},
+     "precC", 0.9488,
+     "胰腺：成人单研究模型（Muraro）合并 precision（三个单研究模型的上限，v2 摘要/§2.6）", "摘要/§2.6"),
+    ("F174", "a7_adult/a7b_model_comparison.csv", {"key": "AdultCombined", "set": "own"},
+     "precC", 0.9982,
+     "胰腺：成人合并模型 precision（标签集与参考相同，同源天花板，非独立估计）", "摘要/§2.6"),
+    ("F175", "a7_adult/a7b_model_comparison.csv", {"key": "AdultFasolino", "set": "own"},
+     "rho_AC", 0.8662,
+     "胰腺：成人单研究模型 rho(A,C) 下限（v2 摘要/§2.6；三个单研究模型均过 0.85）", "摘要/§2.6"),
+    ("F176", "a7_adult/a7b_model_comparison.csv", {"key": "AdultTosti", "set": "own"},
+     "rho_AC", 0.982,
+     "胰腺：成人单研究模型 rho(A,C) 上限（v2 摘要/§2.6）", "摘要/§2.6"),
+    ("F177", "a7_adult/a7b_model_comparison.csv", {"key": "AdultCombined", "set": "own"},
+     "rho_AC", 1.0,
+     "胰腺：成人合并模型 rho(A,C)（同源天花板）", "摘要/§2.6"),
+    ("F178", "a7_adult/curated_agreement.csv", {"donor": "AFES448"},
+     "per_cell_agreement", 0.97088,
+     "合并成人模型逐细胞回判与 Curated_annotation 一致率（AFES448）", "§2.6/Methods 4.4"),
+    ("F179", "a7_adult/curated_agreement.csv", {"donor": "D30"},
+     "per_cell_agreement", 0.98397,
+     "合并成人模型逐细胞回判与 Curated_annotation 一致率（D30）", "§2.6/Methods 4.4"),
+    ("F180", "a7_adult/curated_agreement.csv", {"donor": "TUM_13"},
+     "per_cell_agreement", 0.97363,
+     "合并成人模型逐细胞回判与 Curated_annotation 一致率（TUM_13）", "§2.6/Methods 4.4"),
+    ("F181", "a7_adult/pancreas_metadata.csv", {}, "n_donors", 20,
+     "31f657dc 供者数（h5ad obs donor_id；v2 更正为 adult normal pancreas）", "Methods 4.1"),
+    ("F182", "a7_adult/pancreas_metadata.csv", {}, "age_min", 22,
+     "31f657dc 最小年龄（development_stage）", "Methods 4.1"),
+    ("F183", "a7_adult/pancreas_metadata.csv", {}, "age_max", 77,
+     "31f657dc 最大年龄（development_stage）", "Methods 4.1"),
+    ("F184", "a7_adult/pancreas_metadata.csv", {}, "disease_normal_frac", 1.0,
+     "31f657dc disease 全为 normal", "Methods 4.1"),
+    ("F185", "a7_adult/pancreas_metadata.csv", {}, "n_studies", 4,
+     "31f657dc 汇总 4 项原始研究（Dataset 列）", "Methods 4.1"),
+    ("F186", "a7_adult/pancreas_metadata.csv", {}, "n_assays", 3,
+     "31f657dc 含 3 种 assay（10x 3' v2 / 10x 3' v3 / CEL-seq2）", "Methods 4.1"),
+    # ===== v2 改写：A1 双 rho 口径（endpoint 为主；compartment-share 并列，2026-12-16）=====
+    ("F187", "dilution/real_points.csv", {"cohort": "GSE176078"}, "rho_comp", 0.910,
+     "GSE176078 区室占比口径 Spearman rho（Table 2；与 F01 的 endpoint rho 并列）", "§1/§2.3/Table 2"),
+    ("F188", "dilution/real_points.csv", {"cohort": "GSE198732"}, "rho_comp", 0.748,
+     "GSE198732 区室占比口径 Spearman rho（Table 2；低于 0.85，主文主动交代翻转）", "§1/§2.3/Table 2"),
+    ("F189", "dilution/n_sensitivity.csv",
+     {"subset": "n=26  全部样本（含作者 CAF<20 的 3 例）"}, "rho_comp", 0.782,
+     "GSE176078 全部 26 个测序样本的区室占比口径 rho（Table 2；与 F170 并列）", "Table 2"),
+    # ===== 2026-12-16 第二轮 A1 补全：Table 2 扩为 ruleA 六队列 + 30 单元双口径 =====
+    ("F190", "a6/rho_comp_plus.csv", {"dataset": "01ff5cf0", "rule": "ruleA"}, "rho_comp", 0.925,
+     "肺 ruleA 区室占比口径 rho（Table 2；与 F41 的 endpoint 0.468 并列）", "§2.3/Table 2"),
+    ("F191", "a6/rho_comp_plus.csv", {"dataset": "05a8c945", "rule": "ruleA"}, "rho_comp", 0.967,
+     "结肠 ruleA 区室占比口径 rho（Table 2；与 F46 并列）", "§2.3/Table 2"),
+    ("F192", "a6/rho_comp_plus.csv", {"dataset": "31f657dc", "rule": "ruleA"}, "rho_comp", 0.420,
+     "胰腺 ruleA 区室占比口径 rho（Table 2；与 F146 的 endpoint 0.846 并列）", "§2.3/Table 2"),
+    ("F193", "a6/rho_comp_plus.csv", {"dataset": "CZI_TNBC101", "rule": "ruleA"}, "rho_comp", 0.956,
+     "CZI/ARTEMIS ruleA 区室占比口径 rho（Table 2；与 F52 并列）", "§2.3/Table 2"),
+    ("F194", "a6/rho_comp_summary.csv", {}, "n_pass_endpoint", 20,
+     "30 单元中 endpoint 口径通过 0.85 的单元数", "§2.3/§3.4"),
+    ("F195", "a6/rho_comp_summary.csv", {}, "n_pass_comp", 17,
+     "30 单元中 compartment-share 口径通过 0.85 的单元数", "§2.3/§3.4"),
+    ("F196", "a6/rho_comp_summary.csv", {}, "n_flip_ep_to_comp", 6,
+     "30 单元中 endpoint 过、compartment-share 不过的单元数（ep→comp 翻转）", "§2.3"),
+    ("F197", "a6/rho_comp_summary.csv", {}, "n_flip_comp_to_ep", 3,
+     "30 单元中 compartment-share 过、endpoint 不过的单元数（comp→ep 翻转）", "§2.3"),
+    ("F198", "a6/rho_comp_summary.csv", {}, "n_flip_total", 9,
+     "30 单元中两口径判定不同的单元总数（6+3）", "§2.3"),
 
     # ===== §6 C2 承重：跨单元秩相关（★ 2026-12-14 更正过一次符号，见变更记录）=====
     ("F70", "a6/cross_unit_spearman.csv",
@@ -493,6 +567,178 @@ A = [
     # ===== §7 关键结构量 =====
     ("F80", "dilution/n_sensitivity.csv", {"subset": "n=23  作者 CAF ≥20（主口径）"},
      "rho_endpoint", 0.935, "176078 主口径 n=23 的 rho（供『n 敏感性』表）", "§1 注"),
+
+    # ===== DSH 数据核对后的 v3 修订（2026-12-17）=====
+    # 端点抽样参考分布扩展到 6 队列 × 5 规则 = 30 单元（rho_floor_observed_p / floor_gate_correct）
+    ("F199", "coupling/reporting_standard/floor_gate_correct.csv",
+     {"dataset": "GSE176078", "rule": "ruleA"}, "ceil_med", 0.9792,
+     "GSE176078 ruleA 端点抽样参考中位（23 供者）", "§2.3"),
+    ("F200", "coupling/reporting_standard/floor_gate_correct.csv",
+     {"dataset": "GSE176078", "rule": "ruleA"}, "ceil_lo", 0.9486,
+     "GSE176078 ruleA 参考区间下界（实测 0.935 在区间下方）", "§2.3"),
+    ("F201", "coupling/reporting_standard/floor_gate_correct.csv",
+     {"dataset": "GSE176078", "rule": "ruleA"}, "ceil_hi", 0.9931,
+     "GSE176078 ruleA 参考区间上界", "§2.3"),
+    ("F202", "coupling/reporting_standard/floor_gate_correct.csv",
+     {"dataset": "GSE198732", "rule": "ruleA"}, "ceil_med", 0.9474,
+     "GSE198732 ruleA 端点抽样参考中位（26 供者）", "§2.3"),
+    ("F203", "coupling/reporting_standard/floor_gate_correct.csv",
+     {"dataset": "GSE198732", "rule": "ruleA"}, "ceil_lo", 0.8879,
+     "GSE198732 ruleA 参考区间下界（实测 0.899 在区间内）", "§2.3"),
+    ("F204", "coupling/reporting_standard/floor_gate_correct.csv",
+     {"dataset": "GSE198732", "rule": "ruleA"}, "ceil_hi", 0.9774,
+     "GSE198732 ruleA 参考区间上界", "§2.3"),
+    ("F205", "coupling/reporting_standard/floor_gate_correct.csv",
+     {"dataset": "CZI_TNBC101", "rule": "ruleA"}, "ceil_lo", 0.9749,
+     "CZI ruleA 参考区间下界（实测 0.929 在其下方）", "§2.3"),
+    ("F206", "coupling/reporting_standard/floor_gate_correct.csv",
+     {"dataset": "05a8c945", "rule": "ruleA"}, "ceil_hi", 0.9765,
+     "结肠 ruleA 参考区间上界（实测 0.983 在其上方）", "§2.3"),
+    ("F207", "coupling/reporting_standard/support_metrics.csv", {"metric": "floor_below"},
+     "value", 19, "30 单元中观测 rho 低于参考区间下界", "§2.3"),
+    ("F208", "coupling/reporting_standard/support_metrics.csv", {"metric": "floor_inside"},
+     "value", 9, "30 单元中观测 rho 落在参考区间内", "§2.3"),
+    ("F209", "coupling/reporting_standard/support_metrics.csv", {"metric": "floor_above"},
+     "value", 2, "30 单元中观测 rho 高于参考区间上界（colon ruleA、CZI ruleC）", "§2.3"),
+    ("F210", "coupling/reporting_standard/support_metrics.csv", {"metric": "floor_ruleA_below"},
+     "value", 3, "六队列 ruleA 中低于参考区间下界的个数（lung, CZI, GSE176078）", "§2.3"),
+    ("F211", "coupling/reporting_standard/support_metrics.csv", {"metric": "floor_ruleA_inside"},
+     "value", 2, "六队列 ruleA 中落在参考区间内的个数（pancreas, GSE198732）", "§2.3"),
+    ("F212", "coupling/reporting_standard/support_metrics.csv", {"metric": "floor_ruleA_above"},
+     "value", 1, "六队列 ruleA 中高于参考区间上界的个数（colon）", "§2.3"),
+    # 状态偏差与 parity 条件的实测值
+    ("F213", "coupling/empirical_coupling.csv", {"cohort": "GSE198732"}, "ep_bias", 0.3888,
+     "GSE198732 实测状态偏差 +0.389 log2（与 Fig.4d 绿星一致）", "§2.5"),
+    ("F214", "coupling/empirical_coupling.csv", {"cohort": "GSE176078"}, "ep_bias", 0.5033,
+     "GSE176078 实测状态偏差 +0.503 log2（Fig.4d 蓝星）", "§2.5"),
+    ("F215", "coupling/reporting_standard/parity_bound.csv", {"metric": "ep_bias_inside_max_abs"},
+     "value", 0.0078, "同质模拟中 |β|≤ln(1/μ̄) 内 ep_bias 绝对值最大（正文写 0.008）", "§2.5"),
+    ("F216", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "over_parity_gse198732_ruleA"}, "value", 5,
+     "GSE198732 ruleA 中 called/author>1 的样本数（5/26）", "§2.5"),
+    ("F217", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "max_ratio_gse198732_ruleA"}, "value", 1.6719,
+     "GSE198732 ruleA 最大 called/author（RM142；正文写 1.67-fold）", "§2.5"),
+    # 样本流与表分母（F5）
+    ("F218", "coupling/reporting_standard/support_metrics.csv", {"metric": "n_screened"},
+     "value", 709, "六队列筛查总数（709→390）", "Methods 4.1"),
+    ("F219", "coupling/reporting_standard/support_metrics.csv", {"metric": "n_retained"},
+     "value", 390, "主矩阵保留供者数", "Methods 4.1"),
+    ("F220", "coupling/reporting_standard/support_metrics.csv", {"metric": "n_excluded"},
+     "value", 319, "排除总数（3+8+303+3+2）", "Methods 4.1"),
+    ("F221", "coupling/reporting_standard/support_metrics.csv", {"metric": "excluded_lung"},
+     "value", 3, "肺排除 3", "Methods 4.1"),
+    ("F222", "coupling/reporting_standard/support_metrics.csv", {"metric": "excluded_pancreas"},
+     "value", 8, "胰腺排除 8", "Methods 4.1"),
+    ("F223", "coupling/reporting_standard/support_metrics.csv", {"metric": "excluded_colon"},
+     "value", 303, "结肠排除 303", "Methods 4.1"),
+    ("F224", "coupling/reporting_standard/support_metrics.csv", {"metric": "excluded_gse176078"},
+     "value", 3, "GSE176078 排除 3（参考成纤维<20）", "Methods 4.1"),
+    ("F225", "coupling/reporting_standard/support_metrics.csv", {"metric": "excluded_gse198732"},
+     "value", 2, "GSE198732 排除 2（QC 后 <300 细胞）", "Methods 4.1"),
+    ("F226", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "gse176078_cid3941_fib"}, "value", 8, "CID3941 参考成纤维 8", "Methods 4.1"),
+    ("F227", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "gse176078_cid3948_fib"}, "value", 15, "CID3948 参考成纤维 15", "Methods 4.1"),
+    ("F228", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "gse176078_cid4513_fib"}, "value", 13, "CID4513 参考成纤维 13", "Methods 4.1"),
+    ("F229", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "gse198732_rm172_cells"}, "value", 110, "RM172 QC 后细胞 110", "Methods 4.1"),
+    ("F230", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "gse198732_rm176_cells"}, "value", 171, "RM176 QC 后细胞 171", "Methods 4.1"),
+    ("F231", "coupling/reporting_standard/support_metrics.csv", {"metric": "per_donor_rows"},
+     "value", 704, "S1 行数 = 390 + 314", "Methods 4.1/5.1"),
+    ("F232", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "per_donor_skipped_rows"}, "value", 314, "S1 跳过行（三 CELLxGENE 队列）", "Methods 4.1"),
+    ("F233", "coupling/reporting_standard/support_metrics.csv", {"metric": "identity_rows"},
+     "value", 1459, "恒等式表行数（312×5−101）", "§2.4"),
+    ("F234", "coupling/reporting_standard/support_metrics.csv", {"metric": "identity_donors"},
+     "value", 312, "恒等式表供者数（三 CELLxGENE 队列）", "§2.4"),
+    ("F235", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "identity_missing_pairs"}, "value", 101, "缺失 donor×rule 组合 101", "§2.4"),
+    ("F236", "coupling/reporting_standard/support_metrics.csv", {"metric": "r2_rows"},
+     "value", 132, "第三界标定表行数（27×5−3）", "Methods 4.1"),
+    ("F237", "coupling/reporting_standard/support_metrics.csv", {"metric": "r2_donors"},
+     "value", 27, "第三界标定表供者数", "Methods 4.1"),
+    ("F238", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "r2_missing_pairs"}, "value", 3, "缺失 ruleB 的供者 3", "Methods 4.1"),
+    # a7 配对口径（F5 的第二套分母）
+    ("F239", "a7/a7_summary.csv", {"dataset": "01ff5cf0"}, "n_donors", 18,
+     "肺 a7 配对口径供者 18（主矩阵 15）", "Methods 4.1"),
+    ("F240", "a7/a7_summary.csv", {"dataset": "01ff5cf0"}, "n_pairs", 18,
+     "肺 a7 配对数 18", "Methods 4.1"),
+    ("F241", "a7/a7_summary.csv", {"dataset": "05a8c945"}, "n_donors", 535,
+     "结肠 a7 配对口径供者 535（主矩阵 285）", "Methods 4.1"),
+    ("F242", "a7/a7_summary.csv", {"dataset": "05a8c945"}, "n_pairs", 371,
+     "结肠 a7 配对数 371", "Methods 4.1"),
+    ("F243", "a7/a7_summary.csv", {"dataset": "31f657dc"}, "n_donors", 19,
+     "胰腺 a7 配对口径供者 19（主矩阵 12）", "Methods 4.1"),
+    ("F244", "a7/a7_summary.csv", {"dataset": "31f657dc"}, "n_pairs", 14,
+     "胰腺 a7 配对数 14", "Methods 4.1"),
+    # 恒等式适用条件（F6）：GSE198732 的 pooled recall/FN
+    ("F245", "a6/summary_pooled_plus.csv", {"dataset": "GSE198732", "rule": "ruleA"},
+     "recall_pooled", 0.6453, "GSE198732 ruleA 合并 recall（正文写 0.645；FN>0，d 简化式不适用）", "§2.4"),
+    ("F246", "a6/summary_pooled_plus.csv", {"dataset": "GSE198732", "rule": "ruleA"},
+     "fn", 5140, "GSE198732 ruleA 漏检细胞数 FN", "§2.4"),
+    # 纯度三档阈值与 18/18（F8）
+    ("F247", "coupling/reporting_standard/support_metrics.csv", {"metric": "purity_calib_rows"},
+     "value", 132, "标定组合数（r2_donors，132 = 27×5−3）", "Methods 4.3"),
+    ("F248", "coupling/reporting_standard/support_metrics.csv", {"metric": "purity_ge_0.5"},
+     "value", 18, "独立面板纯度 purInd（purity_outInd）≥0.5 的组合数", "Methods 4.3/§3.3"),
+    ("F249", "coupling/reporting_standard/support_metrics.csv",
+     {"metric": "purity_ge_0.5_prec_lt_0.5"}, "value", 18, "purInd ≥0.5 的 18 个组合中 precision<0.5 的仍为 18 个（18/18）", "Methods 4.3/§3.3"),
+    ("F250", "coupling/reporting_standard/support_metrics.csv", {"metric": "purity_threshold_low"},
+     "value", 0.15, "D2 单阈值 / D3 三档下界（采用值）", "Methods 4.3"),
+    ("F251", "coupling/reporting_standard/support_metrics.csv", {"metric": "purity_threshold_high"},
+     "value", 0.5, "D3 判不合格电平（D2 不使用）", "Methods 4.3/Fig.6a"),
+    ("F252", "coupling/reporting_standard/support_metrics.csv", {"metric": "rho_pass_line"},
+     "value", 0.85, "约定通过线 rho = 0.85（定义值）", "Methods 4.3"),
+    ("F253", "coupling/reporting_standard/support_metrics.csv", {"metric": "usable_precision_line"},
+     "value", 0.60, "可用 precision 线 0.60（Figs. 1b/2/5c；四象限所用）", "Methods 4.3"),
+    ("F254", "coupling/reporting_standard/support_metrics.csv", {"metric": "standard_target"},
+     "value", 0.75, "报告标准目标 precision/recall ≥ 0.75（哨兵推导）", "Methods 4.3"),
+    # ===== a8 决策表：约定 rho 线 × 可用 precision 线的并排判定（2026-12-17，投稿前评估 §三.4）=====
+    # 动机：评估要求「使用报告集能多认出哪些失败、误排多少可用单元」。不改任何既有产物，
+    # 只把 30 单元的 endpoint rho 与 pooled precision 重分成四格并落表；四格计数与 F159–F162
+    # （quadrants.csv）一致性由脚本自检 A 逐格对账；区室占比口径仅作敏感性。
+    ("F255", "a8/decision_metrics.csv", {"metric": "n_units"}, "value", 30,
+     "决策表单元数（6 队列 × 5 规则）", "投稿前评估（a8）"),
+    ("F256", "a8/decision_metrics.csv", {"metric": "rho_pass_n"}, "value", 20,
+     "endpoint rho ≥ 0.85 的单元数（30 单元中）", "投稿前评估（a8）"),
+    ("F257", "a8/decision_metrics.csv", {"metric": "rho_fail_n"}, "value", 10,
+     "endpoint rho < 0.85 的单元数", "投稿前评估（a8）"),
+    ("F258", "a8/decision_metrics.csv", {"metric": "precision_usable_n"}, "value", 25,
+     "pooled precision ≥ 0.60 的单元数", "投稿前评估（a8）"),
+    ("F259", "a8/decision_metrics.csv", {"metric": "precision_low_n"}, "value", 5,
+     "pooled precision < 0.60（可用线以下）的单元数", "投稿前评估（a8）"),
+    ("F260", "a8/decision_metrics.csv", {"metric": "pass_pass_n"}, "value", 18,
+     "rho 过线且 precision 达标的单元数（与 F159 同源重算）", "投稿前评估（a8）"),
+    ("F261", "a8/decision_metrics.csv", {"metric": "pass_fail_n"}, "value", 2,
+     "rho 过线而 precision < 0.60 的单元数（漏放；与 F160 同源重算；胰腺 ruleB、GSE176078 markerCOL1A1）", "投稿前评估（a8）"),
+    ("F262", "a8/decision_metrics.csv", {"metric": "fail_pass_n"}, "value", 7,
+     "rho 未过线而 precision ≥ 0.60 的单元数（误排除；与 F161 同源重算）", "投稿前评估（a8）"),
+    ("F263", "a8/decision_metrics.csv", {"metric": "fail_fail_n"}, "value", 3,
+     "rho 未过线且 precision < 0.60 的单元数（与 F162 同源重算）", "投稿前评估（a8）"),
+    ("F264", "a8/decision_metrics.csv", {"metric": "pass_rate_among_low"}, "value", 0.4,
+     "precision<0.60 的 5 个单元中 rho 过线的比例（2/5，漏放率）", "投稿前评估（a8）"),
+    ("F265", "a8/decision_metrics.csv", {"metric": "fail_rate_among_usable"}, "value", 0.28,
+     "precision≥0.60 的 25 个单元中 rho 未过线的比例（7/25，误排除率）", "投稿前评估（a8）"),
+    ("F266", "a8/decision_metrics.csv", {"metric": "disagreement_rate"}, "value", 0.3,
+     "两条线判定不一致的单元占比（9/30）", "投稿前评估（a8）"),
+    ("F267", "a8/decision_metrics.csv", {"metric": "comp_rho_pass_n"}, "value", 17,
+     "区室占比口径 rho ≥ 0.85 的单元数（敏感性）", "投稿前评估（a8）"),
+    ("F268", "a8/decision_metrics.csv", {"metric": "comp_pass_fail_n"}, "value", 1,
+     "区室占比口径：rho 过线而 precision < 0.60（漏放）", "投稿前评估（a8）"),
+    ("F269", "a8/decision_metrics.csv", {"metric": "comp_fail_pass_n"}, "value", 9,
+     "区室占比口径：rho 未过线而 precision ≥ 0.60（误排除）", "投稿前评估（a8）"),
+    ("F270", "a8/decision_metrics.csv", {"metric": "comp_fail_fail_n"}, "value", 4,
+     "区室占比口径：rho 未过线且 precision < 0.60", "投稿前评估（a8）"),
+    ("F271", "a8/decision_metrics.csv", {"metric": "comp_pass_rate_among_low"}, "value", 0.2,
+     "区室占比口径漏放率（1/5）", "投稿前评估（a8）"),
+    ("F272", "a8/decision_metrics.csv", {"metric": "comp_fail_rate_among_usable"}, "value", 0.36,
+     "区室占比口径误排除率（9/25）", "投稿前评估（a8）"),
+    ("F273", "a8/decision_metrics.csv", {"metric": "comp_disagreement_rate"}, "value", 0.3333,
+     "区室占比口径不一致率（10/30）", "投稿前评估（a8）"),
 ]
 
 
@@ -539,7 +785,6 @@ def fnum(x):
 PENDING = {
     "95%CI 端点": "dilution_curves.csv 的 *_lo/*_hi",
     "逐供者分位数": "summary_medians_plus.csv 的 P_min/P_max",
-    "A-4 状态终点偏差": "coupling_curves.csv 的 ep_bias",
     "A-6 FP 构成": "summary_pooled_plus.csv 的 fp_share",
     "假通过率": "null_fpr.csv 的 rho_pass",
     "地板表归一化值": "rho_floor_observed_p.csv 的 rho_minus_floor_med",
@@ -789,6 +1034,75 @@ def write_md(results, fails, manifest):
              "**连带影响**：原来写的「15 单元为负、30 单元变正 → 符号翻转」是假结论，"
              "真实情况是「两个口径都接近零且不显著」 |\n")
 
+    L.append("| 2026-12-16 | **A-7 / A-7b 代码审计补丁**（主表数值零变化；重生成 A7_REPORT、a7_summary、模型对比表） | "
+             "逐行复审计 CellTypist 对照代码，修 6 处：①`a7_celltypist.py` 在 `majority_vote=False` 时仍跑 "
+             "HVG(seurat_v3)/PCA/leiden，结肠 `Wu_2024_Cell.COAD15`、`deVries_2023_Nature.HTO1` 在该段 loess 抛 "
+             "ValueError 被记 error 丢掉（best-match 用不到这段）→ 以 `MAJORITY_VOTE=False` 门控；"
+             "**未重跑结肠**，F65/F66/F69 仍为 533 供者旧值，回收 2 供者待 v2 决定；"
+             "②`pos` 掩码在全集算却用 kept 长度索引（掉任一细胞即 IndexError）→ 对齐 `kept`，并落 "
+             "`n_cells_kept`/`n_dropped`（本期各队列均为 0）；③`a7_summarize.med()` 偶数取上中位 → 改真中位，"
+             "肺 J(A,C) 0.7525→0.7263、J(A,B) 0.7649→0.7423、结肠 J(A,C) 0.6059→0.6033（precision/rho 不变，"
+             "F60–F69 不受影响）；④报告表 `n` 改为 n_ok / n_pairs，并补第 5 条边界"
+             "（n_pairs 差异来自零分母端点，不是丢细胞；原 A7B 报告归因错误已改）；"
+             "⑤单数据集目录（成人 4 模型）不再照抄三队列判定文案，加 `--runner` 抬头；"
+             "⑥删死函数 `hermetic_adata`、改过期模型名注释、注释掉未运行的 `GSE176078` 配置；"
+             "meta 增记 `model_md5`/`majority_vote`。新增 `code/a7b_compare.py` 重生成 "
+             "`results/a7_adult/a7b_model_comparison.csv`（原表无生成脚本；J 口径统一为全部有定义行，"
+             "共同 12 供者行自检 rho_AB 恒 0.9579），`code/a7b_curated_agreement.py` 落逐细胞一致率"
+             "（AFES448/D30/TUM_13 = 97.1/98.4/97.4%）。另更正 `A7B_ADULT_REPORT.md` 两处：成人合并模型元数据 "
+             "`source: TBD`，不能称「训练来源即四篇研究」（可证的是 14 标签与 Curated_annotation 逐一相同 + "
+             "逐细胞 97–98%）；「15/19 完全相等」含 4 个 0 对 0 |\n")
+    L.append("| 2026-12-16 | **稿件 v2：CellTypist 成人模型网格 + 胰腺队列标签更正**（新增 F172–F186，25 个文件重登记） | "
+             "①Table 1/Table S8 的 `31f657dc` 由 `fetal normal` 改为 `normal (adult)`，来源引用由 [16] 改为 [10]（Xu et al. 2023）；"
+             "Methods 4.1 增补元数据事实（20 供者、22–77 岁、disease 全 normal、4 项原始研究、3 种 assay；F181–F186，"
+             "产物 `results/a7_adult/pancreas_metadata.csv`，脚本 `code/a7b_pancreas_metadata.py`）；"
+             "②§2.2「胎胰」改「胰腺」，并把「只能是组织差异」改为叠加研究/assay 构成差异；"
+             "③§2.6 改写为成人模型网格：三个成人单研究模型精度 0.734–0.949（F172/F173）、rho 0.866–0.982（F175/F176），"
+             "合并模型 0.998/1.000（F174/F177，同源天花板，逐细胞一致率 F178–F180）；原胎胰 0.909/0.938（F120/F117）降为敏感性；"
+             "F133（0.648）留在冻结清单但正文不再引用；④摘要中英文同步改写，词数压回 ≤350；⑤Methods 4.4 增补模型选择留痕与同源说明 |\n")
+    L.append("| 2026-12-16 | **稿件 v2：A1 双 rho 口径**（新增 F187–F189） | "
+             "主指标保持 endpoint；§1 改写为同时定义 endpoint 与 compartment-share 两个每样本比例并声明未限定 rho=endpoint；"
+             "§2.3 第 3 段限定「endpoint 口径」，其后新增一段 + Table 2 并列两口径 rho（GSE176078 0.910/0.935、"
+             "GSE198732 0.748/0.899、26 样本 0.782/0.867）并主动交代 GSE198732 在 compartment 口径跌破 0.85 的翻转；"
+             "Methods 4.3 补两个 rho 的定义、主次理由与「两口径不互换」；§3.4 补一句定义边界；"
+             "摘要中英文同步（≤350 词仍成立）。 |\n")
+    L.append("| 2026-12-16 | **稿件 v2：A1 双 rho 口径补全**（新增 F190–F198；新增 `code/a6_rho_comp.py`） | "
+             "①Table 2 扩为 ruleA 六队列（01ff5cf0 肺、05a8c945 结肠、31f657dc 胰腺、CZI_TNBC101 乳腺、"
+             "GSE176078、GSE198732）+ GSE176078 全 26 样本行，endpoint 与 compartment-share 两列并列；"
+             "②§2.3 补 30 单元全矩阵两口径结果：endpoint 通过 20/30、compartment-share 通过 17/30，"
+             "9 个单元翻转（6 个 endpoint_only、3 个 comp_only）；"
+             "③§3.4 定义边界由「两个乳腺队列更低」改为六队列双向变化并引 30 单元通过数；"
+             "④Methods 4.3 补两口径已对 30 单元报告（Table S3）；Methods 5.1 S3 行与 `a_suppl_pack.py` "
+             "的 S3 同步加 `rho_comp` 列；⑤`results/a6/rho_comp_plus.csv`、`rho_comp_summary.csv` 与 "
+             "`supplementary/Table_S3_unit_matrix.csv`、`Additional_file_1.xlsx`、`README.md` 重建。 |\n")
+    L.append("| 2026-12-17 | **A-7 产物同步为 DSH 复现版 + S1 行序稳定化**（无新增断言；F60–F69、F116–F120 全过） | "
+             "①用 `PaperA_DSH_check/results/a7*` 替换本地与 `PaperA_manual_check` 的旧 A-7 产物（25 个文件 md5 变更）："
+             "结肠 `05a8c945` 供者 533→535（回收 2 个此前被 loess 异常丢弃的供者），"
+             "`jaccard_author_celltypist_median` 0.6033→0.6004、`jaccard_ruleA_celltypist_median` 0.3926→0.3922、"
+             "`precision_ruleA_pooled` 0.8061→0.806；F65/F66 的 rho 0.973/0.957 不变，F69 0.806 仍在容差内；"
+             "`celltypist_*.csv` 由 26 列增至 28 列（补 `n_cells_kept`、`n_dropped`），`a7_domains.csv` 的 `n_dropped` 由空填 0；"
+             "`a7_adult/` 四个模型目录同步刷新（数值不变，仅 meta 与行尾差异），`A7B_ADULT_REPORT.md` 保留；"
+             "②`code/a_suppl_pack.py` 的 `build_s1()` 按 `(dataset, donor, gsm)` 稳定排序后写出，"
+             "使 S1 CSV 与 xlsx sheet 行序不随上游 `gate_per_donor_all_plus.csv` 行序漂移；"
+             "重建 `supplementary/` 后两端 `Table_S1_per_donor_contingency.csv` md5 同为 `d5a2a834…`（704 行）。 |\n")
+    L.append("| 2026-12-17 | **稿件 v4：DSH v3 复核 F8 残余口径与文字修订**（断言值零变化；229 条仍全过） | "
+             "①**纯度指标命名**：Methods 4.3 改用独立面板定义 `purity_outInd`（`purInd`），并区分字面单标记 "
+             "`pur1`/`pur2`（Table S7 仅作对照）；§3.3 中英文同步点明 18/18 是 `purInd` 口径。"
+             "②**D2/D3 阈值分叉**：Methods 4.3 写明 D2 用单一 0.15 阈值、D3 用 0.5/0.15/0.15 三档；"
+             "Fig. 6 图注中英文同步，不再把三档写成整张 Fig. 6a 的统一规则。"
+             "③**Methods 4.1** 补 `MIN_NONFIB`（≥100 other cells）保留条件，与 Table S8 一致（390 保留供者无变化）。"
+             "④**图 1 图注** 0.513→0.512（与 F12、Fig. 3 统一），并修字面 `/n`；`34_figA1.py` 注释同步。"
+             "⑤Methods 4.3 “Lines and targets” 明确 0.60 线在 Fig. 1b 为 per-sample、Figs. 2/5c 为 pooled。"
+             "⑥`floor_gate_correct.csv` 的 `rho_minus_ceil` 改为沿用源表 `rho_minus_floor_med`（结肠 ruleA "
+             "0.0152→0.0151；S6 与 xlsx 重建），`a_suppl_pack.py` 在 README 加 `floor_*`/`ceil_*` 列名映射；"
+             "`a_text_support.py` 的 purity_threshold_low 备注改为 D2 单阈值/D3 三档下界。"
+             "⑦F108–F110、F144、F248–F251 描述更新（不再是「零错判门控」）；Fig. 6 图注表源文件名改为 `r2_donors.csv`。 |\n")
+    L.append("| 2026-12-17 | **新增 a8 决策表断言 F255–F273**（新脚本 `code/a8_decision_table.py`，产物 "
+             "`results/a8/decision_table.csv` 30 行、`results/a8/decision_metrics.csv` 21 项；既有 229 条断言零变化） | "
+             "投稿前评估 §三.4 要求量化「漏放多少、误排除多少」：endpoint ρ≥0.85 的 20 单元中 2 个 pooled precision<0.60"
+             "（漏放率 2/5 = 0.400），ρ<0.85 的 10 单元中 7 个 precision≥0.60（误排除率 7/25 = 0.280），不一致 9/30 = 0.300；"
+             "四格 18/2/7/3 与 F159–F162 逐格对账一致；区室占比口径敏感性：过线 17、漏放 1、误排 9、不一致 10/30 = 0.333。"
+             "**未改任何既有结果表**，仅新增 `results/a8/` 两表并登记 md5；稿件正文尚未引用，引用时按 R2 先标 [Fn]。 |\n")
     L.append("\n## 本表**没有**覆盖的数字（正文引用前必须补断言）\n\n")
     L.append("> 共 **%d** 类未覆盖（见 `freeze.py` 的 `PENDING` 常量）。"
              "每次 `--audit` 都会重列，无法靠遗忘绕开。\n\n" % len(PENDING))

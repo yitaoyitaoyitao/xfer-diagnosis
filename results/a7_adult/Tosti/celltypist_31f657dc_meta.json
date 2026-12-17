@@ -1,0 +1,18 @@
+{
+  "generated": "2026-12-16T19:31:06",
+  "dataset": "31f657dc",
+  "models": [
+    "Adult_Pancreas_Tostietal.2021",
+    "Immune_All_Low"
+  ],
+  "model_md5": {
+    "Adult_Pancreas_Tostietal.2021": "6b2a3f0ffc3dd33386aa9d46da8c4de0",
+    "Immune_All_Low": "f0ecbcf5687f2dff6dc5a46cecc9dab5"
+  },
+  "majority_vote": false,
+  "celltypist": "1.7.1",
+  "python": "3.10.22",
+  "scanpy": "1.10.4",
+  "n_rows": 20,
+  "elapsed_sec": 158.3
+}

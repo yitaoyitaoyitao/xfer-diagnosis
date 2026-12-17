@@ -29,7 +29,32 @@ def symbols(s):
 
 
 def clean_common(s):
-    return symbols(strip_f(s))
+    s = symbols(strip_f(s))
+    s = re.sub(r"\s+([,.;:])", r"\1", s)
+    return s
+
+
+def build_legends():
+    """Extract English figure legends (+ alt text) from figures/A*_caption.md."""
+    out = []
+    for i in range(1, 7):
+        p = ROOT / "figures" / f"A{i}_caption.md"
+        t = p.read_text(encoding="utf-8").replace("\r\n", "\n")
+        m = re.search(r"^## 图注（English，投稿用）\s*\n(.*?)(?=^## |\Z)", t, re.S | re.M)
+        assert m, p
+        sec = m.group(1).strip()
+        am = re.search(r"\*\*Alt text:\*\*\s*(.*)", sec, re.S)
+        if am:
+            legend_part = sec[:am.start()].strip()
+            alt = "**Alt text:** " + re.sub(r"\s+", " ", am.group(1)).strip()
+        else:
+            legend_part, alt = sec, None
+        legend = re.sub(r"\s+", " ", clean_common(legend_part)).strip()
+        assert legend and not cjk(legend), (i, legend[:60])
+        out.append(legend)
+        if alt:
+            out.append(re.sub(r"\s+", " ", clean_common(alt)).strip())
+    return "\n\n".join(out) + "\n"
 
 
 def no_bq(s):
@@ -168,10 +193,12 @@ s07 = s07.replace("---\n\nDear Editors", "Dear Editors", 1)
 
 # ---- combined manuscript
 abstract_body = build_abstract()[0]
+legend_text = "# Figure legends\n\n" + build_legends()
 combined = (
     "# A rank correlation above threshold does not certify that an annotated compartment is fit for quantitative use\n\n"
     + abstract_body.replace("# Abstract\n\n", "## Abstract\n\n", 1)
     + "\n---\n\n" + s01 + "\n---\n\n" + s03 + "\n---\n\n" + s04 + "\n---\n\n" + s06
+    + "\n---\n\n" + legend_text
 )
 
 OUT.mkdir(exist_ok=True)
@@ -183,6 +210,7 @@ files = {
     "05_title_page.md": s05,
     "06_declarations.md": s06,
     "07_cover_letter.md": s07,
+    "08_figure_legends.md": legend_text,
     "Manuscript.md": combined,
 }
 for name, text in files.items():

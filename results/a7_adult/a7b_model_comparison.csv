@@ -1,0 +1,11 @@
+﻿model,key,set,n_donors_total,n_ok,n_j,n_pairs,J_median,rho_AB,rho_AC,rho_BC,precC,precB,recallC,calledC,TP_C,author_fib
+Fetal_Human_Pancreas,Fetal,own,19,19,15,14,0.7143,0.8855,0.9383,0.9207,0.9095,0.2618,0.743,1802,1639,2206
+Adult_Human_Pancreas,AdultCombined,own,19,19,15,15,1.0,0.9065,1.0,0.9065,0.9982,0.2618,0.9964,2202,2198,2206
+Adult_Pancreas_Fasolinoetal.2022,AdultFasolino,own,19,19,17,15,0.4382,0.9065,0.8662,0.9367,0.7342,0.2618,0.3744,1125,826,2206
+Adult_Pancreas_Tostietal.2021,AdultTosti,own,19,19,19,15,0.6552,0.9065,0.982,0.9353,0.7361,0.2618,0.9306,2789,2053,2206
+Adult_Pancreas_Muraroetal.2016,AdultMuraro,own,19,19,15,12,0.2436,0.9579,0.9152,0.8644,0.9488,0.2618,0.1092,254,241,2206
+Fetal_Human_Pancreas,Fetal,common,19,12,12,12,0.7713,0.9579,0.9579,0.9298,0.9079,0.2754,0.7451,1639,1488,1997
+Adult_Human_Pancreas,AdultCombined,common,19,12,12,12,1.0,0.9579,1.0,0.9579,0.9995,0.2754,0.9965,1991,1990,1997
+Adult_Pancreas_Fasolinoetal.2022,AdultFasolino,common,19,12,12,12,0.5214,0.9579,0.9368,0.9298,0.737,0.2754,0.3776,1023,754,1997
+Adult_Pancreas_Tostietal.2021,AdultTosti,common,19,12,12,12,0.7402,0.9579,0.986,0.9509,0.9317,0.2754,0.9294,1992,1856,1997
+Adult_Pancreas_Muraroetal.2016,AdultMuraro,common,19,12,12,12,0.4259,0.9579,0.9152,0.8644,0.9488,0.2754,0.1207,254,241,1997

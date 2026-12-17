@@ -1,13 +1,18 @@
 {
-  "generated": "2026-12-15T10:37:40",
+  "generated": "2026-12-16T20:50:53",
   "dataset": "05a8c945",
   "models": [
     "Human_Colorectal_Cancer",
     "Immune_All_Low"
   ],
+  "model_md5": {
+    "Human_Colorectal_Cancer": "0015c833e45592602e81f8679bbd5627",
+    "Immune_All_Low": "f0ecbcf5687f2dff6dc5a46cecc9dab5"
+  },
+  "majority_vote": false,
   "celltypist": "1.7.1",
   "python": "3.10.22",
   "scanpy": "1.10.4",
   "n_rows": 588,
-  "elapsed_sec": 6428.1
+  "elapsed_sec": 4943.1
 }

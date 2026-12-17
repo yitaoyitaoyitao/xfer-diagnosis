@@ -1,0 +1,2 @@
+﻿dataset,n_obs,n_vars,n_cell_types,n_donors,cell_type_col,donor_col,x_kind,layers,has_raw,obs_cols
+05a8c945,3790266,28127,43,588,cell_type,donor_id,float(max=6.25),,1,dataset;medical_condition;cancer_type;sample_id;sample_type;tumor_source;replicate;anatomic_region;anatomic_location;tumor_stage;tumor_stage_TNM;tumor_stage_TNM_T;tumor_stage_TNM_N;tumor_stage_TNM_M;tumor_size;tumor_dimensions;tumor_grade;histological_type;microsatellite_status;mismatch_repair_deficiency_status;MLH1_promoter_methylation_status;MLH1_status;KRAS_status;BRAF_status;APC_status;TP53_st

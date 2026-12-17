@@ -1,0 +1,10 @@
+﻿dataset_id,gse_or_source,tier,tissue,disease_scope,assay,cell_count,n_donors,n_cell_types,h5ad_mb,status,role,rule_families,download_note,cohort_group
+9fddb063,GSE176078,Tier A,breast,breast carcinoma,10x 3' v2/v3/5' v1,100064,26,18,847.8,已有（week3 已跑完）,查询队列·乳腺癌主队列,双轨打分门控 / 单标记阈值 / 聚类后 bulk 相关,已本地,肿瘤队列（核心）
+—,GSE198732,本地池,breast,健康乳腺（缩小乳房成形术）,10x 3' v3,—,26,作者 Type 字段,未知,已有（week3 已跑完）,查询队列·正常乳腺,同上,已本地,正常队列（核心）
+—,CZI/ARTEMIS,本地池,breast,乳腺癌（含化疗臂）,10x v2/v3,—,29（101 样本）,作者注释,未知,已有（week3 已跑完）,查询队列·乳腺癌独立平台,同上,已本地,肿瘤队列（核心）
+01ff5cf0,CELLxGENE,Tier A,lung,lung adenocarcinoma,10x 3' v3,117266,18,30,670.5,新（待下载）,查询队列·肺癌,双轨+单标记+bulk 相关（含 fibroblast of lung / epithelial cell of lung / 免疫三类）,CELLxGENE h5ad,肿瘤队列（核心）
+31f657dc,CELLxGENE（HCA harmonization）,Tier B,pancreas,normal,10x 3' v2/v3 + CEL-seq2,121916,20,9,959.6,新（待下载）,查询队列·正常胰腺,成纤维门控（pancreatic stellate cell）+ 单标记阈值 + 聚类后 bulk 相关；免疫侧仅 macrophage，做不了淋巴细胞分群,CELLxGENE h5ad,正常队列（核心）
+4dd00779,CELLxGENE,Tier B,colorectal,normal,10x 3' v1/v2,34772,12,23,223.4,新（待下载）,查询队列·正常结肠,成纤维门控 + 上皮亚型 + 免疫三类均可；缺内皮细胞，无血管类规则,CELLxGENE h5ad,正常队列（核心）
+6c87755e,CELLxGENE（HTAN/HTAPP）,Tier A,breast→lung/liver 转移,breast cancer,10x 3' v2/v3,157531,30,15,1624.2,备选,查询队列·转移灶（增加肿瘤侧多样性）,三类规则（malignant cell / fibroblast / endothelial / 免疫）,CELLxGENE h5ad,备选-肿瘤
+d8da613f,CELLxGENE,Tier B,lung,COVID-19 + normal,10x 3' v3,116313,27,30,501.9,备选,正常肺对照（平台与肺癌队列同类）,三类规则,CELLxGENE h5ad,备选-正常
+GSE312983,GEO,Tier A（受限）,colorectal,colorectal cancer（189 原发瘤）,10x 3'（单核）,未知,189 肿瘤,作者 Tier2 注释,54028.9,备选（受体积限制）,查询队列·结直肠癌（唯一肿瘤侧）,三类规则,54 GB h5ad，需远端切片读取,备选-肿瘤（受限）

@@ -1,0 +1,39 @@
+﻿metric,value,note
+n_screened,709,六队列筛查供者/测序样本总数
+n_retained,390,主矩阵保留供者数（六队列合计）
+n_excluded,319,排除总数 = 709 − 390
+excluded_lung,3,肺：参考成纤维 <20
+excluded_pancreas,8,胰腺：参考成纤维 <20
+excluded_colon,303,结肠：参考成纤维 <20
+excluded_gse176078,3,GSE176078：参考成纤维 <20（3 例）
+excluded_gse198732,2,GSE198732：QC 后 <300 细胞（2 例）
+gse176078_cid3941_fib,8,GSE176078 CID3941 参考成纤维数
+gse176078_cid3948_fib,15,GSE176078 CID3948 参考成纤维数
+gse176078_cid4513_fib,13,GSE176078 CID4513 参考成纤维数
+gse198732_rm172_cells,110,GSE198732 RM172 QC 后细胞数
+gse198732_rm176_cells,171,GSE198732 RM176 QC 后细胞数
+per_donor_rows,704,S1 行数 = 390 保留 + 314 跳过
+per_donor_skipped_rows,314,S1 中三 CELLxGENE 队列的跳过行
+identity_rows,1459,恒等式表行数
+identity_donors,312,恒等式表供者数（三 CELLxGENE 队列）
+identity_missing_pairs,101,312×5 − 1459
+r2_rows,132,第三界标定表行数 = 27×5 − 3
+r2_donors,27,第三界标定表供者数
+r2_missing_pairs,3,27×5 − 132
+over_parity_gse198732_ruleA,5,GSE198732 ruleA 中 called/author >1 的例数
+over_parity_gse198732_ruleA_n,26,GSE198732 ruleA 供者数
+max_ratio_gse198732_ruleA,1.6719,GSE198732 ruleA 最大的 called/author
+purity_calib_rows,132,标定组合数（r2_donors，132 = 27×5−3）
+purity_ge_0.5,18,purInd ≥ 0.5 的组合数
+purity_ge_0.5_prec_lt_0.5,18,其中 precision < 0.5 的组合数（18/18）
+purity_threshold_low,0.15,D2 单阈值 / D3 三档下界（标定后采用）
+purity_threshold_high,0.5,判不合格电平
+rho_pass_line,0.85,约定通过线定义值
+usable_precision_line,0.60,可用 precision 线定义值（Figs. 1b/2/5）
+standard_target,0.75,报告标准目标定义值（哨兵推导用）
+floor_below,19,30 单元：观测低于端点抽样参考区间下界
+floor_inside,9,30 单元：落在区间内
+floor_above,2,30 单元：高于区间上界
+floor_ruleA_below,3,ruleA 六队列：below
+floor_ruleA_inside,2,ruleA 六队列：inside
+floor_ruleA_above,1,ruleA 六队列：above

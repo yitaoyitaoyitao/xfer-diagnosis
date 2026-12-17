@@ -427,7 +427,7 @@ def figure(df, emp, c76, c98, n76, n98):
     ax.plot(c76.beta, c76.ep_bias, "-o", ms=4.2, lw=2.0, color=C_BLUE,
             label="over-calling: pulled toward background")
     ax.plot(c98.beta, c98.ep_bias, "-s", ms=4.0, lw=2.0, color=C_GREEN,
-            label="under-calling: exactly zero, all beta")
+            label="under-calling: zero only while all samples stay below parity")
     ax.axhline(0, color="#999999", lw=1.0)
     for e, col, lab in ((e76, C_BLUE, "observed GSE176078 (%+.2f)" % e76.ep_bias),
                         (e98, C_GREEN, "observed GSE198732 (%+.2f)" % e98.ep_bias)):

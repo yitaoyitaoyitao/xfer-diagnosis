@@ -1,0 +1,8 @@
+{
+  "generated": "2026-12-13T20:01:32",
+  "note": "176078 无逐细胞注释；truth = author CAF，端点 rho 不受 TP 定义影响",
+  "min_caf": 20,
+  "n_rows": 26,
+  "n_ok": 23,
+  "elapsed_sec": 16.0
+}

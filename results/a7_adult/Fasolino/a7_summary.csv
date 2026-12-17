@@ -1,0 +1,2 @@
+﻿dataset,n_donors,n_pairs,model_main,jaccard_author_ruleA_median,jaccard_author_celltypist_median,jaccard_ruleA_celltypist_median,rho_author_ruleA,rho_author_celltypist,rho_ruleA_celltypist,precision_ruleA_pooled,precision_celltypist_pooled,rho_gap_ac_minus_ab,precision_gap_c_minus_b
+31f657dc,19,15,Adult_Pancreas_Fasolinoetal.2022,0.2566,0.4382,0.1575,0.9065,0.8662,0.9367,0.2618,0.7342,-0.0403,0.4724

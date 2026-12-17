@@ -15,9 +15,10 @@ Table S8 —— 各队列「测序样本数 / 纳入供者数 / 剔除理由」�
 
 自检：
   1) 保留供者合计 = 390（Methods 4.1 正文口径）；
-  2) 筛查合计 = 707 = 390 + 317 剔除；
+  2) 筛查合计 = 709 = 390 + 319 剔除（含 GSE176078 3 例与 GSE198732 2 例）；
   3) 各队列保留数与 corpus_cohort.csv 的 n_donors_ok 一致；
-  4) GSE176078：筛查 26、保留 23、剔除 3，剔除者的作者 CAF 总数恰为 8/15/13。
+  4) GSE176078：筛查 26、保留 23、剔除 3，剔除者作者 CAF 为 8/15/13；
+     GSE198732：筛查 28、保留 26、剔除 2（QC 后 110/171 < 300）。
 """
 import csv
 import os
@@ -39,7 +40,7 @@ LABEL = {  # 与 a_text_support.py 的 corpus() 一致；行序沿用正文 Tabl
     "GSE198732": ("breast", "normal (reduction mammoplasty)", "GEO"),
     "GSE176078": ("breast", "tumour", "GEO"),
     "01ff5cf0": ("lung", "tumour-adjacent normal", "CELLxGENE"),
-    "31f657dc": ("pancreas", "fetal normal", "CELLxGENE"),
+    "31f657dc": ("pancreas", "normal (adult)", "CELLxGENE"),
 }
 ORDER = ["05a8c945", "CZI_TNBC101", "GSE198732", "GSE176078", "01ff5cf0", "31f657dc"]
 
@@ -49,8 +50,8 @@ REASON = ("author-annotated target-lineage cells < 20, or other cells < 100 "
 REF = {  # 可引用的已冻结断言（FREEZE.md）
     "05a8c945": "F123, F125",
     "CZI_TNBC101": "F168",
-    "GSE198732": "F167",
-    "GSE176078": "F169, F170, F171",
+    "GSE198732": "F167, F225, F229, F230",
+    "GSE176078": "F169, F170, F171, F224",
     "01ff5cf0": "F121",
     "31f657dc": "F122, F124",
 }
@@ -75,6 +76,13 @@ def main():
     assert len(p176) == 26, "176078 逐样本表应为 26 行，实为 %d" % len(p176)
     assert low_caf == [8, 13, 15], "3 个被剔除样本的作者 CAF 应为 8/15/13，实为 %s" % low_caf
 
+    # GSE198732：gate 表 28 行（26 ok + 2 skipped(QC后<300)）；plus 表只保留 26 行 ok
+    g198 = read("a6/gate_gse198732.csv")
+    assert len(g198) == 28 and sum(1 for r in g198 if r["status"] == "ok") == 26, \
+        "GSE198732 gate 表应为 28 行 / 26 ok"
+    low198 = [r for r in g198 if r["status"] != "ok"]
+    assert sorted(int(float(r["n_cells"])) for r in low198) == [110, 171], low198
+
     corpus = {r["dataset"]: r for r in read("coupling/reporting_standard/corpus_cohort.csv")}
 
     rows = []
@@ -82,6 +90,8 @@ def main():
         organ, cond, src = LABEL[ds]
         if ds == "GSE176078":
             screened, kept, dropped = len(p176), ok[ds], len(low)
+        elif ds == "GSE198732":
+            screened, kept, dropped = len(g198), ok[ds], len(low198)
         else:
             screened, kept, dropped = tot[ds], ok[ds], tot[ds] - ok[ds]
         c = corpus[ds]
@@ -91,6 +101,9 @@ def main():
             if ds == "GSE176078":
                 reason = ("author-annotated fibroblasts < 20 (8, 15 and 13); "
                           "drawn as open symbols in Figs. 1b, 2b")
+            elif ds == "GSE198732":
+                reason = ("after QC < 300 cells (RM172 110, RM176 171); "
+                          "skipped in a5_gate.py")
         else:
             reason = "-"
         rows.append({
@@ -107,7 +120,7 @@ def main():
     tot_k = sum(r["retained_donors"] for r in rows)
     tot_d = sum(r["excluded"] for r in rows)
     assert tot_k == 390, "保留供者合计 %d ≠ 390" % tot_k
-    assert tot_s == 707 and tot_d == 317, "筛查/剔除合计 %d / %d" % (tot_s, tot_d)
+    assert tot_s == 709 and tot_d == 319, "筛查/剔除合计 %d / %d" % (tot_s, tot_d)
 
     os.makedirs(OUT, exist_ok=True)
     cols = list(rows[0].keys())
@@ -146,10 +159,18 @@ def main():
               "0.573 [F171].")
     md.append("4. The per-donor table (Additional file 1, Table S1; 704 rows) contains the 314 screened but "
               "excluded donors of the three CELLxGENE cohorts plus the 390 retained donors; the 3 excluded "
-              "`GSE176078` samples never enter it, hence 704 = 707 − 3.")
+              "`GSE176078` samples and the 2 excluded `GSE198732` samples never enter it, hence "
+              "704 = 709 − 5.")
+    md.append("4b. `GSE198732`: 28 samples screened, 26 retained; the 2 excluded samples (RM172 with 110 "
+              "cells and RM176 with 171 after QC) fall below the 300-cell QC floor and are skipped in the "
+              "gating table.")
     md.append("5. `GSE161529` (40 samples: 13 normal, 8 TNBC, 19 ER+) is not part of the six-cohort matrix. "
               "It is a week-3 reference cohort used only for cross-cohort checks and is listed here for "
               "completeness; it is not included in the totals above.")
+    md.append("6. `31f657dc`: pancreas integration of Xu et al. [10]; 20 donors aged 22–77 years, all disease "
+              "status normal, 12 retained. Pools four primary studies (Fasolino 2022; Muraro 2016; Tosti 2021; "
+              "Tritschler 2022) and three assays (`10x 3' v2`, `10x 3' v3`, CEL-seq2). The earlier label "
+              "\"fetal normal\" came from a CellTypist model name, not from the data (v2 correction).")
     md.append("")
     md.append("---")
     md.append("")
@@ -160,6 +181,7 @@ def main():
     for r in rows:
         reason_zh = "-" if r["exclusion_reason"] == "-" else (
             "作者注释成纤维细胞 <20（8、15、13）；图 1b、2b 空心点" if r["cohort"] == "GSE176078"
+            else "QC 后 <300 细胞（RM172 110、RM176 171）；a5_gate.py 跳过" if r["cohort"] == "GSE198732"
             else "作者注释目标谱系细胞 <20 或其余细胞 <100（Methods 4.1）")
         md.append("| `%s` | %s | %s | %s | %d | %d | %d | %s | %s（%s–%s） |" % (
             r["cohort"], r["organ"], r["condition"], r["source"],
@@ -169,6 +191,10 @@ def main():
     md.append("")
     md.append("注：`GSE161529`（40 例：13 正常、8 TNBC、19 ER+）是 week-3 参照队列，只用于跨队列核对，"
               "不并入六队列主矩阵，也不计入合计。")
+    md.append("注 6：`31f657dc` 是 Xu et al.[10] 的胰腺整合队列，20 位供者 22–77 岁、疾病状态全为 normal，"
+              "保留 12 位；汇总四项原始研究（Fasolino 2022、Muraro 2016、Tosti 2021、Tritschler 2022）"
+              "与三种 assay（10x 3' v2、10x 3' v3、CEL-seq2）。旧版「fetal normal」来自 CellTypist 模型名，"
+              "不是数据本身（v2 更正）。")
     md.append("")
     with open(os.path.join(OUT, "Table_S8_cohort_inclusion.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(md))

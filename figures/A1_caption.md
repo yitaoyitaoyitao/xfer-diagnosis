@@ -23,12 +23,14 @@ over-calling is systematic rather than driven by one sample. Three samples have 
 author-annotated fibroblasts (open symbols) and fall below the donor floor used for cohort-level
 statistics (Methods 4.1); they are included in the per-sample numbers above, whereas the 23 retained
 donors give a median of 0.582 [F02] and pooled precision 0.628 [F47].
-(**c**) Holding the contamination share constant across donors and increasing it over its full range:/nprecision falls over its full range to 0.513 [F12], tracking the analytic line 1/(1+k) point by
-point, while rho
+(**c**) Holding the contamination share constant across donors and increasing it over its full range:
+precision falls to 0.512 [F12], tracking the analytic line 1/(1+k) point by point, while rho
 obtained with binomial true positives stays at 0.980 [F14] even with no contamination and declines only
 marginally thereafter. Rank survives; magnitude does not.
 (**d**) The same simulation in the rho-precision plane: the entire slide happens at rho above the
 threshold, so a value read off the horizontal axis cannot recover the vertical one.
+
+**Alt text:** Four-panel figure. (a) Two breast cohorts from the same rule family are compared; both clear the 0.85 rank-correlation threshold, with call ratios of 0.78 and 1.72 separating a missed-cell error mode from a false-positive one. (b) Per-sample precision strip plot for 26 GSE176078 samples with the median line and the 0.6 precision line. (c) Uniform dilution curves in which precision falls along 1/(1+k) while rho stays near 0.98. (d) The same simulation points in the rho–precision plane, all above the threshold.
 
 ## 中文对照（内部核对，不投）
 
@@ -42,7 +44,7 @@ threshold, so a value read off the horizontal axis cannot recover the vertical o
 0.581 [F156]——过判是系统性的，不是个别样本造成的。其中 3 例作者注释成纤维细胞少于 20 个
 （空心点），低于队列级统计所用的供者下限（Methods 4.1）；它们计入上述逐样本数字，而 23 位
 保留供者的中位为 0.582 [F02]、合并精度 0.628 [F47]。
-（c）把污染份额在所有供者上按住、在其全长区间内加大：精度一路降到 0.513 [F12]，逐点贴着
+（c）把污染份额在所有供者上按住、在其全长区间内加大：精度一路降到 0.512 [F12]，逐点贴着
 解析线 1/(1+k)；而真阳数为二项抽样的 rho 即使零污染也只有 0.980 [F14]，此后仅微降。
 排序被保住，量没有。
 （d）同一批模拟点放回 rho–precision 平面：整段滑落都发生在阈值右侧，因此从横轴读出的数无法

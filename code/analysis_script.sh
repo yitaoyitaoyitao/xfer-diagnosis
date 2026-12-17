@@ -30,11 +30,14 @@ md5sum GSE198732/GSE198732_RM.*.rds.gz
 
 gzip -dc GSE198732/GSE198732_RM.metadata.rds.gz > GSE198732/GSE198732_RM.metadata.rds
 gzip -dc GSE198732/GSE198732_RM.raw.counts.matrix.rds.gz > GSE198732/GSE198732_RM.raw.counts.matrix.rds
-Rscript ../code/00.raw_data_download/GSE198732_split_donors.R
+# 拆分脚本用相对文件名 readRDS("GSE198732_RM.*.rds")，须在 GSE198732/ 内运行；
+# 产物（mtx/ genes.tsv donor_cellcounts.csv meta_live.csv）移入 data/，供 21_process_198732.py 与 a6_breast_units.py 读
+(cd GSE198732 && Rscript ../../code/Raw_data_download/GSE198732_split_donors.R \
+  && mkdir -p data && mv mtx genes.tsv donor_cellcounts.csv meta_live.csv data/)
 
 #GSE176078 download (26 GSM tar -> 10x triplets + manifest)
 cd ..
-$PY code/00.raw_data_download/09_fetch_gse176078.py --outdir raw/GSE176078 --workers 8
+$PY code/Raw_data_download/09_fetch_gse176078.py --outdir raw/GSE176078 --workers 8
 
 #endregion
 
@@ -96,8 +99,22 @@ $PY code/a5_q.py --per-donor results/gate_per_donor.csv --outdir results/q_analy
 $PY code/a_q_dispersion.py --per-donor results/gate_per_donor.csv --rules-dir results/q_analysis --outdir results/q_analysis
 $PY code/a_q_shuffle.py    --per-donor results/gate_per_donor.csv --outdir results/q_analysis
 $PY code/a_q_terms.py      --rules-dir results/q_analysis --summary results/q_analysis/summary_pooled.csv --outdir results/q_analysis
-#   gate_per_donor_all.csv 为多队列并表历史产物（a_merge_cohorts.py --base <肺+胰> --add <结肠>）；
-#   现行 a5_gate 三队列一次跑出的 results/gate_per_donor.csv 数值列与其逐格相同，仅旧 38 行 55 个审计列由空补齐
+#   冻结副本 gate_per_donor_all.csv = a5_gate 三队列一次跑出的 results/gate_per_donor.csv 完整版
+#   （md5 e35a20095c6503b619fff423792cb02e，626 行 × 131 列，全 626 行审计列已填）。
+#   2026-12-17 起替换：旧并表版（2df56d2e…，由 76 列旧肺/胰表 + 结肠并表而来）的 27 行肺/胰
+#   55 个审计列为空、列序不同，数值列逐格相同；替换前后下游表 md5 均不变。
+#   ※ 下游（a_rho_floor_obs / a_text_support / a_std_sim）读的是 benchmark/a5_batch/ 下的冻结副本；
+#     从零重跑时把本步产物复制过去（若 results/q_analysis 下缺这些文件，说明第 2 步未在本树重跑，沿用冻结副本即可）。
+#     实测：summary_pooled / summary_medians 与 q_analysis_all/ 的 5 张 q 表共 7 个文件与冻结副本 md5 逐字节一致；
+#     gate_per_donor_all.csv 与 results/gate_per_donor.csv 现为同一文件（md5 e35a2009…）
+B=results/coupling/benchmark/a5_batch
+mkdir -p $B/q_analysis_all
+cp -p results/q_analysis/summary_pooled.csv  $B/summary_pooled.csv
+cp -p results/q_analysis/summary_medians.csv $B/summary_medians.csv
+cp -p results/gate_per_donor.csv $B/gate_per_donor_all.csv   # 完整版（md5 e35a2009…）与冻结副本同字节
+for f in q_dispersion q_identity_residual q_rule_summary q_shuffle q_term_dominance; do
+  cp -p results/q_analysis/$f.csv $B/q_analysis_all/
+done
 # 2b R2 标定（输入 gate_lung_panc.csv ≡ 第 1 步门控表中 dataset∈{01ff5cf0,31f657dc} 的 38 行，md5 43455e4b…）
 $PY code/a_r2_calib.py --per-donor results/coupling/r2_calib/gate_lung_panc.csv --outdir results/coupling/r2_calib
 #endregion
@@ -140,7 +157,37 @@ OMP_NUM_THREADS=1 $PY code/33_figA5.py
 OMP_NUM_THREADS=1 $PY code/35_figA6.py
 #endregion
 
+#region 6 v2 增补（2026-12-16）：胰腺成人模型、30 单元双 rho 口径、模型对比
+#   4b 胰腺成人模型（v1 的 31f657dc 用 Fetal_Human_Pancreas；v2 改成人模型 + 4 模型敏感性）
+#   需 raw/31f657dc.h5ad 与 ~/.celltypist/data/models 缓存；以下脚本均不建目录
+mkdir -p results/a7_adult/{combined,Fasolino,Tosti,Muraro}
+$PY code/a7b_adult_pancreas.py --dataset 31f657dc --root raw/31f657dc.h5ad \
+   --outdir results/a7_adult/combined --model-main Adult_Human_Pancreas
+$PY code/a7b_adult_pancreas.py --dataset 31f657dc --root raw/31f657dc.h5ad \
+   --outdir results/a7_adult/Fasolino --model-main Adult_Pancreas_Fasolinoetal.2022
+$PY code/a7b_adult_pancreas.py --dataset 31f657dc --root raw/31f657dc.h5ad \
+   --outdir results/a7_adult/Tosti --model-main Adult_Pancreas_Tostietal.2021
+$PY code/a7b_adult_pancreas.py --dataset 31f657dc --root raw/31f657dc.h5ad \
+   --outdir results/a7_adult/Muraro --model-main Adult_Pancreas_Muraroetal.2016
+$PY code/a7b_curated_agreement.py --root raw/31f657dc.h5ad --donors D30,AFES448,TUM_13 \
+   --out results/a7_adult/curated_agreement.csv
+$PY code/a7b_pancreas_metadata.py --root raw/31f657dc.h5ad --out results/a7_adult/pancreas_metadata.csv
+#   汇总与对比表（纯标准库）
+for m in combined Fasolino Tosti Muraro; do
+  $PY code/a7_summarize.py --dir results/a7_adult/$m --outdir results/a7_adult/$m \
+      --runner code/a7b_adult_pancreas.py
+done
+#   30 单元双 rho 口径（endpoint 与 compartment share 并列；读 results/a6/gate_per_donor_all_plus.csv）
+$PY code/a6_rho_comp.py
+#   30 单元决策表（过线/漏放/误排四格；读 a6 冻结表与 a8 阈值）
+$PY code/a8_decision_table.py
+#   胰腺模型对比表（读 results/a7/celltypist_31f657dc.csv 与 results/a7_adult/ 四个目录）
+$PY code/a7b_compare.py
+#endregion
+
 #region # ---- 核验 ----
-python code/freeze.py --audit          # 生成 FREEZE.md + 全树 md5（复核为实际扫描数）
-python code/freeze.py --verify         # 146 assertions + full md5 check
+$PY code/freeze.py --audit          # 生成 FREEZE.md + 全树 md5（复核为实际扫描数）
+$PY code/freeze.py --verify         # 248 条断言 + md5 全比对
+bash   code/gate.sh                     # 规则一致 + 冻结 + 编号 三项
+$PY code/test_writing_rules.py      # 检查器回归 18 例
 #endregion

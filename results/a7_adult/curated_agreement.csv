@@ -1,0 +1,4 @@
+﻿donor,n_cells,n_kept,n_dropped,per_cell_agreement,n_mismatch,top_mismatches
+AFES448,34167,34167,0,0.97088,995,Secretory acinar cells->Idling acinar cells:513|Idling acinar cells->Secretory acinar cells:196|Idling acinar cells->Ductal cells:104
+D30,686,686,0,0.98397,11,Beta cells->Delta cells:7|Alpha cells->Delta cells:2|Alpha cells->Beta cells:2
+TUM_13,5233,5233,0,0.97363,138,Secretory acinar cells->Idling acinar cells:65|Idling acinar cells->Secretory acinar cells:26|Idling acinar cells->Ductal cells:20

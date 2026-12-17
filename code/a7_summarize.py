@@ -18,9 +18,8 @@ A-7 汇总：把 CellTypist 对照折成「能不能挡住『你自己门控差�
        → 说明「终点排序」这件事本身不依赖谁写的门控。
   P-B  **独立实现是否也保不住精度**：C 域相对 A 域的 precision（合并）也远离 1
        → 换实现也解决不了，问题在注释任务本身。
-  P-C  **rho 与 precision 无稳定关系在 C 上也成立**：把各供者的
-       rho 换成「C 与 A 的逐供者一致性」不适用（per-donor 无 rho），
-       故这一条用**跨数据集**：C 的 precision 分布与 rho(A,C) 的秩相关。
+  P-C  **rho 与 precision 无稳定关系在 C 上也成立**：逐供者没有 rho，故这一条只在跨数据集
+       层面检查（各数据集 C 的 precision 与 rho(A,C) 的关系），不做逐供者检验。
 
 只有 P-A 与 P-B 同时成立，「你自己门控差」才被真正排除；只成立 P-A
 只能说明「排序可复现」，会被反问「那你的低 precision 还是你自己的问题」。
@@ -99,6 +98,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="results/a7")
     ap.add_argument("--outdir", default="results/a7")
+    ap.add_argument("--runner", default="code/a7_celltypist.py",
+                    help="产出这些 CSV 的脚本（写进报告抬头；胰腺成人重跑用 "
+                         "code/a7b_adult_pancreas.py）")
     args = ap.parse_args()
     d = Path(args.dir)
     out = Path(args.outdir)
@@ -128,8 +130,18 @@ def main():
         r_ab, r_ac, r_bc = spearman(A, B), spearman(A, C), spearman(B, C)
         prec_b = pooled_precision(rows, "ruleA")
         prec_c = pooled_precision(rows, "celltypist")
-        med = lambda v: sorted(x for x in v if x is not None)[len([x for x in v if x is not None]) // 2] \
-            if any(x is not None for x in v) else float("nan")
+        def med(v):
+            """真中位数：偶数个取中间两值平均。
+
+            2026-12-16 修正：旧版取 `v[n//2]`（偶数时是上中位），使肺/结肠的
+            J 中位偏高（肺 J(A,C) 0.7525→0.7263、J(A,B) 0.7649→0.7423；
+            结肠 J(A,C) 0.6059→0.6033）；胰腺与成人模型的有效值个数为奇数，不受影响。
+            """
+            v = sorted(x for x in v if x is not None)
+            if not v:
+                return float("nan")
+            m = len(v) // 2
+            return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2.0
         summ.append({
             "dataset": ds, "n_donors": len(rows), "n_pairs": len(ok),
             "model_main": rows[0].get("model_main", ""),
@@ -146,7 +158,7 @@ def main():
         })
         for r in rows:
             domains.append({k: r.get(k) for k in
-                            ("dataset", "donor", "n_cells", "n_author", "n_ruleA",
+                            ("dataset", "donor", "n_cells", "n_dropped", "n_author", "n_ruleA",
                              "n_celltypist", "jaccard_author_ruleA",
                              "jaccard_author_celltypist", "jaccard_ruleA_celltypist",
                              "sfrp4_frac1_author", "sfrp4_frac1_ruleA",
@@ -196,92 +208,110 @@ def main():
               if s.get("jaccard_author_celltypist_median") is not None]
     jac_ab = [s["jaccard_author_ruleA_median"] for s in summ
               if s.get("jaccard_author_ruleA_median") is not None]
+    single = len(summ) == 1
 
     L = ["# A-7　自动注释器对照（CellTypist）：能否挡住「你自己门控差」\n\n",
-         "> 脚本 `code/a7_celltypist.py`（跑对照）+ `code/a7_summarize.py`（本报告）　|　"
-         "口径：%s\n\n" % RULES_NOTE,
-         "## 0　判定\n\n"]
-    if pB and pC:
-        L.append("> ⚠️ **部分排除：精度这条挡住了，rho 这条没挡住，而且结果对本文不利，必须如实写。**\n>\n"
-                 "> **挡住的部分**：CellTypist 域相对作者域的合并 precision 为 %s，"
-                 "与本地 ruleA 的 %s **同量级（差 < 0.10）**。"
-                 "即「换一个业界标准注释器」并不能把 precision 做上去——"
-                 "低精度不是实现问题，是「用表达谱定义成纤维域」这件事本身的问题。\n>\n"
-                 "> **没挡住、且必须写进正文的部分**：CellTypist 的终点 rho 与 ruleA **不同**"
-                 "（%s 更高、%s 更低，见 §1 的 Δrho 列）。"
-                 "所以不能声称「换实现 rho 照样失效」——**在某些队列上，更好的注释器确实让 rho 更高**。\n>\n"
-                 "> **对主张的影响**：C2 不能写成「rho 与实现无关」，只能写成「**rho 只反映域与真值的位移结构，"
-                 "换实现会改变位移，从而改变 rho**」——这反而与 `sd(d)/sd(p)` 机制一致："
-                 "CellTypist 域与作者域重叠更高（J 中位 %s vs ruleA 的 %s），位移更小，rho 自然更高。\n\n"
-                 % ("、".join("%.3f" % x for x in precs_c),
-                    "、".join("%.3f" % x for x in precs_b),
-                    "、".join(higher) or "无", "、".join(lower) or "无",
-                    "、".join("%.2f" % x for x in jac_ac),
-                    "、".join("%.2f" % x for x in jac_ab)))
+         "> 脚本 `%s`（跑对照）+ `code/a7_summarize.py`（本报告）　|　"
+         "口径：%s\n\n" % (args.runner, RULES_NOTE)]
+    if single:
+        L.append("> **单数据集敏感性汇总**：数据集 `%s`，主模型 `%s`，n_ok=%d、可配对 n_pairs=%d。"
+                 "跨队列判定与读法见 `results/a7/A7_REPORT.md`（三队列）与 "
+                 "`results/a7_adult/A7B_ADULT_REPORT.md`（胰腺模型网格）。\n\n"
+                 % (summ[0]["dataset"], summ[0]["model_main"], summ[0]["n_donors"], summ[0]["n_pairs"]))
     else:
-        L.append("> ❌ **原论断撤回：换实现确实能提高精度。**\n>\n"
-                 "> **量级变化**：CellTypist 相对作者域的合并 precision 为 %s，"
-                 "本地 ruleA 为 %s，**逐数据集差 %s（全部 > 0.10）**。\n>\n"
-                 "> **为什么会变**：2026-12-14 发现 `pooled_precision` 把 `p_tp_{域} × n_{域}` 当 TP，"
-                 "而 `p_tp` 是「域内 SFRP4⁺ 比例」、不是「域∩作者域」。改用真交集（`n_inter_*` 列）后"
-                 "precision 普遍上升，ruleA 与 CellTypist 的差距由「几乎相等」变为「CellTypist 明显更高」。"
-                 "**旧版「同量级（差 < 0.10）→ 换实现修不好精度」的结论建立在错值上，作废。**\n>\n"
-                 "> **对主张的影响**：C2 不能写成「换实现修不好精度」，也不能写成「rho 与实现无关」。"
-                 "正确的写法是：**换实现能改善精度（%.3f–%.3f vs %.3f–%.3f），但 rho 仍与 precision 解耦**——"
-                 "精度上去了，rho 的可解释性没有跟着上去，这恰恰强化而非削弱主轴 A。\n>\n"
-                 "> **仍需如实交代**：CellTypist 的 rho 在 %s 更高、在 %s 更低，"
-                 "说明 rho 反映的是位移结构而非实现好坏。\n\n"
-                 % ("、".join("%.3f" % x for x in precs_c),
-                    "、".join("%.3f" % x for x in precs_b),
-                    "、".join("%.3f" % d for d in diffs),
-                    min(precs_c), max(precs_c), min(precs_b), max(precs_b),
-                    "、".join(higher) or "无", "、".join(lower) or "无"))
+        L.append("## 0　判定\n\n")
+        if pB and pC:
+            L.append("> ⚠️ **部分排除：精度这条挡住了，rho 这条没挡住，而且结果对本文不利，必须如实写。**\n>\n"
+                     "> **挡住的部分**：CellTypist 域相对作者域的合并 precision 为 %s，"
+                     "与本地 ruleA 的 %s **同量级（差 < 0.10）**。"
+                     "即「换一个业界标准注释器」并不能把 precision 做上去——"
+                     "低精度不是实现问题，是「用表达谱定义成纤维域」这件事本身的问题。\n>\n"
+                     "> **没挡住、且必须写进正文的部分**：CellTypist 的终点 rho 与 ruleA **不同**"
+                     "（%s 更高、%s 更低，见 §1 的 Δrho 列）。"
+                     "所以不能声称「换实现 rho 照样失效」——**在某些队列上，更好的注释器确实让 rho 更高**。\n>\n"
+                     "> **对主张的影响**：C2 不能写成「rho 与实现无关」，只能写成「**rho 只反映域与真值的位移结构，"
+                     "换实现会改变位移，从而改变 rho**」——这反而与 `sd(d)/sd(p)` 机制一致："
+                     "CellTypist 域与作者域重叠更高（J 中位 %s vs ruleA 的 %s），位移更小，rho 自然更高。\n\n"
+                     % ("、".join("%.3f" % x for x in precs_c),
+                        "、".join("%.3f" % x for x in precs_b),
+                        "、".join(higher) or "无", "、".join(lower) or "无",
+                        "、".join("%.2f" % x for x in jac_ac),
+                        "、".join("%.2f" % x for x in jac_ab)))
+        else:
+            L.append("> ❌ **原论断撤回：换实现确实能提高精度。**\n>\n"
+                     "> **量级变化**：CellTypist 相对作者域的合并 precision 为 %s，"
+                     "本地 ruleA 为 %s，**逐数据集差 %s（全部 > 0.10）**。\n>\n"
+                     "> **为什么会变**：2026-12-14 发现 `pooled_precision` 把 `p_tp_{域} × n_{域}` 当 TP，"
+                     "而 `p_tp` 是「域内 SFRP4⁺ 比例」、不是「域∩作者域」。改用真交集（`n_inter_*` 列）后"
+                     "precision 普遍上升，ruleA 与 CellTypist 的差距由「几乎相等」变为「CellTypist 明显更高」。"
+                     "**旧版「同量级（差 < 0.10）→ 换实现修不好精度」的结论建立在错值上，作废。**\n>\n"
+                     "> **对主张的影响**：C2 不能写成「换实现修不好精度」，也不能写成「rho 与实现无关」。"
+                     "正确的写法是：**换实现能改善精度（%.3f–%.3f vs %.3f–%.3f），但 rho 仍与 precision 解耦**——"
+                     "精度上去了，rho 的可解释性没有跟着上去，这恰恰强化而非削弱主轴 A。\n>\n"
+                     "> **仍需如实交代**：CellTypist 的 rho 在 %s 更高、在 %s 更低，"
+                     "说明 rho 反映的是位移结构而非实现好坏。\n\n"
+                     % ("、".join("%.3f" % x for x in precs_c),
+                        "、".join("%.3f" % x for x in precs_b),
+                        "、".join("%.3f" % d for d in diffs),
+                        min(precs_c), max(precs_c), min(precs_b), max(precs_b),
+                        "、".join(higher) or "无", "、".join(lower) or "无"))
 
-    L.append("## 1　三个量（每数据集一行）\n\n")
-    L.append("| 数据集 | n | 域重叠 J(A,C) | J(A,B) | rho(A,B) | rho(A,C) | Δrho | P(ruleA) | P(CellTypist) |\n")
+    L.append("## 1　三个量%s\n\n" % ("" if single else "（每数据集一行）"))
+    L.append("| 数据集 | n_ok / n_pairs | 域重叠 J(A,C) | J(A,B) | rho(A,B) | rho(A,C) | Δrho | P(ruleA) | P(CellTypist) |\n")
     L.append("|---|---|---|---|---|---|---|---|---|\n")
     for s in summ:
-        L.append("| %s | %d | **%.3f** | %.3f | %.3f | **%.3f** | %+.3f | %.3f | **%.3f** |\n"
-                 % (s["dataset"], s["n_donors"],
+        L.append("| %s | %d / %d | **%.3f** | %.3f | %.3f | **%.3f** | %+.3f | %.3f | **%.3f** |\n"
+                 % (s["dataset"], s["n_donors"], s["n_pairs"],
                     s["jaccard_author_celltypist_median"], s["jaccard_author_ruleA_median"],
                     s["rho_author_ruleA"], s["rho_author_celltypist"],
                     s["rho_gap_ac_minus_ab"],
                     s["precision_ruleA_pooled"] or float("nan"),
                     s["precision_celltypist_pooled"] or float("nan")))
+    L.append("\n> `n_ok` = ok 供者数；`n_pairs` = 三套端点均有定义、进入 rho 的供者数。"
+             "J 中位对全部 ok 供者中有定义的行取（双域都为空时 J 无定义）。\n\n")
 
-    L.append("\n## 2　读法（三句，别读错）\n\n")
-    L.append("1. **J(A,C) 高不是好消息也不是坏消息**：CellTypist 多数据自作者注释训练，"
-             "与作者域重叠高是预期的（本表 %s）。它只证明「作者那套标签是可被复现的」，"
-             "不证明「那套标签是对的」。**也正因如此，CellTypist 不是独立真值**。\n"
-             % ("、".join("%.2f" % x for x in jac_ac) if jac_ac else "—"))
-    L.append("2. **J(A,B) 低才是本文要说的事**：同一批细胞、同一个四区室面板，"
-             "换成 argmax+0.05 的规则，与作者域的重叠只有 %s。"
-             "⚠️ **但不要再写「ρ(A,B) 仍在 0.85 以上」**——A-6 并表后 ruleA 的 6 个 rho 是 "
-             "0.468–0.983，只有 4/6 过线；本表的 ρ(A,B) 也出现 0.354（肺）。"
-             "正确写法是「**域重叠很低，rho 却从 0.35 到 0.98 都可能，且与 precision 无关**」。\n"
-             % ("、".join("%.2f" % x for x in jac_ab) if jac_ab else "—"))
-    L.append("3. **CellTypist 的 precision 明显高于 ruleA**：%s（ruleA 为 %s）。"
-             "⚠️ 旧版此处写「CellTypist 也不高，所以换实现修不好精度」——那是 precision 算错的产物，**已作废**。"
-             "正确读法：换实现**确实**把精度做上去了（说明低精度部分来自门控实现），"
-             "但 rho 与 precision 仍然解耦，主轴 A 不受影响。\n\n"
-             % ("、".join("%.3f" % x for x in precs_c) if precs_c else "—",
-                "、".join("%.3f" % x for x in precs_b) if precs_b else "—"))
+    if not single:
+        rho_lo = min(s["rho_author_ruleA"] for s in summ)
+        rho_hi = max(s["rho_author_ruleA"] for s in summ)
+        L.append("## 2　读法（三句，别读错）\n\n")
+        L.append("1. **J(A,C) 高不是好消息也不是坏消息**：CellTypist 多数据自作者注释训练，"
+                 "与作者域重叠高是预期的（本表 %s）。它只证明「作者那套标签是可被复现的」，"
+                 "不证明「那套标签是对的」。**也正因如此，CellTypist 不是独立真值**。\n"
+                 % ("、".join("%.2f" % x for x in jac_ac) if jac_ac else "—"))
+        L.append("2. **J(A,B) 低才是本文要说的事**：同一批细胞、同一个四区室面板，"
+                 "换成 argmax+0.05 的规则，与作者域的重叠只有 %s。"
+                 "⚠️ **但不要再写「ρ(A,B) 仍在 0.85 以上」**——A-6 并表后 ruleA 的 6 个 rho 是 "
+                 "0.468–0.983，只有 4/6 过线；本表的 ρ(A,B) 为 %.3f–%.3f。"
+                 "正确写法是「**域重叠很低，rho 却可能从低到高，且与 precision 无关**」。\n"
+                 % ("、".join("%.2f" % x for x in jac_ab) if jac_ab else "—",
+                    rho_lo, rho_hi))
+        L.append("3. **CellTypist 的 precision 明显高于 ruleA**：%s（ruleA 为 %s）。"
+                 "⚠️ 旧版此处写「CellTypist 也不高，所以换实现修不好精度」——那是 precision 算错的产物，**已作废**。"
+                 "正确读法：换实现**确实**把精度做上去了（说明低精度部分来自门控实现），"
+                 "但 rho 与 precision 仍然解耦，主轴 A 不受影响。\n\n"
+                 % ("、".join("%.3f" % x for x in precs_c) if precs_c else "—",
+                    "、".join("%.3f" % x for x in precs_b) if precs_b else "—"))
 
-    L.append("## 3　边界（必须随表交代）\n\n")
-    L.append("1. CellTypist 用作者注释训练的模型（`Cells_Adult_Breast`、`Human_Lung_Atlas` 等），"
-             "**不是独立的真值来源**；本节只主张「换实现结论不变」，不主张「CellTypist 验证了作者标签」。\n")
-    L.append("2. CellTypist 会丢弃与模型基因集无重叠的细胞（本脚本已按交集对齐，"
-             "`n_cells` 列是 QC 后的数，dropped 数见 meta）。\n")
+    L.append("## %s　边界（必须随表交代）\n\n" % ("2" if single else "3"))
+    L.append("1. CellTypist 模型多为在作者注释上训练（`Cells_Adult_Breast`、`Human_Lung_Atlas`、"
+             "胰腺 Organ Atlas 模型等），**不是独立的真值来源**；本节只主张「换实现会改变/不改变什么」，"
+             "不主张「CellTypist 验证了作者标签」。\n")
+    L.append("2. 逐细胞 best-match 只对与模型基因集有重叠的细胞给标签；本脚本已把三套域对齐到 `kept`"
+             "（`n_dropped` 列，本期各队列均为 0，即 `kept` 等于全体；`n_cells` 为供者总细胞数）。\n")
     L.append("3. `Immune_All_Low` 只作第二意见（错判构成），**未用于交集**——"
              "它不含 fibroblast 类，在成纤维上必然给出非成纤维标签，取交集会得到空集。\n")
     L.append("4. CellTypist 的标签体系不含「pericyte/周细胞」细分（部分模型有 `Pericyte`），"
              "作者的 `PVL` 会被算作非成纤维，这一点与 ruleA 的处理一致，但比人工注释粗。\n")
+    L.append("5. `n_pairs` 为三套端点均有定义的供者数（作者域或 CellTypist 域成纤维数为 0 时，"
+             "`sfrp4_frac1_*` 无定义，该供者不入 rho）；不同模型/实现的 `n_pairs` 可不同，"
+             "跨模型比较 rho 须限定同一供者集（见 `results/a7_adult/A7B_ADULT_REPORT.md` 的共同 12 供者表）。\n")
 
     (out / "A7_REPORT.md").write_text("".join(L), encoding="utf-8")
-    print("".join(L[:14]))
+    print("".join(L[:16]))
     print(f"\n写出 {out}/A7_REPORT.md 等 4 个文件")
-    # pA 曾是「rho(A,B) 与 rho(A,C) 同量级」的判据，2026-12-13 已因实测不成立而删除，
-    # 但这一行忘了改 → 每次运行都以 NameError 收尾（报告已写出，故一直被当成"只是退出码怪异"）。
+    if single:
+        return 0
+    # pA 曾是「rho(A,B) 与 rho(A,C) 同量级」的判据，2026-12-13 已因实测不成立而删除；
     # 现在只按 pC 决定是否需要改写结论：pC 不成立 → 退出码 3（结论待改），不是崩溃。
     return 0 if pC else 3
 

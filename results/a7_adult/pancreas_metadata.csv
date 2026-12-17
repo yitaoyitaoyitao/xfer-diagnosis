@@ -1,0 +1,2 @@
+﻿dataset,n_cells,n_donors,age_min,age_max,disease_normal_frac,n_studies,n_assays,studies,assays
+31f657dc,121916,20,22,77,1.0,4,3,Fasolino et al. 2022|Muraro et al. 2016|Tosti et al. 2021|Tritschler et al. 2022,10x 3' v2|10x 3' v3|CEL-seq2

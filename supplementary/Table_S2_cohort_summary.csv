@@ -4,4 +4,4 @@ CZI_TNBC101,breast,tumour (TNBC),CELLxGENE,29,0,222.0,55,2741,141709
 GSE198732,breast,normal (reduction mammoplasty),GEO,26,0,325.5,48,3318,44262
 GSE176078,breast,tumour,GEO,23,0,185.0,23,1292,91483
 01ff5cf0,lung,adjacent normal (tumour-adjacent lung),CELLxGENE,15,3,128.0,33,547,117266
-31f657dc,pancreas,fetal normal,CELLxGENE,12,8,87.0,21,811,121916
+31f657dc,pancreas,normal (adult),CELLxGENE,12,8,87.0,21,811,121916

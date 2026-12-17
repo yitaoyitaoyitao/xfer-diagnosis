@@ -6,12 +6,12 @@
 只读既有产物，不重跑任何分析、不改 results/ 下任何文件：
   S1  results/a6/gate_per_donor_all_plus.csv        逐供者列联与位移（704 行 = 390 保留 + 314 剔除）
   S2  results/coupling/reporting_standard/corpus_cohort.csv   队列级汇总（6 行）
-  S3  results/a6/summary_pooled_plus.csv + rho_endpoint_plus.csv  30 单元矩阵
+  S3  results/a6/summary_pooled_plus.csv + rho_endpoint_plus.csv + rho_comp_plus.csv  30 单元矩阵（rho 双口径）
   S4  results/coupling/empirical_coupling.csv       耦合量（2 行）
   S5  dilution/dilution_curves.csv (40) + dilution/tp_noise_check.csv (40)
       + dilution/k_sigma_fitted_noise.csv (10) + coupling/coupling_curves.csv (26)
       + coupling/null_fpr.csv (26)                  = 142 行
-  S6  results/coupling/reporting_standard/floor_gate_correct.csv  零错判门控重采样（15 行）
+  S6  results/coupling/reporting_standard/floor_gate_correct.csv  端点抽样参考重采样（30 行）
   S7  results/coupling/r2_calib/r2_operational.csv  第三界操作点（18 行 = 3 种口径 × 6 个阈值）
   S8  supplementary/Table_S8_cohort_inclusion.csv   各队列样本数与剔除理由（已有）
 
@@ -23,10 +23,10 @@
   supplementary/README.md                文件映射、列字典与自检结果
 
 自检：
-  1) 各表行数等于 Methods 5.1 声明值（704 / 6 / 30 / 2 / 142 / 15 / 18）；
+  1) 各表行数等于 Methods 5.1 声明值（704 / 6 / 30 / 2 / 142 / 30 / 18）；
   2) S1 逐供者：tp + fp == called，tp + fn == n_fib_author（390 个 ok 供者 × 5 规则）；
   3) S1 端点恒等式：endpoint == (tp*p_tp + fp*q_fp)/called（fp=0 时 endpoint == p_tp）；
-  4) S3 的 30 个单元键与 rho_endpoint_plus.csv 一一对应；
+  4) S3 的 30 个单元键与 rho_endpoint_plus.csv、rho_comp_plus.csv 一一对应（rho 与 rho_comp 双列）；
   5) S5 五组行数恰为 40/40/10/26/26；
   6) 写出的 xlsx 逐 sheet 重新读回：sheet 名、表头、行数一致。
 """
@@ -110,6 +110,9 @@ def write_xlsx(path, sheets, skip_extra=True):
 # ------------------------------------------------------------------ S1
 def build_s1():
     header, rows = read("a6/gate_per_donor_all_plus.csv")
+    # 稳定排序：输入表的行序随合并/重跑来源而变（本地与 DSH 的 gate_per_donor_all_plus 行序不同），
+    # 按 (dataset, donor, gsm) 排序后 S1 CSV 与 xlsx sheet 的字节输出不依赖上游行序。
+    rows = sorted(rows, key=lambda r: (r["dataset"], r["donor"], r["gsm"]))
     out_header = ["dataset", "donor", "gsm", "cid", "status", "n_cells", "n_fib_author"]
     for t in RULES:
         out_header += [f"{t}_called", f"{t}_tp", f"{t}_fp", f"{t}_fn",
@@ -187,20 +190,24 @@ def build_s2():
 def build_s3():
     _, pooled = read("a6/summary_pooled_plus.csv")
     _, rho = read("a6/rho_endpoint_plus.csv")
+    _, rcomp = read("a6/rho_comp_plus.csv")
     rho_map = {(r["dataset"], r["rule"]): r for r in rho}
-    assert len(pooled) == 30 and len(rho) == 30
-    assert {(r["dataset"], r["rule"]) for r in pooled} == set(rho_map)
+    rc_map = {(r["dataset"], r["rule"]): r for r in rcomp}
+    assert len(pooled) == 30 and len(rho) == 30 and len(rcomp) == 30
+    assert {(r["dataset"], r["rule"]) for r in pooled} == set(rho_map) == set(rc_map)
     header = ["dataset", "rule", "rule_name", "n_donors", "n_donors_ok",
-              "rho", "p_value", "precision_pooled", "recall_pooled", "ratio_pooled",
+              "rho", "rho_comp", "p_value", "precision_pooled", "recall_pooled", "ratio_pooled",
               "tp", "called", "author", "fp", "fn", "fp_share", "fn_share",
               "donors_called_zero"]
     out = []
     for r in pooled:
         rr = rho_map[(r["dataset"], r["rule"])]
+        rc = rc_map[(r["dataset"], r["rule"])]
+        assert rr["n_donors"] == rc["n_donors"], (r["dataset"], r["rule"])
         rec = {
             "dataset": r["dataset"], "rule": r["rule"], "rule_name": r["rule_name"],
             "n_donors": r["n_donors"], "n_donors_ok": r["n_donors_ok"],
-            "rho": rr["rho"], "p_value": rr["p_value"],
+            "rho": rr["rho"], "rho_comp": rc["rho_comp"], "p_value": rr["p_value"],
             "precision_pooled": r["precision_pooled"],
             "recall_pooled": r["recall_pooled"], "ratio_pooled": r["ratio_pooled"],
             "tp": r["tp"], "called": r["called"], "author": r["author"],
@@ -253,7 +260,7 @@ def build_s5():
 # ------------------------------------------------------------------ S6
 def build_s6():
     header, rows = read("coupling/reporting_standard/floor_gate_correct.csv")
-    assert len(rows) == 15, len(rows)
+    assert len(rows) == 30, len(rows)
     return header, rows, {}
 
 
@@ -282,7 +289,7 @@ TABLE_FILES = {
     "S3": "Table_S3_unit_matrix.csv",
     "S4": "Table_S4_coupling_quantities.csv",
     "S5": "Table_S5_simulated_curves.csv",
-    "S6": "Table_S6_zero_error_gate.csv",
+    "S6": "Table_S6_endpoint_sampling_reference.csv",
     "S7": "Table_S7_operating_points.csv",
 }
 
@@ -356,10 +363,10 @@ def main():
         "|---|---|---|---|---|",
         "| Additional file 1, Table S1 | `Additional_file_1.xlsx` | S1 / 704 | `Table_S1_per_donor_contingency.csv` | `results/a6/gate_per_donor_all_plus.csv` |",
         "| Additional file 1, Table S2 | 同上 | S2 / 6 | `Table_S2_cohort_summary.csv` | `results/coupling/reporting_standard/corpus_cohort.csv` |",
-        "| Additional file 1, Table S3 | 同上 | S3 / 30 | `Table_S3_unit_matrix.csv` | `results/a6/summary_pooled_plus.csv` + `rho_endpoint_plus.csv` |",
+        "| Additional file 1, Table S3 | 同上 | S3 / 30 | `Table_S3_unit_matrix.csv` | `results/a6/summary_pooled_plus.csv` + `rho_endpoint_plus.csv` + `rho_comp_plus.csv` |",
         "| Additional file 1, Table S4 | 同上 | S4 / 2 | `Table_S4_coupling_quantities.csv` | `results/coupling/empirical_coupling.csv` |",
         "| Additional file 1, Table S5 | 同上 | S5 / 142 | `Table_S5_simulated_curves.csv` | `results/dilution/{dilution_curves,tp_noise_check,k_sigma_fitted_noise}.csv` + `results/coupling/{coupling_curves,null_fpr}.csv` |",
-        "| Additional file 1, Table S6 | 同上 | S6 / 15 | `Table_S6_zero_error_gate.csv` | `results/coupling/reporting_standard/floor_gate_correct.csv` |",
+        "| Additional file 1, Table S6 | 同上 | S6 / 30 | `Table_S6_endpoint_sampling_reference.csv` | `results/coupling/reporting_standard/floor_gate_correct.csv` |",
         "| Additional file 2（非表） | `Additional_file_2.pdf` | 1 页 | — | `manuscript/03_methods.md` §4.2（`a_suppl_rules_pdf.py` 排版） |",
         "| Additional file 4, Table S7 | `Additional_file_4.xlsx` | S7 / 18 | `Table_S7_operating_points.csv` | `results/coupling/r2_calib/r2_operational.csv` |",
         "| Additional file 5, Table S8 | `Additional_file_5.xlsx` | S8 / 6 | `Table_S8_cohort_inclusion.csv`（另有 `.md`） | `code/a_suppl_inclusion.py` |",
@@ -385,6 +392,12 @@ def main():
         "`tp + fp = called`、`tp + fn = n_fib_author` 逐行校验通过。",
         "注：`d = k(q − p)/(1 + k)` 的闭式只在 recall = 1 时严格成立，故本表只记精确差值，不带该闭式。",
         "",
+        "## Table S6 的列名与残差",
+        "",
+        "S6（`Table_S6_endpoint_sampling_reference.csv`）的 `ceil_*` 列来自 `floor_gate_correct.csv`；"
+        "上游 `rho_floor_observed_p.csv` 沿用历史列名 `floor_*`，两者表示同一端点抽样参考分位。"
+        "`rho_minus_ceil` 与上游 `rho_minus_floor_med` 逐格相同（由源表残差直接沿用，不再用已舍入的两数相减）。",
+        "",
         "## Table S5 的五组来源",
         "",
         "`curve` 列区分 5 组（142 行）：",
@@ -408,8 +421,9 @@ def main():
         "",
         "| 项 | 结果 |",
         "|---|---|",
-        "| 行数 S1–S7 | 704 / 6 / 30 / 2 / 142 / 15 / 18（与 Methods 5.1 一致） |",
+        "| 行数 S1–S7 | 704 / 6 / 30 / 2 / 142 / 30 / 18（与 Methods 5.1 一致） |",
         "| S1 恒等式 | 390 ok 供者 × 5 规则全部通过；端点复算 %d 个组合，最大误差 %.2e |" % (notes["S1"]["n_ep_checked"], notes["S1"]["max_endpoint_err"]),
+        "| S3 双口径 | 30 单元 `rho`（endpoint）与 `rho_comp`（compartment share）同供者集；来源 `rho_endpoint_plus.csv` + `rho_comp_plus.csv` |",
         "| S5 分组 | 40 / 40 / 10 / 26 / 26 = 142 |",
         "| S7 结构 | %d 种口径 × %d 个阈值 = 18 行 |" % (notes["S7"]["n_variants"], notes["S7"]["n_thresholds"]),
         "| xlsx 回读 | 3 个工作簿的 sheet 名、表头、行数逐一比对通过 |",

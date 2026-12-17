@@ -9,10 +9,10 @@
 |---|---|---|---|---|
 | Additional file 1, Table S1 | `Additional_file_1.xlsx` | S1 / 704 | `Table_S1_per_donor_contingency.csv` | `results/a6/gate_per_donor_all_plus.csv` |
 | Additional file 1, Table S2 | 同上 | S2 / 6 | `Table_S2_cohort_summary.csv` | `results/coupling/reporting_standard/corpus_cohort.csv` |
-| Additional file 1, Table S3 | 同上 | S3 / 30 | `Table_S3_unit_matrix.csv` | `results/a6/summary_pooled_plus.csv` + `rho_endpoint_plus.csv` |
+| Additional file 1, Table S3 | 同上 | S3 / 30 | `Table_S3_unit_matrix.csv` | `results/a6/summary_pooled_plus.csv` + `rho_endpoint_plus.csv` + `rho_comp_plus.csv` |
 | Additional file 1, Table S4 | 同上 | S4 / 2 | `Table_S4_coupling_quantities.csv` | `results/coupling/empirical_coupling.csv` |
 | Additional file 1, Table S5 | 同上 | S5 / 142 | `Table_S5_simulated_curves.csv` | `results/dilution/{dilution_curves,tp_noise_check,k_sigma_fitted_noise}.csv` + `results/coupling/{coupling_curves,null_fpr}.csv` |
-| Additional file 1, Table S6 | 同上 | S6 / 15 | `Table_S6_zero_error_gate.csv` | `results/coupling/reporting_standard/floor_gate_correct.csv` |
+| Additional file 1, Table S6 | 同上 | S6 / 30 | `Table_S6_endpoint_sampling_reference.csv` | `results/coupling/reporting_standard/floor_gate_correct.csv` |
 | Additional file 2（非表） | `Additional_file_2.pdf` | 1 页 | — | `manuscript/03_methods.md` §4.2（`a_suppl_rules_pdf.py` 排版） |
 | Additional file 4, Table S7 | `Additional_file_4.xlsx` | S7 / 18 | `Table_S7_operating_points.csv` | `results/coupling/r2_calib/r2_operational.csv` |
 | Additional file 5, Table S8 | `Additional_file_5.xlsx` | S8 / 6 | `Table_S8_cohort_inclusion.csv`（另有 `.md`） | `code/a_suppl_inclusion.py` |
@@ -38,6 +38,10 @@
 `tp + fp = called`、`tp + fn = n_fib_author` 逐行校验通过。
 注：`d = k(q − p)/(1 + k)` 的闭式只在 recall = 1 时严格成立，故本表只记精确差值，不带该闭式。
 
+## Table S6 的列名与残差
+
+S6（`Table_S6_endpoint_sampling_reference.csv`）的 `ceil_*` 列来自 `floor_gate_correct.csv`；上游 `rho_floor_observed_p.csv` 沿用历史列名 `floor_*`，两者表示同一端点抽样参考分位。`rho_minus_ceil` 与上游 `rho_minus_floor_med` 逐格相同（由源表残差直接沿用，不再用已舍入的两数相减）。
+
 ## Table S5 的五组来源
 
 `curve` 列区分 5 组（142 行）：
@@ -61,8 +65,9 @@
 
 | 项 | 结果 |
 |---|---|
-| 行数 S1–S7 | 704 / 6 / 30 / 2 / 142 / 15 / 18（与 Methods 5.1 一致） |
+| 行数 S1–S7 | 704 / 6 / 30 / 2 / 142 / 30 / 18（与 Methods 5.1 一致） |
 | S1 恒等式 | 390 ok 供者 × 5 规则全部通过；端点复算 1930 个组合，最大误差 9.38e-07 |
+| S3 双口径 | 30 单元 `rho`（endpoint）与 `rho_comp`（compartment share）同供者集；来源 `rho_endpoint_plus.csv` + `rho_comp_plus.csv` |
 | S5 分组 | 40 / 40 / 10 / 26 / 26 = 142 |
 | S7 结构 | 3 种口径 × 6 个阈值 = 18 行 |
 | xlsx 回读 | 3 个工作簿的 sheet 名、表头、行数逐一比对通过 |

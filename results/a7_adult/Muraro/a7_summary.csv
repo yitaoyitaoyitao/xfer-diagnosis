@@ -1,0 +1,2 @@
+﻿dataset,n_donors,n_pairs,model_main,jaccard_author_ruleA_median,jaccard_author_celltypist_median,jaccard_ruleA_celltypist_median,rho_author_ruleA,rho_author_celltypist,rho_ruleA_celltypist,precision_ruleA_pooled,precision_celltypist_pooled,rho_gap_ac_minus_ab,precision_gap_c_minus_b
+31f657dc,19,12,Adult_Pancreas_Muraroetal.2016,0.2566,0.2436,0.0026,0.9579,0.9152,0.8644,0.2618,0.9488,-0.0426,0.687

@@ -9,10 +9,10 @@ a  **同一句判据、两个反向失败**。两个乳腺队列的 rho 只差�
    但一个错误 99% 是假阳（过判 1.72 倍），另一个 88% 是漏检。横轴 ratio、纵轴 rho：
    rho 在这个平面上几乎是水平的两条线，ratio 却分在阈值两侧。→ rho 看不到方向。
 b  **过判的病不在一个离群样本**。GSE176078 逐样本 precision 的分布：
-   26 例里 16 例低于 0.6，中位 0.568；最极端的一例（GSM5354533）判出 924 个而作者只有 13 个，
+   26 例里 16 例低于 0.6，中位 0.568；最极端的一例（GSM5354533）判出 924 个而作者参考（真阳）只有 12 个，
    把它剔掉中位几乎不动。→ 是系统性过判，不是个别样本。
 c  **稀释让 rho 不动、精度按 1/(1+k) 落**。k 从未受污染加到接近全污染，
-   rho 只从 1.000 掉到 0.995，精度却从 1.000 落到 0.513，逐点贴着解析线 1/(1+k)。
+   rho 只从 1.000 掉到 0.995，精度却从 1.000 落到 0.512，逐点贴着解析线 1/(1+k)。
    → 「排序被保住」与「量被保住」是两件事，且后者有闭式解。
 d  **一句话的形式**：rho 是位移的离散的函数，不是位移大小的函数。
    用 c 的同一批模拟点画 rho 对 precision，说明这条曲线在 rho>0.9 的整段里
@@ -143,7 +143,7 @@ def panel_b(ax):
     ax.text(0.585, n * 0.70, "%d of %d below 0.6" % (n_low, n), color="#444444",
             fontsize=7.4, ha="right", va="center")
     # 标出最极端一例
-    ax.annotate("GSM5354533\n924 called, 13 reference",
+    ax.annotate("GSM5354533\n924 called, 12 reference",
                 (p[0], 1), xytext=(0.16, n * 0.46),
                 fontsize=7.2, color="#333333",
                 arrowprops=dict(arrowstyle="-", color="#999999", lw=0.7,
@@ -162,9 +162,11 @@ def panel_b(ax):
 
 # ---------------------------------------------------------------- c 稀释曲线
 def panel_c(ax):
-    rows = [r for r in read("dilution/dilution_curves.csv") if r["model"] == "over"]
-    # 抽样噪声版本（正文引用的口径）
-    nz = [r for r in read("dilution/tp_noise_check.csv") if r["model"] == "over_noise"]
+    rows = [r for r in read("dilution/dilution_curves.csv")
+            if r["model"] == "over" and r["cohort"] == "GSE176078"]
+    # 抽样噪声版本（正文引用的口径）；只取 GSE176078 行（与图注、F11–F14 同队列）
+    nz = [r for r in read("dilution/tp_noise_check.csv")
+          if r["model"] == "over_noise" and r["cohort"] == "GSE176078"]
     k = np.array([float(r["level"]) for r in rows])
     rho = np.array([float(r["rho_endpoint_median"]) for r in rows])
     prec = np.array([float(r["precision_median"]) for r in rows])
@@ -201,7 +203,8 @@ def panel_c(ax):
 
 # ---------------------------------------------------------------- d rho–precision 轨迹
 def panel_d(ax):
-    rows = [r for r in read("dilution/dilution_curves.csv") if r["model"] == "over"]
+    rows = [r for r in read("dilution/dilution_curves.csv")
+            if r["model"] == "over" and r["cohort"] == "GSE176078"]
     rho = np.array([float(r["rho_endpoint_median"]) for r in rows])
     prec = np.array([float(r["precision_median"]) for r in rows])
     ax.plot(rho, prec, "-o", ms=4.0, lw=1.8, color=C_ORANGE, zorder=3)

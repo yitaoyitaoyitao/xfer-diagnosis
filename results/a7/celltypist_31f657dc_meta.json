@@ -1,13 +1,18 @@
 {
-  "generated": "2026-12-15T10:42:40",
+  "generated": "2026-12-16T19:28:27",
   "dataset": "31f657dc",
   "models": [
     "Fetal_Human_Pancreas",
     "Immune_All_Low"
   ],
+  "model_md5": {
+    "Fetal_Human_Pancreas": "7437b7b38c1bfad5fd6384306c971855",
+    "Immune_All_Low": "f0ecbcf5687f2dff6dc5a46cecc9dab5"
+  },
+  "majority_vote": false,
   "celltypist": "1.7.1",
   "python": "3.10.22",
   "scanpy": "1.10.4",
   "n_rows": 20,
-  "elapsed_sec": 295.9
+  "elapsed_sec": 183.9
 }

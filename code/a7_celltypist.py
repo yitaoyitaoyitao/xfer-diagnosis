@@ -30,7 +30,7 @@ A-7 自动注释器对照（CellTypist）：挡住「这是你自己门控写得
   乳腺   : Cells_Adult_Breast       + Immune_All_Low
   肺     : Human_Lung_Atlas         + Immune_All_Low
   结肠   : Human_Colorectal_Cancer  + Immune_All_Low
-  胰腺   : Adult_Human_PancreaticIslet + Immune_All_Low
+  胰腺   : Fetal_Human_Pancreas（原 A-7；成人模型重跑见 a7b_adult_pancreas.py） + Immune_All_Low
 
 > 注意：`Immune_All_Low` 本身不含「fibroblast」类，它在成纤维细胞上会强行给出某个免疫标签
 > （通常是 `Fibroblast` 之外的近似类）。所以「两模型一致」在成纤维上并不成立，
@@ -44,6 +44,7 @@ A-7 自动注释器对照（CellTypist）：挡住「这是你自己门控写得
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import platform
@@ -61,16 +62,19 @@ import scanpy as sc
 import scipy.sparse as sp
 
 PAT_FIB = r"fibroblast|fibro|stellate|myofibro|pericyte|mesenchym|stromal|caf"
+MAJORITY_VOTE = False   # 逐细胞 best-match（见 run_celltypist 文档）；开启 majority voting 才需 leiden
 MODELS = {
     "01ff5cf0": ["Human_Lung_Atlas", "Immune_All_Low"],
-    # 胰腺试过三个模型，只有这个可用：
-    #  - `Adult_Human_PancreaticIslet`：12 类**全是胰岛内分泌**（alpha/beta/delta/PP），无基质类 → J 恒 0；
-    #  - `Cells_Adult_Breast`（跨组织代理）：能判出 1323 个 Fibro-*，但 J(A,C) 只有 0.059
-    #    —— 作者这例的成纤维是 `pancreatic stellate cell`，与乳腺 Fibro-* 表达谱差太远；
-    #  - `Fetal_Human_Pancreas`：19 类，含 **`Mesenchyme`**（对应作者的 stellate cell）。
+    # 胰腺模型的取舍（见 results/a7_adult/A7B_ADULT_REPORT.md）：
+    #  - `Adult_Human_PancreaticIslet`：12 类全是胰岛内分泌（alpha/beta/delta/PP），无基质类 → J 恒 0；
+    #  - `Cells_Adult_Breast`（跨组织代理）：能判出 Fibro-*，但 J(A,C) 仅 0.059，不可用；
+    #  - `Fetal_Human_Pancreas`：19 类，含 `Mesenchyme`（原 A-7 所用；发育阶段与成人队列不符）；
+    #  - `Adult_Human_Pancreas`：14 类，含 Activated/Quiescent stellate cells；标签集与
+    #    Curated_annotation 完全相同（同源天花板），由 a7b_adult_pancreas.py 重跑。
     "31f657dc": ["Fetal_Human_Pancreas", "Immune_All_Low"],
     "05a8c945": ["Human_Colorectal_Cancer", "Immune_All_Low"],
-    "GSE176078": ["Cells_Adult_Breast", "Immune_All_Low"],
+    # "GSE176078": ["Cells_Adult_Breast", "Immune_All_Low"],
+    #   ↑ 从未运行：A-7 对照按设计只做肺/结肠/胰腺三队列，保留注释以免误以为漏跑。
 }
 # 模型必须先满足「标签体系里有成纤维类」，否则整列恒为 0（见上）
 # CellTypist 各模型里代表成纤维/基质侧的标签（逐一核对过 label 列表）
@@ -81,21 +85,9 @@ MODELS = {
 # 注意 `Fibro-SFRP4` / `Fibro-major` 是 `Cells_Adult_Breast` 的正式标签名，
 # 只写 `fibroblast` 匹配不到（与 A6 里漏 `CAFs` 是同一类错误），故并列 `fibro`。
 FIB_LABELS = re.compile(r"fibroblast|fibro|stromal|myofibro|mesenchym|stellate", re.I)
-# `Fetal_Human_Pancreas` 把胰腺基质叫 `Mesenchyme`（已在上面覆盖 mesenchym）
+# `Fetal_Human_Pancreas` 把胰腺基质叫 `Mesenchyme`；成人合并模型叫 Activated/Quiescent stellate cells
+# 两者都被 FIB_LABELS 覆盖（mesenchym / stellate）
 PERI_LABELS = re.compile(r"pericyte", re.I)
-
-
-def hermetic_adata(h5, cluster_key="cell_type", donor_key="donor_id"):
-    a = ad.read_h5ad(h5, backed="r")
-    sym = None
-    for c in ("gene_symbol", "gene_symbols", "feature_name"):
-        if c in a.var.columns:
-            sym = a.var[c].astype(str).to_numpy()
-            break
-    if sym is None:
-        sym = np.array([str(x) for x in a.var_names])
-    src = a.raw.X if a.raw is not None else a.X
-    return a, src, sym
 
 
 def run_celltypist(adata, models, majority_vote=False):
@@ -202,21 +194,22 @@ def main():
             a5.score_compartments(a)
             fib_rule = a5.rule_a(a)
 
-            # CellTypist 需要 leiden 做 majority voting
-            # majority voting 需要 leiden；BLAS 单线程，避免簇边界翻动（同 a5_gate）
-            from threadpoolctl import threadpool_limits
-            with threadpool_limits(limits=1, user_api="blas"):
-                sc.pp.highly_variable_genes(a, n_top_genes=int(min(2000, a.n_vars - 1)),
-                                            flavor="seurat_v3", layer="counts", subset=False)
-                sc.tl.pca(a, n_comps=min(30, a.n_obs - 1), random_state=0)
-                sc.pp.neighbors(a, n_neighbors=15, n_pcs=min(30, a.n_obs - 1), random_state=0)
-                sc.tl.leiden(a, resolution=0.6, random_state=0, key_added="leiden")
-
-            # CellTypist 的 over_clustering 只认**列名**（列必须是 obs 里的 categorical）
-            # 或文件路径；字符串 "leiden" 会被当路径打开 → FileNotFoundError。
-            # 首版所有胰腺供者都因此得到全 0 的成纤维预测（静默失败），这里显式转 categorical。
-            a.obs["leiden"] = pd.Categorical(a.obs["leiden"].astype(str))
-            labs, kept = run_celltypist(a, models)
+            # majority voting 才需要 leiden；best-match 只用 a.X，跑 HVG/PCA/leiden 只会白耗时间
+            # （并可能在 seurat_v3 的 loess 拟合里抛错 → 供者被记 error 丢掉，见 MAJORITY_VOTE 注释）
+            if MAJORITY_VOTE:
+                # BLAS 单线程，避免簇边界翻动（同 a5_gate）
+                from threadpoolctl import threadpool_limits
+                with threadpool_limits(limits=1, user_api="blas"):
+                    sc.pp.highly_variable_genes(a, n_top_genes=int(min(2000, a.n_vars - 1)),
+                                                flavor="seurat_v3", layer="counts", subset=False)
+                    sc.tl.pca(a, n_comps=min(30, a.n_obs - 1), random_state=0)
+                    sc.pp.neighbors(a, n_neighbors=15, n_pcs=min(30, a.n_obs - 1), random_state=0)
+                    sc.tl.leiden(a, resolution=0.6, random_state=0, key_added="leiden")
+                # CellTypist 的 over_clustering 只认**列名**（列必须是 obs 里的 categorical）
+                # 或文件路径；字符串 "leiden" 会被当路径打开 → FileNotFoundError。
+                # 首版所有胰腺供者都因此得到全 0 的成纤维预测（静默失败），这里显式转 categorical。
+                a.obs["leiden"] = pd.Categorical(a.obs["leiden"].astype(str))
+            labs, kept = run_celltypist(a, models, majority_vote=MAJORITY_VOTE)
             main_lab = labs[models[0]]
             fib_ct = np.array([bool(FIB_LABELS.search(str(x))) for x in main_lab])
             peri_ct = np.array([bool(PERI_LABELS.search(str(x))) for x in main_lab])
@@ -228,9 +221,14 @@ def main():
             n_dropped = int(a.n_obs - kept.sum())
             truth, fib_rule = truth[kept], fib_rule[kept]
 
-            pos = a5.dense(a[:, "SFRP4"].X) >= 1.0 if "SFRP4" in a.var_names else None
+            # 2026-12-16 修正：`pos` 必须与 truth / fib_ct 一样对齐到 kept 的细胞集。
+            # 旧代码在全集上算 pos、却用 kept 长度的布尔掩码 `m` 索引：只要掉一个细胞就
+            # IndexError。本期所有队列 kept 恒等于全体（否则会报 error 行），故数值不受影响。
+            pos = (a5.dense(a[:, "SFRP4"].X) >= 1.0)[kept] if "SFRP4" in a.var_names else None
             rec = {"dataset": args.dataset, "donor": dn, "status": "ok",
                    "n_cells": int(a.n_obs),
+                   "n_cells_kept": int(kept.sum()),
+                   "n_dropped": n_dropped,
                    "n_fib_author": int(truth.sum()),
                    "n_fib_ruleA": int(fib_rule.sum()),
                    "n_fib_celltypist": int(fib_ct.sum()),
@@ -275,8 +273,19 @@ def main():
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
+    model_md5 = {}
+    try:
+        import celltypist as _ct
+        _mdir = Path(getattr(_ct.models, "models_path", ""))
+        for mname in models:
+            mp = _mdir / f"{mname}.pkl"
+            if mp.is_file():
+                model_md5[mname] = hashlib.md5(mp.read_bytes()).hexdigest()
+    except Exception as e:                             # noqa: BLE001
+        model_md5["_error"] = f"{type(e).__name__}: {e}"
     json.dump({"generated": time.strftime("%Y-%m-%dT%H:%M:%S"),
-               "dataset": args.dataset, "models": models,
+               "dataset": args.dataset, "models": models, "model_md5": model_md5,
+               "majority_vote": MAJORITY_VOTE,
                "celltypist": __import__("celltypist").__version__,
                "python": platform.python_version(), "scanpy": sc.__version__,
                "n_rows": len(rows), "elapsed_sec": round(time.time() - t0, 1)},
@@ -324,8 +333,6 @@ def iter_donors(dataset, root, only, max_donors):
         for dn in donors:
             m = pid == dn
             ann = _a5.subset_donor(srcobj, m)
-            if dn == "__never__":
-                break
             t = np.array([bool(re.search(PAT_FIB, str(x), re.I)) for x in ct[m]])
             yield dn, ann, t, ct[m]
         return

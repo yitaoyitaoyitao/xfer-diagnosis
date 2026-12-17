@@ -1,13 +1,18 @@
 {
-  "generated": "2026-12-15T08:50:30",
+  "generated": "2026-12-16T19:25:21",
   "dataset": "01ff5cf0",
   "models": [
     "Human_Lung_Atlas",
     "Immune_All_Low"
   ],
+  "model_md5": {
+    "Human_Lung_Atlas": "bb198782a612415e56f6565fa9401d21",
+    "Immune_All_Low": "f0ecbcf5687f2dff6dc5a46cecc9dab5"
+  },
+  "majority_vote": false,
   "celltypist": "1.7.1",
   "python": "3.10.22",
   "scanpy": "1.10.4",
   "n_rows": 18,
-  "elapsed_sec": 324.5
+  "elapsed_sec": 275.5
 }

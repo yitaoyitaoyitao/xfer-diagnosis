@@ -1,0 +1,31 @@
+﻿dataset,organ,condition,rule,rule_name,n_donors,rho_endpoint,pass_endpoint,precision_pooled,usable_precision,class_endpoint,rho_comp,pass_comp,class_comp
+01ff5cf0,lung,adjacent normal (tumour-adjacent lung),ruleA,双轨·细胞级(argmax+0.05),15,0.4679,0,0.7528,1,fail_pass,0.925,1,pass_pass
+01ff5cf0,lung,adjacent normal (tumour-adjacent lung),ruleB,双轨·簇级,15,0.6835,0,0.848,1,fail_pass,0.9341,1,pass_pass
+01ff5cf0,lung,adjacent normal (tumour-adjacent lung),ruleC,聚类后 bulk 相关,15,0.5714,0,0.8419,1,fail_pass,0.9393,1,pass_pass
+01ff5cf0,lung,adjacent normal (tumour-adjacent lung),markerCOL1A1,单标记 COL1A1>=1,15,0.0393,0,0.2094,0,fail_fail,0.1107,0,fail_fail
+01ff5cf0,lung,adjacent normal (tumour-adjacent lung),markerPDGFRA,单标记 PDGFRA>=1,15,0.8571,1,0.911,1,pass_pass,0.9286,1,pass_pass
+05a8c945,colon,tumour (primary colorectal cancer),ruleA,双轨·细胞级(argmax+0.05),285,0.9829,1,0.8424,1,pass_pass,0.9674,1,pass_pass
+05a8c945,colon,tumour (primary colorectal cancer),ruleB,双轨·簇级,285,0.9452,1,0.7763,1,pass_pass,0.7509,0,fail_pass
+05a8c945,colon,tumour (primary colorectal cancer),ruleC,聚类后 bulk 相关,285,0.9576,1,0.9511,1,pass_pass,0.9708,1,pass_pass
+05a8c945,colon,tumour (primary colorectal cancer),markerCOL1A1,单标记 COL1A1>=1,285,0.9725,1,0.782,1,pass_pass,0.9508,1,pass_pass
+05a8c945,colon,tumour (primary colorectal cancer),markerPDGFRA,单标记 PDGFRA>=1,285,0.879,1,0.9111,1,pass_pass,0.9181,1,pass_pass
+31f657dc,pancreas,normal (adult),ruleA,双轨·细胞级(argmax+0.05),12,0.8462,0,0.2701,0,fail_fail,0.4196,0,fail_fail
+31f657dc,pancreas,normal (adult),ruleB,双轨·簇级,12,0.9394,1,0.1348,0,pass_fail,0.2727,0,fail_fail
+31f657dc,pancreas,normal (adult),ruleC,聚类后 bulk 相关,12,0.9091,1,0.8614,1,pass_pass,0.5175,0,fail_pass
+31f657dc,pancreas,normal (adult),markerCOL1A1,单标记 COL1A1>=1,12,0.7566,0,0.5113,0,fail_fail,0.6923,0,fail_fail
+31f657dc,pancreas,normal (adult),markerPDGFRA,单标记 PDGFRA>=1,12,-0.2314,0,0.7493,1,fail_pass,0.7483,0,fail_pass
+CZI_TNBC101,breast,tumour (TNBC),ruleA,双轨·细胞级(argmax+0.05),29,0.9286,1,0.781,1,pass_pass,0.9562,1,pass_pass
+CZI_TNBC101,breast,tumour (TNBC),ruleB,双轨·簇级,29,0.9621,1,0.8319,1,pass_pass,0.9571,1,pass_pass
+CZI_TNBC101,breast,tumour (TNBC),ruleC,聚类后 bulk 相关,29,0.9975,1,0.9876,1,pass_pass,0.999,1,pass_pass
+CZI_TNBC101,breast,tumour (TNBC),markerCOL1A1,单标记 COL1A1>=1,29,0.8695,1,0.6459,1,pass_pass,0.9034,1,pass_pass
+CZI_TNBC101,breast,tumour (TNBC),markerPDGFRA,单标记 PDGFRA>=1,29,0.9335,1,0.959,1,pass_pass,0.901,1,pass_pass
+GSE176078,breast,tumour,ruleA,双轨·细胞级(argmax+0.05),23,0.9348,1,0.6281,1,pass_pass,0.9101,1,pass_pass
+GSE176078,breast,tumour,ruleB,双轨·簇级,23,0.8864,1,0.6124,1,pass_pass,0.8824,1,pass_pass
+GSE176078,breast,tumour,ruleC,聚类后 bulk 相关,23,0.913,1,0.8612,1,pass_pass,0.8202,0,fail_pass
+GSE176078,breast,tumour,markerCOL1A1,单标记 COL1A1>=1,23,0.9071,1,0.5393,0,pass_fail,0.9061,1,pass_fail
+GSE176078,breast,tumour,markerPDGFRA,单标记 PDGFRA>=1,23,0.9279,1,0.918,1,pass_pass,0.6759,0,fail_pass
+GSE198732,breast,normal (reduction mammoplasty),ruleA,双轨·细胞级(argmax+0.05),26,0.8988,1,0.9277,1,pass_pass,0.7484,0,fail_pass
+GSE198732,breast,normal (reduction mammoplasty),ruleB,双轨·簇级,26,0.768,0,0.9339,1,fail_pass,0.639,0,fail_pass
+GSE198732,breast,normal (reduction mammoplasty),ruleC,聚类后 bulk 相关,26,0.9542,1,0.775,1,pass_pass,0.9186,1,pass_pass
+GSE198732,breast,normal (reduction mammoplasty),markerCOL1A1,单标记 COL1A1>=1,26,0.6005,0,0.8619,1,fail_pass,0.5515,0,fail_pass
+GSE198732,breast,normal (reduction mammoplasty),markerPDGFRA,单标记 PDGFRA>=1,26,0.7365,0,0.9212,1,fail_pass,0.8434,0,fail_pass

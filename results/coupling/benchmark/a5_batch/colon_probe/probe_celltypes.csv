@@ -1,0 +1,44 @@
+﻿dataset,cell_type,n_cells,pct,comp_inferred
+05a8c945,"CD8-positive, alpha-beta T cell",639433,16.87,immune
+05a8c945,malignant cell,545408,14.39,epi
+05a8c945,"CD4-positive, alpha-beta T cell",397336,10.483,immune
+05a8c945,IgA plasma cell,282600,7.456,immune
+05a8c945,colonocyte,235376,6.21,epi
+05a8c945,mature B cell,137299,3.622,immune
+05a8c945,fibroblast,130138,3.433,fib
+05a8c945,macrophage,128607,3.393,immune
+05a8c945,"naive thymus-derived CD4-positive, alpha-beta T cell",125676,3.316,immune
+05a8c945,plasmablast,98638,2.602,immune
+05a8c945,classical monocyte,97531,2.573,immune
+05a8c945,regulatory T cell,92312,2.436,immune
+05a8c945,colon goblet cell,82468,2.176,epi
+05a8c945,transit amplifying cell of colon,76134,2.009,epi
+05a8c945,neutrophil,71850,1.896,immune
+05a8c945,naive B cell,70526,1.861,immune
+05a8c945,"naive thymus-derived CD8-positive, alpha-beta T cell",70231,1.853,immune
+05a8c945,natural killer cell,60842,1.605,immune
+05a8c945,IgG plasma cell,53057,1.4,immune
+05a8c945,gamma-delta T cell,48911,1.29,immune
+05a8c945,pericyte,44191,1.166,fib
+05a8c945,mast cell,32456,0.856,immune
+05a8c945,memory B cell,31351,0.827,immune
+05a8c945,germinal center B cell,31107,0.821,immune
+05a8c945,endothelial cell of artery,30051,0.793,endo
+05a8c945,non-classical monocyte,27233,0.718,immune
+05a8c945,vein endothelial cell,26440,0.698,endo
+05a8c945,CD1c-positive myeloid dendritic cell,26184,0.691,immune
+05a8c945,BEST4+ enterocyte,23563,0.622,epi
+05a8c945,intestinal crypt stem cell of colon,22031,0.581,epi
+05a8c945,tuft cell of colon,11674,0.308,epi
+05a8c945,Schwann cell,11236,0.296,other
+05a8c945,endothelial cell of lymphatic vessel,6885,0.182,endo
+05a8c945,plasmacytoid dendritic cell,4906,0.129,immune
+05a8c945,innate lymphoid cell,4381,0.116,immune
+05a8c945,mature conventional dendritic cell,4119,0.109,immune
+05a8c945,enteroendocrine cell of colon,3118,0.082,epi
+05a8c945,eosinophil,1355,0.036,immune
+05a8c945,granulocyte monocyte progenitor cell,891,0.024,immune
+05a8c945,IgM plasma cell,884,0.023,immune
+05a8c945,mature NK T cell,866,0.023,immune
+05a8c945,reticular cell,575,0.015,other
+05a8c945,platelet,396,0.01,other

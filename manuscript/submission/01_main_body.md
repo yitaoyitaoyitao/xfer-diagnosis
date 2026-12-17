@@ -23,14 +23,19 @@ distributional agreement, so that a poorly matched query can be flagged before a
 across tissues and atlases [9,10]. Neither answers the question a practitioner asks once annotation is
 done: can this compartment be used quantitatively in this cohort.
 
-The proxy that practice has settled on is a rank correlation. The per-sample fraction of target cells
-called by the rule is compared with the same fraction read from a reference annotation, the two are
-correlated across samples, and a Spearman ρ above a conventional line (the representative value is
-the customary cutoff) is reported as evidence that the transfer succeeded. The proxy is attractive because it is
-cheap, needs no labels beyond a reference count, and happens to be blind to the perturbation that is
-hardest to notice: a rule that dilutes a compartment uniformly multiplies every sample's fraction by
-the same constant, and a rank correlation cannot see that constant. Whether the constant is 1.0 or 0.6
-is, however, the entire question, since it sets the magnitude of every downstream effect.
+The proxy that practice has settled on is a rank correlation. Two per-sample fractions can be ranked
+across samples: the share of all cells that fall in the target compartment, and the **endpoint**, the
+marker-positive fraction of cells inside the compartment. For each, the fraction computed from the
+cells the rule called is correlated with the same fraction read from a reference annotation, and a
+Spearman ρ above a conventional line (the representative value is the customary cutoff) is reported
+as evidence that the transfer succeeded. Unqualified "ρ" in this paper is the endpoint correlation,
+the quantity the displacement and the state contrast analysed below are defined on; the
+compartment-share correlation is reported alongside it (§2.3). The proxy is attractive because
+it is cheap, needs no labels beyond a reference count, and happens to be blind to the perturbation
+that is hardest to notice: a rule that dilutes a compartment uniformly multiplies every sample's
+fraction by the same constant, and a rank correlation cannot see that constant. Whether the constant
+is 1.0 or 0.6 is, however, the entire question, since it sets the magnitude of every downstream
+effect.
 
 Our approach is to test the proxy where a reference annotation exists (Fig. 1), so that the quantity ρ
 is meant to stand in for can actually be computed. We assembled six single-cell cohorts spanning four organs and
@@ -50,15 +55,13 @@ Six datasets times five rules give 30 dataset-by-rule units. For the baseline ru
 score gating; §6.2) ρ runs from 0.468 in lung to 0.983 in colon, while pooled precision
 over the same six units spans 0.270 to 0.928. The two are only weakly related: across all
 30 units the Pearson correlation is 0.24 and the rank correlation 0.20; and split by
-rule the rank association does not even keep its sign, one rule gives −0.43, another +0.66, and a third, cluster-level bulk correlation, +0.60
-; the first and third belong to the same rule family, so even the sign is not a property of the
+rule the rank association does not even keep its sign, one rule gives −0.43, another +0.66, and a third, cluster-level bulk correlation, +0.60; the first and third belong to the same rule family, so even the sign is not a property of the
 method (Fig. 5a). The observation is descriptive: within one rule family the sign inverts, so the hypothesis that
 ρ and precision move together does not hold on these data and would need to be retested on data
 where the signs do agree.
 
 The dissociation is visible inside single organs as well. In the pancreas the baseline rule returns ρ
-0.846 with pooled precision 0.270, while the cluster-level rule returns a higher ρ, 0.939
-, at a lower precision, 0.135: under a fixed threshold the two point in opposite directions.
+0.846 with pooled precision 0.270, while the cluster-level rule returns a higher ρ, 0.939, at a lower precision, 0.135: under a fixed threshold the two point in opposite directions.
 The reverse pairing occurs in colon, where the baseline rule reaches ρ 0.983 at precision 0.842
  and cluster-level bulk correlation reaches a slightly lower ρ at higher precision. Taken
 together, the two pairings show that passing a threshold carries no consistent information about
@@ -68,12 +71,12 @@ precision, in either direction (Figs. 1a, 2a).
 
 The most reproducible demonstration uses one marker and one threshold: `COL1A1` at log-normalised
 expression ≥ 1, the same convention used for calling a target cell positive. Applied unchanged to three
-organs (Fig. 5a) it over-calls by a factor of 4.21 in lung, calls only 60% of the true compartment in fetal
-pancreas, and is close to parity in colon. These are count ratios, not model outputs: the
+organs (Fig. 5a) it over-calls by a factor of 4.21 in lung, calls only 60% of the true compartment in pancreas, and is close to parity in colon. These are count ratios, not model outputs: the
 lung figure comes from 11,640 calls against 2,765 reference cells, the pancreatic figure
-from 1,322 calls against 2,191 reference cells. With the threshold and the marker held
-fixed, the three behaviours can only reflect tissue-level differences in expression and ambient
-contamination, not any choice made by the analyst.
+from 1,322 calls against 2,191 reference cells. With the threshold and the marker held fixed, the three behaviours reflect tissue-level differences in
+expression and ambient contamination, not any choice made by the analyst. In the pancreas, where the
+cohort aggregates four adult studies with three assays (Methods 4.1), these differences are mixed with
+study composition (Table 1; Additional file 5, Table S8).
 
 The same numbers show why precision and recall must be reported together. In lung the error is almost
 entirely false positive, so precision falls to 0.209 while recall stays at 0.881; in
@@ -85,39 +88,80 @@ any label beyond the reference count, which is what makes it a practical diagnos
 ## 2.3　What a threshold can resolve at realistic sample sizes
 
 The threshold line is used as a property of the method. It is a property of the sample size. For each
-cohort we computed the ρ that a gate making no classification error at all would obtain, resampling
-the endpoint estimate from the observed cell counts (2,000 draws per cohort, seed 0). Such an
-error-free gate returns a median ρ of only 0.804 in the pancreas, where 12 donors contribute a
-median of 87 target cells each, and 0.882 in lung, where 15 donors contribute a median of
-128. The interval around the pancreatic value has a half-width of 0.279.
-At those sample sizes an error-free gate therefore fails the threshold more often than it passes, and
-the line separates neither good gates from bad ones (Fig. 2a).
+cohort we formed a finite-cell endpoint-sampling reference: each donor's observed author proportion was
+held fixed and the endpoint was re-estimated from its target cells, `p̂_i ~ Binom(n_i, p_i)/n_i`, over
+2,000 draws per cohort (seed 0). This is not the outcome of an error-free gate — a gate whose called
+domain coincided with the reference domain would return ρ = 1 by construction — but the spread
+produced by reading an endpoint from a finite number of target cells. Its median is 0.804 in the
+pancreas, where 12 donors contribute a median of 87 target cells each, and 0.882 in lung,
+where 15 donors contribute a median of 128; the interval around the pancreatic median has a
+half-width of 0.279. At these target-cell counts the sampling reference itself lies across the
+conventional threshold, so the line cannot separate sampling fluctuation from a displaced endpoint
+(Fig. 2a, 5b).
 
-The ceiling closes only when the sample grows. In colon, where 285 donors contribute a median of 250
-target cells, the same error-free gate reaches 0.968 with a half-width of 0.011,
-and the threshold acquires upward resolution. Colon is also the only cohort in which an observed value
-exceeds the error-free median, by 0.015, and the unit that does so, at 0.983, is not the
-most accurate rule in that cohort. Resolution therefore does not return information: what sample size restores is the measurability of an
-ordering, not the measurability of correctness (Fig. 5b).
+The reference narrows only when the sample grows. In colon, where 285 donors contribute a median of 250
+target cells, its median is 0.968 with a half-width of 0.011, and the threshold
+acquires upward resolution. Colon ruleA is also the only baseline unit whose observed ρ, 0.983,
+lies above its sampling interval (upper edge 0.976); it exceeds the median by 0.015 and is
+not the most accurate rule in that cohort. Resolution therefore does not return information: what
+sample size restores is the measurability of an ordering, not the measurability of correctness
+(Fig. 5b).
 
-This has a direct consequence for reading the threshold. The observed ρ of both breast cohorts and of
-the colon cohort lies inside the interval that a completely error-free transfer would produce, and the
-transfers concerned are known to be imperfect: GSE176078 over-calls by 1.72-fold at precision
-0.582, and GSE198732 fails on the recall side, at 0.735. ρ reports neither. Retaining the
-three GSE176078 samples that fall below the 20-cell donor floor (open symbols in Figs. 1b, 2b) gives ρ
-0.867 and pooled precision 0.573; both verdicts are unchanged. The one value
-outside its interval is the lung value of 0.468, far below the error-free median, yet that
-cohort's precision is 0.753, not the worst in the study. ρ thus has downward resolution only,
-and its downward signal says that an ordering was disturbed, not that the compartment was assigned
-correctly.
+Across the 30 dataset-by-rule units the observed endpoint ρ lies below its sampling interval in 19, inside it in 9 and above it in 2. For the baseline rule it lies below the lower
+edge in three cohorts — lung at 0.468, CZI_TNBC101 at 0.929 (lower edge 0.975
+) and GSE176078 at 0.935 (lower edge 0.949) — inside the interval in two
+(pancreas 0.846; GSE198732 0.899) and above it in colon only. Both GEO breast
+cohorts are known to be imperfect: GSE176078 over-calls by 1.72-fold at precision 0.582,
+and GSE198732 fails on the recall side, at 0.735. Yet the sampling comparison places GSE176078
+below the lower edge of its interval and GSE198732 inside it, and ρ reports neither failure as a
+positive. Retaining the three GSE176078 samples that fall below the 20-cell donor floor (open symbols in
+Figs. 1b, 2b) gives ρ 0.867 and pooled precision 0.573; both verdicts are unchanged.
+Lung has the lowest observed ρ, 0.468, far below its lower edge, yet its precision is 0.753, not the worst in the study. ρ thus has downward resolution when the observed ordering is worse
+than finite-cell sampling would produce, and its downward signal says that an ordering was disturbed,
+not that the compartment was assigned correctly.
+
+Which fraction is ranked is itself a choice, and it changes the verdict at the threshold. Ranking the
+compartment's share of all cells instead of the endpoint gives 0.925 in the lung cohort
+(`01ff5cf0`), 0.967 in the colon cohort, 0.420 in the pancreas cohort, 0.956 in
+`CZI_TNBC101`, 0.910 in GSE176078 and 0.748 in GSE198732, and 0.782 across all
+26 sequenced samples of GSE176078 (Table 2). The endpoint definition is primary here because the
+displacement of §2.4 and the state contrast of §2.5 are endpoint quantities. The pass above is
+specific to that definition: GSE198732 passes on the endpoint correlation (0.899) but falls
+below the conventional line when compartment share is ranked, so a practitioner ranking compartment
+size would have flagged it. The dissociation itself does not depend on the choice — GSE176078 passes
+under either definition (0.935 and 0.910) at precision 0.582 — but which cohorts
+pass does (Table 2). Across all 30 dataset-by-rule units the two definitions also disagree in both
+directions: 20 pass on the endpoint definition and 17 on compartment share, and 9
+ units change verdict (6 pass only on endpoint, 3 only on compartment share;
+Table S3).
+
+**Table 2　Each cohort under the two definitions of ρ (ruleA).** Endpoint: marker-positive fraction
+inside the compartment (primary; unqualified ρ in the text). Compartment share: target cells as a
+fraction of all cells in the sample.
+
+| Cohort | Organ | n | ρ, endpoint | ρ, compartment share |
+|---|---|---|---|---|
+| `01ff5cf0` | lung | 15 | 0.468 | 0.925 |
+| `05a8c945` | colon | 285 | 0.983 | 0.967 |
+| `31f657dc` | pancreas | 12 | 0.846 | 0.420 |
+| `CZI_TNBC101` | breast | 29 | 0.929 | 0.956 |
+| `GSE176078` | breast | 23 | 0.935 | 0.910 |
+| `GSE198732` | breast | 26 | 0.899 | 0.748 |
+| `GSE176078`, all sequenced samples | breast | 26 | 0.867 | 0.782 |
 
 ## 2.4　Rank correlation does not track the process that generates the error
 
-We next asked what ρ follows. Writing the observed endpoint as a contamination-weighted mixture gives
-a per-sample shift of `d_i = k_i (q_i − p_i) / (1 + k_i)`, where `k_i` is the contamination share, `q_i`
-the positive rate among misassigned cells and `p_i` the positive rate among correctly assigned cells.
-Uniform dilution across donors multiplies every sample's fraction by one constant: simulated precision falls over the whole range while ρ does not move (Fig. 3b), which is the case the proxy cannot see. The identity reproduces the observed endpoints to within 9.4e-07 across 1,459 donor-by-rule
-combinations. ρ depends on the cross-sample dispersion of `d` relative to the spread of `p`, not on its
+We next asked what ρ follows. Writing the observed endpoint as a contamination-weighted mixture,
+`p̃_i = w_i p_{tp,i} + (1 − w_i) q_i`, where `w_i = TP/called` is the correctly called share, `p_{tp,i}`
+the positive rate among correctly called cells and `q_i` the positive rate among misassigned cells, gives
+a per-sample displacement `d_i = p̃_i − p_i`. When every reference target cell is called (FN = 0) the
+displacement reduces to `d_i = k_i (q_i − p_i)/(1 + k_i)` with `k_i = (called − TP)/author`; GSE198732
+misses a substantial share of reference cells (pooled recall 0.645, FN 5,140), so the
+reduced form is not assumed there. Uniform dilution across donors multiplies every sample's fraction by
+one constant: simulated precision falls over the whole range while ρ does not move (Fig. 3b), which is
+the case the proxy cannot see. The mixture identity reproduces the observed endpoints to within 9.4e-07
+ across 1,459 donor-by-rule combinations (312 retained donors of the three original
+organs × 5 rules − 101 missing pairs). ρ depends on the cross-sample dispersion of `d` relative to the spread of `p`, not on its
 magnitude: fitted over the 15 units of the three original organs, ρ falls with `sd(d)/sd(p)` at a slope
 of −0.67 with R² = 0.81. Where an organ's dispersion and magnitude co-vary the fit breaks
 down, which is what the per-organ slopes spanning −1.59 to −0.15 express.
@@ -142,8 +186,8 @@ comparison. With a yield factor μ that declines with abundance, β = ½·ln(μ_
 log-fold-change in compartment abundance differs from the true one by exactly 2β/ln2; once β is measured
 the relation carries no free parameter. In GSE176078 (n = 23) the measured β is −0.158, and the
 observed abundance contrast of 2.90-fold stands against a true contrast of 3.97-fold: the
-reported enrichment is 0.73 times the truth. The endpoint shift is compressed less, from 1.07-fold
- to 1.52-fold, so the ratio of the two contrasts falls from 3.71 to 1.91. The same
+reported enrichment is 0.73 times the truth. The state contrast moves the other way: it is amplified
+from 1.07-fold to 1.52-fold, so the ratio of the two contrasts falls from 3.71 to 1.91. The same
 computation in GSE198732 (n = 26) gives a compression to 0.61 times and a contrast ratio falling
 from 2.82 to 1.32 (Figs. 4a, c, d).
 
@@ -154,30 +198,41 @@ negative, the reported abundance contrasts are lower bounds on the truth rather 
 state contrast is a separate matter, because its bias depends on the failure mode rather than on the
 coupling alone. Over-calling pulls the endpoint towards the positive rate outside the compartment, so the
 same coupling that compresses the abundance term displaces the state term in the opposite direction.
-Under-calling removes cells in proportion and leaves the endpoint ratio unchanged as long as every sample
-stays below parity, which in GSE198732 holds for |β| up to ln(1/μ̄) = 0.36 at μ̄ = 0.70;
-past that point samples switch to over-calling and the bias returns (Fig. 4d, f). A pipeline that reports
-an enrichment and a state contrast from one compartment therefore puts them on different scales only when
-the coupling moves the yield across parity; where it does not, only the abundance term is compressed. Over the 30 units the two thresholds disagree in both directions: 5 pass the
-correlation threshold with precision below the usable line and 6 fail it while precision is at or
-above that line (Fig. 5a, c).
+Under-calling removes cells in proportion and leaves the endpoint ratio unchanged while every sample
+stays below parity. In the homogeneous parameterisation used for the curves this holds for |β| up to
+ln(1/μ̄) = 0.36 at μ̄ = 0.70, and the simulated state bias stays within 0.008 inside
+that range; past the bound samples switch to over-calling and the bias returns (Fig. 4d, f). The real
+GSE198732 donors do not meet the condition: 5 of 26 baseline samples call more cells than the
+reference, by up to 1.67-fold, and the observed state contrast is biased upward by +0.39 log2. A pipeline that reports an enrichment and a state contrast from one compartment therefore puts
+them on different scales only when the coupling moves the yield across parity; where it does not, only
+the abundance term is compressed. Over the 30 units the two thresholds disagree in both directions: 2
+pass the correlation threshold with precision below the usable line and 7 fail it while precision
+is at or above that line (Fig. 5a, c).
 
 ## 2.6　An automated annotator raises precision without repairing the dissociation
 
 If the low precision in some units were an artefact of our own gating, a published annotator should fix
 it. We repeated the comparison in three datasets with CellTypist in place of the local rule, on the same
-donors. Precision does improve: by 0.648 in the pancreas, and in lung and colon as well. In the pancreas, where the dissociation is most visible, CellTypist raises precision from 0.262
- to 0.909 while ρ moves only from 0.885 to 0.938. Both implementations pass
-the threshold in that dataset, and the difference between them is invisible to it.
+donors. Precision improves in all three. In the pancreas, where the dissociation is most visible, we ran
+four adult models that contain a stromal class: three trained on single adult studies raise precision
+from 0.262 to 0.734–0.949, and a combined adult model whose labels match the
+reference raises it to 0.998. Over the same models ρ runs from 0.866 to 0.982 in
+the single-study models and reaches 1.000 in the combined one: every model passes the threshold
+while precision spans 0.262 to 0.998, so under a fixed threshold the implementations are
+indistinguishable.
 
 The comparison carries a limitation that must travel with it: CellTypist models are trained on author
 labels, so agreement with the author domain is expected and the annotator is not an independent
-reference. It shows that low precision is partly a property of the local rule; it does not show that
-either implementation is correct. The two analyses also use different donor-inclusion rules — the main
-matrix requires at least 20 author-annotated fibroblasts, the paired comparison only 300 cells and a
-matchable donor — so one dataset yields two ρ values (lung 0.468 versus 0.600, pancreas
-0.846 versus 0.885), and paired numbers should not be mixed with matrix numbers in a single
-sentence.
+reference. In the pancreas the limitation is concrete: the combined model's label set matches the
+reference annotation, and per-cell agreement with the reference is 0.971, 0.984 and 0.974 in the three
+donors checked, so its 0.998 is a same-source ceiling rather than an independent
+estimate; the three single-study models are the relevant range. An earlier run with a fetal-pancreas
+model (precision 0.909, ρ 0.938) is reported as a sensitivity only, because the cohort is
+adult normal pancreas (Table 1). It shows that low precision is partly a property of the local rule; it
+does not show that either implementation is correct. The two analyses also use different donor-inclusion
+rules — the main matrix requires at least 20 author-annotated fibroblasts, the paired comparison only
+300 cells and a matchable donor — so one dataset yields two ρ values (lung 0.468 versus 0.600, pancreas 0.846 versus 0.885), and paired numbers should not be mixed with matrix
+numbers in a single sentence.
 
 ---
 
@@ -188,8 +243,9 @@ sentence.
 The conclusion is not that rank correlation is uninformative in general. At the sample sizes studied it
 retains downward resolution, and it detected the one cohort whose ordering was genuinely disturbed. The
 conclusion is that a pass at a fixed threshold is not evidence of quantitative fidelity, for two reasons:
-a zero-error gate attains less than the threshold at the donor counts in common use, so a pass carries
-no upward information; and ρ follows the dispersion of the endpoint error rather than its magnitude,
+at the smallest donor and target-cell counts in common use the finite-cell sampling reference itself has
+a median below the threshold (0.804 in the pancreas), so a pass carries no upward information;
+and ρ follows the dispersion of the endpoint error rather than its magnitude,
 so a pass carries no information about the size of the bias either. Both halves are needed — either one
 alone can be answered by a counter-example from these data.
 
@@ -223,8 +279,9 @@ inside the sentinels means not excluded, not verified, and writing that a ratio 
 reproduces the error this work is about. Second, the third bound is one-sided, and how
 one-sided depends on the tissue: where the panel does not represent the locally dominant off-target
 lineage, contamination is under-reported two- to three-fold and low readings are not evidence of
-anything, while where it does represent that lineage, readings above 0.5 were disqualifying in 18 of 18
-evaluated combinations. Cheap disqualifiers and no cheap certificate: that asymmetry is what a transfer
+anything, while where it does represent that lineage, readings above 0.5 on the independent-panel definition
+(`purity_outInd`, `purInd` in the calibration table) were disqualifying in 18 of 18 evaluated
+combinations. Cheap disqualifiers and no cheap certificate: that asymmetry is what a transfer
 diagnostic should target, and it is why we do not propose a better threshold.
 
 ## 3.4　Boundaries
@@ -242,5 +299,10 @@ reported here can be carried. No measurement supports |β| above 1, and the curv
 compositional: relative abundance cannot be read as absolute abundance across cohorts [24], and the
 general problem of comparing compartments across heterogeneous designs remains among the open challenges
 of the field [25].
+A last boundary is definitional: the correlations ranked here are endpoint correlations. Ranking
+the compartment's share of all cells instead moves the six cohorts of Table 2 in both directions and
+would place GSE198732 below the conventional line (0.748; Table 2); across the 30 units,
+20 pass on the endpoint definition against 17 on compartment share. Statements about
+which transfer passes are therefore conditional on the endpoint definition declared in Methods 4.3.
 Finally, the cohort structure is uneven: breast contributes three datasets, two tumour and one
 non-tumour, so four organs is not four independent tissue contrasts.

@@ -1,6 +1,6 @@
 {
   "seed": 0,
   "n_rep": 2000,
-  "null": "k=0；p 固定为实测作者域比例，仅重抽端点估计",
-  "p": "results/coupling/benchmark/a5_batch/gate_per_donor_all.csv"
+  "null": "k=0（均值无位移）；p 固定为实测作者域比例，仅重抽有限细胞端点估计（非零错判门控的结局）",
+  "p": "results/a6/gate_per_donor_all_plus.csv"
 }
