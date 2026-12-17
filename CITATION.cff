@@ -10,7 +10,7 @@ version: "1.1.0"
 date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/yitaoyitaoyitao/xfer-diagnosis"
-doi: "10.5281/zenodo.25238310"
+doi: "10.5281/zenodo.25313950"
 keywords:
   - single-cell
   - cell-type annotation

@@ -31,11 +31,11 @@ All datasets analysed are public and are cited in Methods 4.1 with their accessi
 
 Derived tables supporting every number in the text are provided as Additional files 1–5 (Methods 5.1).
 The analysis code is plain Python and is openly available at
-https://github.com/yitaoyitaoyitao/xfer-diagnosis, archived at Zenodo (DOI: 10.5281/zenodo.25238311;
+https://github.com/yitaoyitaoyitao/xfer-diagnosis, archived at Zenodo (DOI: 10.5281/zenodo.25313950;
 concept DOI for all versions: 10.5281/zenodo.25238310). Raw input data (~43 GB) and intermediate `.h5ad`
 files are not redistributed; download links and checksums are given in the repository README.
 
-> *投稿前确认*：仓库已公开、README 含下载链接与校验和，Zenodo 归档内容与本稿代码/结果版本一致。
+> *投稿前确认*：仓库已公开、README 含下载链接与校验和；Zenodo v1.1.0（DOI 10.5281/zenodo.25313950，2026-12-17 发布）归档内容与本稿代码/结果版本一致（248 断言 / 247 文件；文件 md5 `41aadaae…`）。
 
 ## Competing interests
 

@@ -112,7 +112,7 @@ If you use this code or these tables, cite the article and the archived release:
 - Article: *A rank correlation above threshold does not certify that an annotated compartment is fit
   for quantitative use* (2026), manuscript in `manuscript/`.
 - Release: v1.1.0 (2026-12-17), matching manuscript v4 (248 assertions, 247 files).
-- Archive: Zenodo release v1.0.0, DOI: [10.5281/zenodo.25238311](https://doi.org/10.5281/zenodo.25238311)
+- Archive: Zenodo release v1.1.0, DOI: [10.5281/zenodo.25313950](https://doi.org/10.5281/zenodo.25313950)
   (concept DOI for all versions: [10.5281/zenodo.25238310](https://doi.org/10.5281/zenodo.25238310); metadata in `CITATION.cff`).
-  A Zenodo version for v1.1.0 will be archived under the same concept DOI.
+  The previous release, v1.0.0, remains available at [10.5281/zenodo.25238311](https://doi.org/10.5281/zenodo.25238311).
 - Code repository: https://github.com/yitaoyitaoyitao/xfer-diagnosis
