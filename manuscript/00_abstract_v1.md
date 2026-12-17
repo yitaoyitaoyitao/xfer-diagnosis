@@ -2,41 +2,19 @@
 
 > 目标期刊：Genome Biology（Research 类型）；被拒后转 GigaScience
 > 结构：Background → Results → Conclusions（Genome Biology 要求摘要分这三节，且摘要内不引参考文献）
-> 英文实测 **348 词**（不含节标题、`[Fn]` 编号与关键词）；`[Fn]` 为内部校验编号，投稿时删除
-> ⚠ Genome Biology 官方的 Research 页面本轮未能打开。350 词上限与三节结构来自同出版社（BMC）其他期刊的
-> 官方页面，属旁证；投稿前须在官方页面确认。
-> 相对 v3 的改动见文末「本次改动（v3 → v4）」
+> **v4 定稿摘要：英文实测 246 词（不含节标题）/ 249 词（含三个节标题）**（实测口径同 `40_clean_submission.py`，已去 `[Fn]`、按空白切分）；`[Fn]` 为内部校验编号，投稿时删除
+> 上限依据：Genome Biology *Research* 投稿指南官方页面（2026-12-17 核对）：摘要不超过 250 词，Background / Results / Conclusions 三节，摘要内不引参考文献
+> 本版已并入 `manuscript_review/GB_enquiry_abstract_250w.md` 的 250 词摘要（含 a8 决策表的漏放/误排数），英文与中文对照同步；变更记录见文末「本次改动（v4 定稿补入）」
 
 ---
 
 ## 英文稿
 
-**Background.** Single-cell atlases are sorted into cell compartments by marker gating or label transfer
-before any comparison, and the compartments then serve as denominators for abundance and cell-state
-analyses. The usual check is a cross-donor rank correlation
-(Spearman rho) between the computed and the author-annotated endpoint (marker-positive fraction of the
-compartment), with rho >= 0.85 treated as a pass. We asked whether a statistic certifying an ordering
-implies quantitative fidelity.
+**Background.** Single-cell atlases are sorted into compartments by marker gating or label transfer; compartments serve as denominators for abundance and cell-state comparisons. Usability is usually judged by a cross-donor rank correlation (Spearman rho) between computed and author-annotated endpoints, with rho >= 0.85 read as a pass. We asked whether it certifies quantitative usability.
 
-**Results.** We applied five gating rules to six datasets from four organs (390 donors; three tumour and
-three non-tumour samples) and scored every call against the authors' labels, a reference, not truth. For the baseline rule rho ran from 0.468 [F41] to 0.983 [F46] while pooled precision ran
-from 0.270 [F99] to 0.928 [F49], and the rank association between the two changed sign across rules
-(30 dataset-by-rule units; from -0.43 [F115] to +0.66 [F118]). In the two GEO breast cohorts the
-compartment-share correlation is 0.910 [F187] and 0.748 [F188]; the latter fails. At common donor counts the threshold has little resolution: a finite-cell endpoint-sampling
-reference, holding each author proportion fixed, has median rho 0.804 [F108] in the pancreas (12 donors)
-and 0.882 [F110] in lung (15 donors), with a pancreatic half-width of 0.279 [F101]. rho follows the cross-donor
-dispersion, not the magnitude, of the endpoint displacement (a descriptive relation; slope varies between organs). In lung, freezing the contamination share raised rho from 0.468 [F41] to 0.929
-[F131], whereas freezing the positive rate among misassigned cells left it at 0.486 [F130]. The error reaches abundance contrasts: a true 3.97-fold contrast [F87] was reported as 2.90-fold [F88] in one breast
-cohort. An annotator raised pancreatic precision from 0.262 [F119] to 0.73 [F172]–0.95 [F173] across three adult
-models while rho stayed 0.87 [F175]–0.98 [F176] (precision 0.998 [F174], rho 1.000 [F177] in a
-same-source model), not an independent reference.
+**Results.** We applied five gating rules to six cohorts from four organs (390 [F219] donors; three tumour, three non-tumour), scoring calls against the authors' labels, a reference, not truth. Across 30 [F255] dataset-by-rule units, endpoint rho ranged from 0.468 [F41] to 0.983 [F46] and pooled precision from 0.270 [F99] to 0.928 [F49]. Of 20 [F256] units reaching rho >= 0.85, two [F261] fell below the 0.60 [F253] usability line; of 10 [F257] not reaching it, seven [F262] were at or above 0.60 [F253]. The rho–precision rank association changed sign across rules (-0.43 [F115] to +0.66 [F118]). At common donor counts the threshold has little resolution: with author proportions fixed, a finite-cell endpoint-sampling reference gave median rho 0.804 [F108] in pancreas (12 donors) and 0.882 [F110] in lung (15 donors). Errors reached abundance contrasts, reporting a true 3.97-fold contrast [F87] as 2.90-fold [F88]. One breast cohort passed at 0.899 [F50] by endpoint rho and failed at 0.748 [F188] by compartment share.
 
-**Conclusions.** A rank correlation above the conventional threshold reports that an ordering survived,
-not that a compartment is quantitatively usable; counts alone give only upper bounds on precision
-and recall. We propose reporting donor counts, the call ratio per donor, off-target
-purity and, where reference counts exist, the endpoint displacement: disqualifiers that can exclude an
-unusable transfer but cannot certify a usable one.
-
+**Conclusions.** A rank correlation above threshold reports that an ordering survived, not that a compartment is quantitatively usable; counts alone give only upper bounds on precision and recall. We propose reporting donor counts, call ratio, off-target purity and, where reference counts exist, endpoint displacement: disqualifiers that exclude an unusable transfer but cannot certify a usable one.
 **Keywords:** cell type annotation; label transfer; rank correlation; single-cell atlas; annotation
 error; reporting standard
 
@@ -51,26 +29,11 @@ v4 起摘要不引参考文献（Genome Biology 要求摘要内不引文献）�
 
 ## 中文对照
 
-**背景**：单细胞图谱在比较之前都要先按 marker 门控或标签迁移划成细胞区室，区室随后充当丰度与细胞状态分析的分母。
-判断一个区室能否用于定量，通常看算出的与作者注释的**终点**（区室内 marker 阳性细胞比例）之间的跨供者秩相关（Spearman rho），rho≥0.85 视为通过；全文未加限定的 rho 指终点口径，区室占全部细胞比例的口径并列报告。
-我们问：一个只能证明"排序被保住"的统计量，能不能代替"定量可信"。
+**背景**：单细胞图谱按 marker 门控或标签迁移把细胞划成区室，区室随后充当丰度与细胞状态比较的分母。判断区室是否可用于定量，通常看算出的与作者注释的**终点**之间的跨供者秩相关（Spearman rho），rho≥0.85 视为通过。我们问：它能否证明定量可用。
 
-**结果**：我们在来自 4 个器官的 6 个数据集上（390 个供者；3 个肿瘤样本 + 3 个非肿瘤样本）对 5 条门控规则
-逐一评分，以作者标签为参照而非真值。基线规则的 rho 从 0.468 [F41] 到 0.983 [F46]，
-合并精度从 0.270 [F99] 到 0.928 [F49]；在 30 个数据集×规则单元上，两者的秩关联随规则改变符号
-（从 -0.43 [F115] 到 +0.66 [F118]）。两个 GEO 乳腺队列在区室占比口径下的相关为 0.910 [F187] 与 0.748 [F188]，后者不过线。在常见的供者数下，阈值几乎没有分辨率：
-固定各供者的作者域比例、只按实测目标细胞数重估端点，胰腺（12 位供者）的 rho 中位为 0.804 [F108]，
-肺（15 位供者）为 0.882 [F110]，胰腺的区间半宽为 0.279 [F101]。rho 跟随的还有终点位移的跨供者离散度，而不是它的量级
-（一条描述性的关系，其斜率随器官变化）。
-在肺队列中，冻结污染份额把 rho 从 0.468 [F41] 提高到 0.929 [F131]，
-而冻结误判细胞的阳性率后 rho 仍为 0.486 [F130]。误差还会传到丰度对比上：在一个乳腺队列中，
-真实的 3.97 倍 [F87] 对比被报成 2.90 倍 [F88]。自动注释器把胰腺的精度从 0.262 [F119] 提高到 0.734 [F172] 至 0.949 [F173]（三个成人单研究模型；
-一个与参考同源的模型为 0.998 [F174]、rho 1.000 [F177]），而 rho 在三个模型中保持在 0.866 [F175] 至
-0.982 [F176]、都过阈值；该注释器并非独立参照。
+**结果**：我们在来自 4 个器官的 6 个队列（390 [F219] 位供者；3 个肿瘤样本、3 个非肿瘤样本）上应用 5 条门控规则，以作者标签为参照而非真值逐项评分。在 30 [F255] 个数据集×规则单元上，终点 rho 从 0.468 [F41] 到 0.983 [F46]，合并精度从 0.270 [F99] 到 0.928 [F49]。rho 过线（≥0.85 [F252]）的 20 [F256] 个单元中，2 [F261] 个低于 0.60 [F253] 可用线；未过线的 10 [F257] 个中，7 [F262] 个在 0.60 [F253] 及以上。rho–precision 的秩关联随规则改变符号（-0.43 [F115] 到 +0.66 [F118]）。在常见供者数下阈值几乎没有分辨率：固定作者比例后，有限细胞端点抽样参考的 rho 中位为胰腺（12 位供者）0.804 [F108]、肺（15 位供者）0.882 [F110]。误差传到丰度对比：真实的 3.97 倍 [F87] 对比被报成 2.90 倍 [F88]。一个乳腺队列按终点 rho 以 0.899 [F50] 通过，按区室占比以 0.748 [F188] 未通过。
 
-**结论**：秩相关超过约定阈值，说明的是排序被保住，而不是区室可以用于定量；仅凭计数只能得到
-precision 与 recall 的上界。我们建议报告供者数、逐供者调用比、非目标纯度，
-以及在有参考计数时的终点位移——这是一组排除条件，可以排除不可用的迁移，但不能证明可用的迁移。
+**结论**：秩相关超过阈值只说明排序被保住，不说明区室可用于定量；仅凭计数只能得到 precision 与 recall 的上界。我们建议报告供者数、调用比、非目标纯度，以及在有参考计数时的终点位移：这是一组排除条件，可排除不可用的迁移，但不能证明其可用。
 
 **关键词**：细胞类型注释；标签迁移；秩相关；单细胞图谱；注释误差；报告标准
 
@@ -78,7 +41,7 @@ precision 与 recall 的上界。我们建议报告供者数、逐供者调用�
 
 ## 写作自检（按 AGENTS.md §6）
 
-- [x] `freeze.py --verify` 退出码 0（164 条全过，v2 2026-12-16）
+- [x] `freeze.py --verify` 退出码 0（248 条全过，2026-12-17）
 - [x] `check_writing.py --dir manuscript` 退出码 0（紧邻规则）
 - [x] 每个机制句都带失效条件或边界
 - [x] 每个队列结论都写了"在哪几个队列上"
@@ -148,3 +111,15 @@ precision 与 recall 的上界。我们建议报告供者数、逐供者调用�
 | 1 | 「error-free / zero-error gate」不是端点重抽的性质 | "an error-free gate, resampled from observed counts … so a correct gate more often fails than passes" | 改为 finite-cell endpoint-sampling reference：固定作者比例、按 n_i 细胞重估端点；删去「正确门控更常失败」 | `a_rho_floor_obs.py` 为 k=0 均值无位移的端点抽样分布；真零错判时 rho=1；胰腺中位 0.804 [F108] 是该抽样参考，不是门控结局 |
 | 2 | GEO 乳腺两队列的区间在旧表中不存在 | 区间陈述覆盖两 GEO 队列 | 表扩展到 6 队列×5 规则 = 30 单元（S6 30 行）；观测 in/below/above = 9/19/2；基线 ruleA 为 2/3/1 | 30 单元 `floor_gate_correct.csv`；F199–F212 |
 | 3 | 「编码方向」与 parity 条件 | — | 摘要未涉；正文改为 amplified；parity 句限定为同质模拟并写出实测 5/26 过 parity、+0.39 | F213–F217 |
+
+## 本次改动（v4 定稿补入，2026-12-17：并入 250 词摘要与 a8 决策表）
+
+| # | 改动 | 改前 | 改后 | 依据 |
+|---|---|---|---|---|
+| 1 | 摘要长度 | 345 词（≤350 的 BMC 口径） | **246 词**（不含节标题）/ 249 词（含节标题），≤250 词 | Genome Biology *Research* 指南（2026-12-17 核对）：摘要不超过 250 词；文本取自 `manuscript_review/GB_enquiry_abstract_250w.md`，补 `[Fn]` 后入稿 |
+| 2 | 摘要新增的量化收益 | 无 | 20 个 ρ 过线单元中 2 个 precision<0.60（漏放），10 个未过线中 7 个 precision≥0.60（误排除） | `results/a8/decision_metrics.csv`；F256/F261/F257/F262/F253 |
+| 3 | 摘要删去/合并 | 胰腺半宽 0.279、肺队列冻结污染/误判阳性率对照、自动注释器句、两个 GEO 乳腺 0.910/0.748 并列 | half-width、机制句、注释器句仍在正文与图注；乳腺句只保留 GSE198732 0.899/0.748；数值与断言未变 | 压至 250 词；保留 `a reference, not truth` 与 `cannot certify a usable one` 两条边界句 |
+| 4 | 正文 §2.5 新增决策表一段 | 只有 2/7 两个方向句 | 补 25/5、18/3、漏放率 0.400、误排除率 0.280、不一致率 0.300，以及区室占比口径敏感性 17/1/9/4 及 0.200/0.360/0.333 | `results/a8/decision_table.csv`、`decision_metrics.csv`；F255–F273 |
+| 5 | Methods 4.3 | 只定义两条线 | 补一句说明 a8 决策表由 `code/a8_decision_table.py` 从冻结表生成 | 复现路径 |
+| 6 | `40_clean_submission.py` 摘要断言 | ≤350 词 | ≤250 词（与目标刊上限一致） | 防回归；`freeze.py --audit` 更新其 md5 |
+| 7 | 中文对照与标题页词数 | 345 词记录、旧中文摘要 | 同步为 246 词版与新的中英对照 | `05_title_page.md` 两项词数 |

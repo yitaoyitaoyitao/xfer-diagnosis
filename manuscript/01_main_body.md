@@ -214,6 +214,16 @@ the abundance term is compressed. Over the 30 units the two thresholds disagree 
 pass the correlation threshold with precision below the usable line [F160] and 7 fail it while precision
 is at or above that line [F161] (Fig. 5a, c).
 
+Read as a decision rule, the endpoint threshold errs in both directions. Among the 25 [F258] units
+whose pooled precision reaches the 0.60 [F253] usable line, 7 [F262] fall below the 0.85 threshold (a
+false-exclusion rate of 0.280 [F265]); among the 5 [F259] units below that line, 2 [F261] pass the
+correlation threshold (a missed-failure rate of 0.400 [F264]). The two criteria agree on 18 [F260] usable
+and 3 [F263] unusable units, and disagree on 0.300 [F266] of the 30 [F255] units. Under the compartment-share
+definition the same tally is 17 [F267] pass, 1 [F268] pass yet unusable, 9 [F269] fail yet usable and
+4 [F270] fail, with rates 0.200 [F271], 0.360 [F272] and 0.333 [F273], so the loss is not an artefact of
+the endpoint definition (per-unit and summary tables: `results/a8/decision_table.csv`,
+`results/a8/decision_metrics.csv`).
+
 ## 2.6　An automated annotator raises precision without repairing the dissociation
 
 If the low precision in some units were an artefact of our own gating, a published annotator should fix

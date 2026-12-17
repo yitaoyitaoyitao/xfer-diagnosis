@@ -2,11 +2,11 @@
 
 ## Abstract
 
-**Background.** Single-cell atlases are sorted into cell compartments by marker gating or label transfer before any comparison, and the compartments then serve as denominators for abundance and cell-state analyses. The usual check is a cross-donor rank correlation (Spearman ρ) between the computed and the author-annotated endpoint (marker-positive fraction of the compartment), with ρ ≥ 0.85 treated as a pass. We asked whether a statistic certifying an ordering implies quantitative fidelity.
+**Background.** Single-cell atlases are sorted into compartments by marker gating or label transfer; compartments serve as denominators for abundance and cell-state comparisons. Usability is usually judged by a cross-donor rank correlation (Spearman ρ) between computed and author-annotated endpoints, with ρ ≥ 0.85 read as a pass. We asked whether it certifies quantitative usability.
 
-**Results.** We applied five gating rules to six datasets from four organs (390 donors; three tumour and three non-tumour samples) and scored every call against the authors' labels, a reference, not truth. For the baseline rule ρ ran from 0.468 to 0.983 while pooled precision ran from 0.270 to 0.928, and the rank association between the two changed sign across rules (30 dataset-by-rule units; from −0.43 to +0.66). In the two GEO breast cohorts the compartment-share correlation is 0.910 and 0.748; the latter fails. At common donor counts the threshold has little resolution: a finite-cell endpoint-sampling reference, holding each author proportion fixed, has median ρ 0.804 in the pancreas (12 donors) and 0.882 in lung (15 donors), with a pancreatic half-width of 0.279. ρ follows the cross-donor dispersion, not the magnitude, of the endpoint displacement (a descriptive relation; slope varies between organs). In lung, freezing the contamination share raised ρ from 0.468 to 0.929, whereas freezing the positive rate among misassigned cells left it at 0.486. The error reaches abundance contrasts: a true 3.97-fold contrast was reported as 2.90-fold in one breast cohort. An annotator raised pancreatic precision from 0.262 to 0.73–0.95 across three adult models while ρ stayed 0.87–0.98 (precision 0.998, ρ 1.000 in a same-source model), not an independent reference.
+**Results.** We applied five gating rules to six cohorts from four organs (390 donors; three tumour, three non-tumour), scoring calls against the authors' labels, a reference, not truth. Across 30 dataset-by-rule units, endpoint ρ ranged from 0.468 to 0.983 and pooled precision from 0.270 to 0.928. Of 20 units reaching ρ ≥ 0.85, two fell below the 0.60 usability line; of 10 not reaching it, seven were at or above 0.60. The ρ–precision rank association changed sign across rules (−0.43 to +0.66). At common donor counts the threshold has little resolution: with author proportions fixed, a finite-cell endpoint-sampling reference gave median ρ 0.804 in pancreas (12 donors) and 0.882 in lung (15 donors). Errors reached abundance contrasts, reporting a true 3.97-fold contrast as 2.90-fold. One breast cohort passed at 0.899 by endpoint ρ and failed at 0.748 by compartment share.
 
-**Conclusions.** A rank correlation above the conventional threshold reports that an ordering survived, not that a compartment is quantitatively usable; counts alone give only upper bounds on precision and recall. We propose reporting donor counts, the call ratio per donor, off-target purity and, where reference counts exist, the endpoint displacement: disqualifiers that can exclude an unusable transfer but cannot certify a usable one.
+**Conclusions.** A rank correlation above threshold reports that an ordering survived, not that a compartment is quantitatively usable; counts alone give only upper bounds on precision and recall. We propose reporting donor counts, call ratio, off-target purity and, where reference counts exist, endpoint displacement: disqualifiers that exclude an unusable transfer but cannot certify a usable one.
 
 **Keywords:** cell type annotation; label transfer; rank correlation; single-cell atlas; annotation error; reporting standard
 
@@ -223,6 +223,16 @@ the abundance term is compressed. Over the 30 units the two thresholds disagree 
 pass the correlation threshold with precision below the usable line and 7 fail it while precision
 is at or above that line (Fig. 5a, c).
 
+Read as a decision rule, the endpoint threshold errs in both directions. Among the 25 units
+whose pooled precision reaches the 0.60 usable line, 7 fall below the 0.85 threshold (a
+false-exclusion rate of 0.280); among the 5 units below that line, 2 pass the
+correlation threshold (a missed-failure rate of 0.400). The two criteria agree on 18 usable
+and 3 unusable units, and disagree on 0.300 of the 30 units. Under the compartment-share
+definition the same tally is 17 pass, 1 pass yet unusable, 9 fail yet usable and
+4 fail, with rates 0.200, 0.360 and 0.333, so the loss is not an artefact of
+the endpoint definition (per-unit and summary tables: `results/a8/decision_table.csv`,
+`results/a8/decision_metrics.csv`).
+
 ## 2.6　An automated annotator raises precision without repairing the dissociation
 
 If the low precision in some units were an artefact of our own gating, a published annotator should fix
@@ -432,7 +442,10 @@ interchangeable, because they rank different per-donor quantities.
 precision line of 0.60 is applied to pooled precision in Figs. 2 and 5c and to per-sample
 precision in Fig. 1b; the stricter reporting-standard target used in §3.3 to derive the two-sided
 call-ratio sentinels (0.85 to 1.30) is precision and recall ≥ 0.75, and the two
-lines are not interchangeable.
+lines are not interchangeable. The joint tally of these two lines over the 30 dataset-by-rule units —
+how many units each line passes, misses or wrongly excludes — is generated from the frozen endpoint and
+precision tables by `code/a8_decision_table.py` (`results/a8/decision_table.csv`,
+`results/a8/decision_metrics.csv`).
 
 **Off-target purity levels.** The one-sided third bound uses the independent-panel definition
 (`purity_outInd`, denoted `purInd` in the calibration tables), the fraction of called cells whose argmax

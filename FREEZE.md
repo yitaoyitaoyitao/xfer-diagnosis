@@ -1,6 +1,6 @@
 # FREEZE　数字冻结清单
 
-> 冻结时间：2026-12-17 12:28　|　断言总数：**248**　|　通过：**248**　|　失败：**0**
+> 冻结时间：2026-12-17 12:43　|　断言总数：**248**　|　通过：**248**　|　失败：**0**
 > 校验工具：`python code/freeze.py --verify`（失败即非零退出）
 
 ## 纪律（先读这三条）
@@ -290,8 +290,8 @@
 | `results/a6/rho_precision_pearson.csv` | `1ca2347bd66b` |
 | `results/a6/summary_medians_plus.csv` | `1043462d0e22` |
 | `results/a6/summary_pooled_plus.csv` | `be2ea9f6de90` |
-| `results/a7/a7_domains.csv` | `94863be696cb` |
 | `results/a7/A7_REPORT.md` | `33efbb1b9294` |
+| `results/a7/a7_domains.csv` | `94863be696cb` |
 | `results/a7/a7_rho_compare.csv` | `be38d1cdb613` |
 | `results/a7/a7_summary.csv` | `acc24ac0357f` |
 | `results/a7/celltypist_01ff5cf0.csv` | `8a14179f944c` |
@@ -301,36 +301,44 @@
 | `results/a7/celltypist_31f657dc.csv` | `6134be05cf63` |
 | `results/a7/celltypist_31f657dc_meta.json` | `4cd077782a55` |
 | `results/a7_adult/A7B_ADULT_REPORT.md` | `c69e65f74145` |
+| `results/a7_adult/Fasolino/A7_REPORT.md` | `6f5645f0ff86` |
+| `results/a7_adult/Fasolino/a7_domains.csv` | `94c99a01ffba` |
+| `results/a7_adult/Fasolino/a7_rho_compare.csv` | `8f2b26d79fbe` |
+| `results/a7_adult/Fasolino/a7_summary.csv` | `68daf4400a26` |
+| `results/a7_adult/Fasolino/celltypist_31f657dc.csv` | `af2fea42db79` |
+| `results/a7_adult/Fasolino/celltypist_31f657dc_meta.json` | `cb9a90e1a306` |
+| `results/a7_adult/Muraro/A7_REPORT.md` | `2d79e1a068e4` |
+| `results/a7_adult/Muraro/a7_domains.csv` | `03bfa65f0f6d` |
+| `results/a7_adult/Muraro/a7_rho_compare.csv` | `88f15831b147` |
+| `results/a7_adult/Muraro/a7_summary.csv` | `a40c500794a5` |
+| `results/a7_adult/Muraro/celltypist_31f657dc.csv` | `6ff43a7e5e6c` |
+| `results/a7_adult/Muraro/celltypist_31f657dc_meta.json` | `fedba89cf87e` |
+| `results/a7_adult/Tosti/A7_REPORT.md` | `467755b28caf` |
+| `results/a7_adult/Tosti/a7_domains.csv` | `9ae3bb6ca10c` |
+| `results/a7_adult/Tosti/a7_rho_compare.csv` | `f13fd2e5cb38` |
+| `results/a7_adult/Tosti/a7_summary.csv` | `0f900c2b4c69` |
+| `results/a7_adult/Tosti/celltypist_31f657dc.csv` | `c535a6bc3702` |
+| `results/a7_adult/Tosti/celltypist_31f657dc_meta.json` | `dfb178f18665` |
 | `results/a7_adult/a7b_model_comparison.csv` | `21e03f5f45a8` |
-| `results/a7_adult/combined/a7_domains.csv` | `63fda4c0f87c` |
 | `results/a7_adult/combined/A7_REPORT.md` | `b67080100529` |
+| `results/a7_adult/combined/a7_domains.csv` | `63fda4c0f87c` |
 | `results/a7_adult/combined/a7_rho_compare.csv` | `a45a172d16c9` |
 | `results/a7_adult/combined/a7_summary.csv` | `56d6c65b02e6` |
 | `results/a7_adult/combined/celltypist_31f657dc.csv` | `34470ea8ab41` |
 | `results/a7_adult/combined/celltypist_31f657dc_meta.json` | `71430846e251` |
 | `results/a7_adult/curated_agreement.csv` | `083f4116cc08` |
-| `results/a7_adult/Fasolino/a7_domains.csv` | `94c99a01ffba` |
-| `results/a7_adult/Fasolino/A7_REPORT.md` | `6f5645f0ff86` |
-| `results/a7_adult/Fasolino/a7_rho_compare.csv` | `8f2b26d79fbe` |
-| `results/a7_adult/Fasolino/a7_summary.csv` | `68daf4400a26` |
-| `results/a7_adult/Fasolino/celltypist_31f657dc.csv` | `af2fea42db79` |
-| `results/a7_adult/Fasolino/celltypist_31f657dc_meta.json` | `cb9a90e1a306` |
-| `results/a7_adult/Muraro/a7_domains.csv` | `03bfa65f0f6d` |
-| `results/a7_adult/Muraro/A7_REPORT.md` | `2d79e1a068e4` |
-| `results/a7_adult/Muraro/a7_rho_compare.csv` | `88f15831b147` |
-| `results/a7_adult/Muraro/a7_summary.csv` | `a40c500794a5` |
-| `results/a7_adult/Muraro/celltypist_31f657dc.csv` | `6ff43a7e5e6c` |
-| `results/a7_adult/Muraro/celltypist_31f657dc_meta.json` | `fedba89cf87e` |
 | `results/a7_adult/pancreas_metadata.csv` | `ef84b0802ab0` |
-| `results/a7_adult/Tosti/a7_domains.csv` | `9ae3bb6ca10c` |
-| `results/a7_adult/Tosti/A7_REPORT.md` | `467755b28caf` |
-| `results/a7_adult/Tosti/a7_rho_compare.csv` | `f13fd2e5cb38` |
-| `results/a7_adult/Tosti/a7_summary.csv` | `0f900c2b4c69` |
-| `results/a7_adult/Tosti/celltypist_31f657dc.csv` | `c535a6bc3702` |
-| `results/a7_adult/Tosti/celltypist_31f657dc_meta.json` | `dfb178f18665` |
 | `results/a8/decision_metrics.csv` | `6c529018adc6` |
 | `results/a8/decision_table.csv` | `4f55e3ba938e` |
 | `results/coupling/A4_REPORT.md` | `57b522da55b6` |
+| `results/coupling/benchmark/A5_RECOMMENDED_MATRIX.csv` | `eeed4d2e48bb` |
+| `results/coupling/benchmark/A5_SHORTLIST.csv` | `4a4bcdafed19` |
+| `results/coupling/benchmark/A5_cellxgene_candidates.csv` | `56ca8c0e7769` |
+| `results/coupling/benchmark/A5_discover_breast.csv` | `1fa36b385045` |
+| `results/coupling/benchmark/A5_discover_colorectal.csv` | `cfe203caa4b0` |
+| `results/coupling/benchmark/A5_discover_lung.csv` | `f503419e9e36` |
+| `results/coupling/benchmark/A5_discover_pancreas.csv` | `faf7cfb6d413` |
+| `results/coupling/benchmark/A5_local_pool.csv` | `0e63bb3df7a1` |
 | `results/coupling/benchmark/a5_batch/colon_probe/probe_celltypes.csv` | `9a83f8e0ff23` |
 | `results/coupling/benchmark/a5_batch/colon_probe/probe_datasets.csv` | `fdf69f55c5c2` |
 | `results/coupling/benchmark/a5_batch/colon_probe/probe_donors.csv` | `7dc4ccf200be` |
@@ -366,14 +374,6 @@
 | `results/coupling/benchmark/a5_batch/rho_endpoint.csv` | `ee67b90169ee` |
 | `results/coupling/benchmark/a5_batch/summary_medians.csv` | `11ccdd13adbe` |
 | `results/coupling/benchmark/a5_batch/summary_pooled.csv` | `7d37515514a2` |
-| `results/coupling/benchmark/A5_cellxgene_candidates.csv` | `56ca8c0e7769` |
-| `results/coupling/benchmark/A5_discover_breast.csv` | `1fa36b385045` |
-| `results/coupling/benchmark/A5_discover_colorectal.csv` | `cfe203caa4b0` |
-| `results/coupling/benchmark/A5_discover_lung.csv` | `f503419e9e36` |
-| `results/coupling/benchmark/A5_discover_pancreas.csv` | `faf7cfb6d413` |
-| `results/coupling/benchmark/A5_local_pool.csv` | `0e63bb3df7a1` |
-| `results/coupling/benchmark/A5_RECOMMENDED_MATRIX.csv` | `eeed4d2e48bb` |
-| `results/coupling/benchmark/A5_SHORTLIST.csv` | `4a4bcdafed19` |
 | `results/coupling/coupling_curves.csv` | `0bc772bbb4de` |
 | `results/coupling/coupling_input_per_sample.csv` | `5e13c9f12201` |
 | `results/coupling/empirical_coupling.csv` | `9d27c6b7b468` |

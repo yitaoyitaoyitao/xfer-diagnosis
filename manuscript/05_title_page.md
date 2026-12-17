@@ -47,7 +47,7 @@ ORCID: ⟨0000-0000-0000-0000⟩
 
 ## Abstract
 
-见 `00_abstract_v1.md`（v5，345 词，Background / Results / Conclusions 三节，摘要内不引文献）。
+见 `00_abstract_v1.md`（v4 定稿，246 词，≤250 词上限，Background / Results / Conclusions 三节，摘要内不引文献）。
 投稿时删除全部 `[Fn]` 编号，并把 `rho` → `ρ`、`R2` → `R²`、`>=` → `≥`、`-` → `−`（数值前）全局替换。
 
 **Keywords**（6 个）：cell type annotation; label transfer; rank correlation; single-cell atlas;
@@ -59,8 +59,8 @@ annotation error; reporting standard
 
 | 项 | 数值 |
 |---|---|
-| Abstract | 345 词 |
-| Main text（§1–§3） | 3,083 词 |
+| Abstract | 246 词（≤250） |
+| Main text（§1–§3） | 3,989 词（不含节标题与表内文字） |
 | Methods（§4–§6） | 约 1,750 词 |
 | Figures | 6（Fig. 1–6） |
 | Tables | 1（Table 1，队列表） |

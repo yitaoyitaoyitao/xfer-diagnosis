@@ -112,7 +112,10 @@ interchangeable, because they rank different per-donor quantities.
 precision line of 0.60 [F253] is applied to pooled precision in Figs. 2 and 5c and to per-sample
 precision in Fig. 1b; the stricter reporting-standard target used in §3.3 to derive the two-sided
 call-ratio sentinels (0.85 [F148] to 1.30 [F147]) is precision and recall ≥ 0.75 [F254], and the two
-lines are not interchangeable.
+lines are not interchangeable. The joint tally of these two lines over the 30 dataset-by-rule units —
+how many units each line passes, misses or wrongly excludes — is generated from the frozen endpoint and
+precision tables by `code/a8_decision_table.py` (`results/a8/decision_table.csv`,
+`results/a8/decision_metrics.csv`).
 
 **Off-target purity levels.** The one-sided third bound uses the independent-panel definition
 (`purity_outInd`, denoted `purInd` in the calibration tables), the fraction of called cells whose argmax

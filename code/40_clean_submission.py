@@ -217,15 +217,15 @@ for name, text in files.items():
     (OUT / name).write_text(text, encoding="utf-8")
 
 # ---- self-checks
-words = len(re.findall(r"\S+", re.sub(r"\*\*(Background|Results|Conclusions)\.\*\*", "", abstract_body.split("**Keywords:**")[0])))
-assert words <= 350, f"abstract too long: {words}"
+words = len(re.findall(r"\S+", re.sub(r"\*\*(Background|Results|Conclusions)\.\*\*", "", re.sub(r"^# Abstract\s*", "", abstract_body.split("**Keywords:**")[0]))))
+assert words <= 250, f"abstract too long for Genome Biology Research (<=250): {words}"
 for name, text in files.items():
     assert not re.search(r"\[F\d+\]", text), f"[Fn] left in {name}"
     assert not any(ln.lstrip().startswith(">") for ln in text.splitlines()), f"blockquote left in {name}"
     assert "写作自检" not in text, f"self-check section left in {name}"
     if name not in ("05_title_page.md", "06_declarations.md", "07_cover_letter.md"):
         assert not cjk(text), f"CJK left in {name}"
-print(f"[clean] abstract words = {words} (<=350); references = {len(pairs)}")
+print(f"[clean] abstract words = {words} (<=250); references = {len(pairs)}")
 for name in files:
     print(f"[clean] wrote manuscript/submission/{name} ({(OUT / name).stat().st_size} bytes)")
 print("[clean] all assertions passed")
