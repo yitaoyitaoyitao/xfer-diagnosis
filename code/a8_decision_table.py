@@ -15,7 +15,10 @@
   1. `decision_table.csv` —— 30 行逐单元分类（含区室占比口径的并列分类，作为口径敏感性）；
   2. `decision_metrics.csv` —— 漏放率 `pass_rate_among_low`（2/5）、误排除率
      `fail_rate_among_usable`（7/25）、不一致率 `disagreement_rate`（9/30），以及
-     区室占比口径的同组量（1/5、9/25、10/30）。
+     区室占比口径的同组量（1/5、9/25、10/30）；
+  3. `threshold_sensitivity.csv` —— 把 rho 工作线在 0.80 / 0.85 / 0.90 三档重分四格
+     （两种 rho 口径各三行），回答「结论是否依赖 0.85 这个单点」。0.85 行必须与
+     `decision_metrics.csv` 的四格逐格一致（自检 E）。
 
 口径
 ----
@@ -178,15 +181,80 @@ def build():
     return rows, [{"metric": k, "value": str(v), "note": nt} for k, v, nt in metrics]
 
 
+THRESHOLDS = (0.80, 0.85, 0.90)
+
+
+def threshold_sensitivity(rho_line, prec_line):
+    """rho 工作线三档敏感性：两种 rho 口径 × 3 阈值，各格计数与两个条件率。"""
+    rho = {(r["dataset"], r["rule"]): r for r in read("a6/rho_comp_plus.csv")}
+    pooled = {(r["dataset"], r["rule"]): r for r in read("a6/summary_pooled_plus.csv")}
+    out = []
+    for col, name in (("rho_endpoint", "endpoint"), ("rho_comp", "comp")):
+        for th in THRESHOLDS:
+            c = {"pass_pass": 0, "pass_fail": 0, "fail_pass": 0, "fail_fail": 0}
+            for k, r in rho.items():
+                a = float(r[col]) >= th
+                b = float(pooled[k]["precision_pooled"]) >= prec_line
+                c[("pass" if a else "fail") + "_" + ("pass" if b else "fail")] += 1
+            low = c["pass_fail"] + c["fail_fail"]
+            usable = c["pass_pass"] + c["fail_pass"]
+            assert low + usable == 30 and low > 0 and usable > 0, (name, th, c)
+            out.append({
+                "rho_definition": name,
+                "threshold": "%.2f" % th,
+                "rho_pass_n": c["pass_pass"] + c["pass_fail"],
+                "rho_fail_n": c["fail_pass"] + c["fail_fail"],
+                "pass_pass_n": c["pass_pass"],
+                "pass_fail_n": c["pass_fail"],
+                "fail_pass_n": c["fail_pass"],
+                "fail_fail_n": c["fail_fail"],
+                "pass_rate_among_low": "%.4f" % (c["pass_fail"] / low),
+                "fail_rate_among_usable": "%.4f" % (c["fail_pass"] / usable),
+                "disagreement_rate": "%.4f" % ((c["pass_fail"] + c["fail_pass"]) / 30),
+            })
+    # 自检 E：0.85 行与 decision_metrics 的四格/比率一致（防两处口径漂移）
+    base = {"pass_pass": 18, "pass_fail": 2, "fail_pass": 7, "fail_fail": 3}
+    for r in out:
+        if r["threshold"] == "0.85" and r["rho_definition"] == "endpoint":
+            for g in base:
+                assert int(r[g + "_n"]) == base[g], ("0.85 行与主表不一致", g, r)
+            assert r["pass_rate_among_low"] == "0.4000" and r["fail_rate_among_usable"] == "0.2800"
+            assert r["disagreement_rate"] == "0.3000"
+    # 自检 F：单调性——阈值越严，过线数不增、误排除率不减（endpoint 口径）
+    ep = [r for r in out if r["rho_definition"] == "endpoint"]
+    assert [int(r["rho_pass_n"]) for r in ep] == sorted((int(r["rho_pass_n"]) for r in ep), reverse=True)
+    # 固化三档的预期计数（与 2026-12-17 复算一致；改动源表必须显式改这里）
+    exp = {
+        ("endpoint", "0.80"): (18, 3, 7, 2), ("endpoint", "0.90"): (13, 2, 12, 3),
+        ("comp", "0.80"): (18, 1, 7, 4), ("comp", "0.90"): (15, 1, 10, 4),
+    }
+    for r in out:
+        key = (r["rho_definition"], r["threshold"])
+        if key in exp:
+            got = (int(r["pass_pass_n"]), int(r["pass_fail_n"]), int(r["fail_pass_n"]), int(r["fail_fail_n"]))
+            assert got == exp[key], (key, got, exp[key])
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows, metrics = build()
+    rho_line, prec_line = thresholds()
+    sens = threshold_sensitivity(rho_line, prec_line)
     write(OUT / "decision_table.csv", rows)
     write(OUT / "decision_metrics.csv", metrics)
+    write(OUT / "threshold_sensitivity.csv", sens)
     print("[a8] decision_table.csv  %d 行（6 队列 × 5 规则）" % len(rows))
     for m in metrics:
         print("      %-28s %s" % (m["metric"], m["value"]))
     print("[a8] decision_metrics.csv  %d 项；6 项自检通过" % len(metrics))
+    print("[a8] threshold_sensitivity.csv  %d 行（2 口径 × %d 阈值；自检 E/F 通过）"
+          % (len(sens), len(THRESHOLDS)))
+    for r in sens:
+        print("      %-8s t=%s  PP=%s PF=%s FP=%s FF=%s | low-pass=%s use-fail=%s dis=%s"
+              % (r["rho_definition"], r["threshold"], r["pass_pass_n"], r["pass_fail_n"],
+                 r["fail_pass_n"], r["fail_fail_n"], r["pass_rate_among_low"],
+                 r["fail_rate_among_usable"], r["disagreement_rate"]))
 
 
 if __name__ == "__main__":

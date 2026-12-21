@@ -1,0 +1,41 @@
+    [load] KPMP_scRNA_v1.5.h5ad n_obs=225177 raw=True
+  counts 来源=raw  shape=(225177, 30635)
+  donors=77 target_cells=165057 (0.733)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:128: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:128: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:128: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:128: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:128: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:128: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:128: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:128: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+  [20/77] elapsed=19s
+  [40/77] elapsed=37s
+  [60/77] elapsed=52s
+  [77/77] elapsed=60s
+
+写出 results/lineage2/KPMP_scRNA_v1.5/gate_per_donor.csv（77 行，ok=73 skipped=4 error=0，82s）

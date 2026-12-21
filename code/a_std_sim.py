@@ -68,8 +68,11 @@ def load_cohort_targets(root):
     """四个队列的逐样本目标细胞数（真值侧的细胞数）。"""
     out = {}
     f = os.path.join(root, "results/natural/176078_per_sample_precision.csv")
-    if os.path.exists(f):
-        v = [float(r["n_author_caf"]) for r in csv.DictReader(open(f, encoding="utf-8-sig"))]
+    fsim = os.path.join(root, "results/dilution/sim_input_all26.csv")
+    if os.path.exists(f) and os.path.exists(fsim):
+        auth = {r["sample"]: float(r["a"]) for r in csv.DictReader(
+            open(fsim, encoding="utf-8-sig")) if r["cohort"] == "GSE176078"}
+        v = [auth[r["gsm"]] for r in csv.DictReader(open(f, encoding="utf-8-sig"))]
         out["GSE176078(CAF>=20)"] = [x for x in v if x >= 20]
     f = os.path.join(root, "results/natural/198732_per_sample_metrics.csv")
     if os.path.exists(f):

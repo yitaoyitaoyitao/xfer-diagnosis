@@ -1,0 +1,184 @@
+{
+  "experiment": "v46 narrow fibroblast/CAF reference gating sensitivity",
+  "date": "2026-12-21",
+  "host": "lan-ubuntu (remote Linux, 16 cores / 46 GB RAM)",
+  "environment": {
+    "python": "3.10.22",
+    "anndata": "0.11.4",
+    "scanpy": "1.10.4",
+    "numpy": "2.0.2",
+    "venv": "/home/xiutao/E/venvs/p2traj/bin/python"
+  },
+  "code_sha256": {
+    "code/a5_gate.py": "ea92205cae844ab5c2448cfc2027d674f6a3989bd9a11b4ca1ceb46f6dbbb614",
+    "code/a23_ref_label_composition.py": "83e1fb637c07328f9c684280a0a9b2722f1bf78d5857da50a380b75078cfd1a9",
+    "code/a24_v46_narrow_analysis.py": "0c6287a719baf88ba84154c31a3b3d3ca27ad49cb5c1b731cc7a21ad2b9a1aa0"
+  },
+  "parameters": {
+    "seed": 0,
+    "min_fib": 20,
+    "min_nonfib": 100,
+    "truth_regex": "fibroblast|fibro|myofibroblast|caf",
+    "bulk_r": 0.8,
+    "marker_rules": {
+      "COL1A1": 1.0,
+      "PDGFRA": 1.0
+    },
+    "blas_threads_rule_b": 1,
+    "env_omp_num_threads": "1"
+  },
+  "commands": {
+    "small_cohorts": "a5_gate.py on 01ff5cf0 and 31f657dc with --truth-regex \"fibroblast|fibro|myofibroblast|caf\" (remote copy a5_gate_v46_narrow_shard.py; metadata generated 2026-12-21T14:36:44)",
+    "colon_shards": "a5_gate.py --truth-regex \"fibroblast|fibro|myofibroblast|caf\" --shard i/6 for i=0..5 over 588 donors (98 donors per shard; 588 unique donor_id values)",
+    "merge": "results/v46_narrow_small/gate_per_donor.csv (38 rows: 15 ok + 3 skipped lung, 20 skipped pancreas) + six colon shards (588 rows) -> results/v46_narrow/gate_per_donor.csv (626 rows)",
+    "summary": "code/a24_v46_narrow_analysis.py -> narrow_units.csv, narrow_summary.csv, narrow_vs_broad.csv, narrow_cohort_status.csv"
+  },
+  "inputs": {
+    "01ff5cf0": "/home/xiutao/E/a5_benchmark/raw/01ff5cf0.h5ad (full dataset; counts read with backed mode)",
+    "31f657dc": "/home/xiutao/E/a5_benchmark/raw/31f657dc.h5ad (full dataset; counts read with backed mode)",
+    "05a8c945": "/home/xiutao/E/a5_benchmark/raw/05a8c945.h5ad (full dataset; 588 donor_id groups; sharded i/6)"
+  },
+  "row_counts": {
+    "small_rows": 38,
+    "colon_rows": 588,
+    "merged_rows": 626,
+    "narrow_units": 10,
+    "narrow_summary": 4,
+    "narrow_vs_broad": 15,
+    "narrow_cohort_status": 3
+  },
+  "shards": {
+    "s0": {
+      "generated": "2026-12-21T15:03:57",
+      "elapsed_sec": 1257.6,
+      "datasets": [
+        {
+          "dataset": "05a8c945",
+          "counts_from": "backed",
+          "n_obs": 3790266,
+          "n_vars": 28127,
+          "n_donors_total": 588,
+          "n_fib_total": 130138,
+          "donors_run": 98
+        }
+      ],
+      "n_rows_data": 98
+    },
+    "s1": {
+      "generated": "2026-12-21T15:02:07",
+      "elapsed_sec": 1147.5,
+      "datasets": [
+        {
+          "dataset": "05a8c945",
+          "counts_from": "backed",
+          "n_obs": 3790266,
+          "n_vars": 28127,
+          "n_donors_total": 588,
+          "n_fib_total": 130138,
+          "donors_run": 98
+        }
+      ],
+      "n_rows_data": 98
+    },
+    "s2": {
+      "generated": "2026-12-21T15:01:03",
+      "elapsed_sec": 1083.4,
+      "datasets": [
+        {
+          "dataset": "05a8c945",
+          "counts_from": "backed",
+          "n_obs": 3790266,
+          "n_vars": 28127,
+          "n_donors_total": 588,
+          "n_fib_total": 130138,
+          "donors_run": 98
+        }
+      ],
+      "n_rows_data": 98
+    },
+    "s3": {
+      "generated": "2026-12-21T15:09:26",
+      "elapsed_sec": 996.1,
+      "datasets": [
+        {
+          "dataset": "05a8c945",
+          "counts_from": "backed",
+          "n_obs": 3790266,
+          "n_vars": 28127,
+          "n_donors_total": 588,
+          "n_fib_total": 130138,
+          "donors_run": 98
+        }
+      ],
+      "n_rows_data": 98
+    },
+    "s4": {
+      "generated": "2026-12-21T15:01:29",
+      "elapsed_sec": 1109.4,
+      "datasets": [
+        {
+          "dataset": "05a8c945",
+          "counts_from": "backed",
+          "n_obs": 3790266,
+          "n_vars": 28127,
+          "n_donors_total": 588,
+          "n_fib_total": 130138,
+          "donors_run": 98
+        }
+      ],
+      "n_rows_data": 98
+    },
+    "s5": {
+      "generated": "2026-12-21T15:17:29",
+      "elapsed_sec": 882.2,
+      "datasets": [
+        {
+          "dataset": "05a8c945",
+          "counts_from": "backed",
+          "n_obs": 3790266,
+          "n_vars": 28127,
+          "n_donors_total": 588,
+          "n_fib_total": 130138,
+          "donors_run": 98
+        }
+      ],
+      "n_rows_data": 98
+    }
+  },
+  "outputs": {
+    "results/v46_narrow/gate_per_donor.csv": {
+      "md5": "4588d05638fbb356a95e26e5abdcbb3b",
+      "sha256": "e85edb495ac72100f7434ca2453ed8132a7d7e33ee5d3d880c9c20e7efaefa32"
+    },
+    "results/v46_narrow/narrow_units.csv": {
+      "md5": "9b44bbe514d70d1539dd4545853a4b4a",
+      "sha256": "46c525aa5f72a3bff14bc823018c4ed9f496971151a18fa3860c4f727e2d5f2a"
+    },
+    "results/v46_narrow/narrow_summary.csv": {
+      "md5": "db3a3b84401a41c22a05cb8c4eeebb5b",
+      "sha256": "7edd72fd8a17ba65c055ae50d0002b05630bd20cc59082bb5c30d45ad1302274"
+    },
+    "results/v46_narrow/narrow_vs_broad.csv": {
+      "md5": "838cd89098eac41a6b8e3014d5e207e5",
+      "sha256": "0bd00ab03bf6c8aae104c02af64fa34063264db8848fbd6a2576aa58b0276275"
+    },
+    "results/v46_narrow/narrow_cohort_status.csv": {
+      "md5": "9c7da3acf87e2678c6a582fc9fd52417",
+      "sha256": "dd5447bdff4f8ff29d942b3402dc202764c684eab39cd035a5cc64d4ff2a807a"
+    },
+    "results/v46_narrow/reference_label_composition.csv": {
+      "md5": "cd5751ea62ecdf250102ca03deaf370f",
+      "sha256": "1009d0c57c9faf960c490e83f79fd9a56f9520196b94cf22ef65494a410afe84"
+    },
+    "results/v46_narrow/reference_composition_summary.csv": {
+      "md5": "6ed620f220a7eb39b5824150be8ba488",
+      "sha256": "5ea4548d884340c78ebe5daea837d8cde9c5f6a57906b254ec6fc8835e86ce3e"
+    }
+  },
+  "notes": [
+    "Gating is deterministic apart from Leiden with random_state=SEED (0) and fixed thresholds; no external model weights or pretrained annotator are used.",
+    "Pancreatic reference labels are all pancreatic stellate cell and do not match the narrow regex; 0/20 donors retained.",
+    "Lung narrow retains 15/18 donors (3 skipped for <20 narrow reference cells); colon retains 271/588 donors (317 skipped).",
+    "Colon sub-shards 5a/5b/5c from an earlier parallel attempt were superseded by completed shard s5 and are not included in the merge."
+  ]
+}

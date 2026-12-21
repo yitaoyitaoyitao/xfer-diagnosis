@@ -1,0 +1,7 @@
+﻿rho_definition,threshold,rho_pass_n,rho_fail_n,pass_pass_n,pass_fail_n,fail_pass_n,fail_fail_n,pass_rate_among_low,fail_rate_among_usable,disagreement_rate
+endpoint,0.80,21,9,18,3,7,2,0.6000,0.2800,0.3333
+endpoint,0.85,20,10,18,2,7,3,0.4000,0.2800,0.3000
+endpoint,0.90,15,15,13,2,12,3,0.4000,0.4800,0.4667
+comp,0.80,19,11,18,1,7,4,0.2000,0.2800,0.2667
+comp,0.85,17,13,16,1,9,4,0.2000,0.3600,0.3333
+comp,0.90,16,14,15,1,10,4,0.2000,0.4000,0.3667

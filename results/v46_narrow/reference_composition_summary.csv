@@ -1,0 +1,7 @@
+﻿dataset,n_donors,n_cells,n_reference_cells,pct_reference_of_all_cells,n_reference_labels,reference_labels,n_narrow_cells,pct_narrow_of_reference,excluded_under_narrow
+GSE176078,23,91487,6537,7.1453,1,CAFs (6537),6537,100.0,
+GSE198732,26,44265,14495,32.746,1,Fibroblast (14495),14495,100.0,
+CZI_TNBC101,29,149023,14182,9.5167,1,fibroblast (14182),14182,100.0,
+01ff5cf0,15,106265,2765,2.602,2,fibroblast of lung (2723); lung pericyte (42),2723,98.481,lung pericyte
+31f657dc,12,94135,2191,2.3275,1,pancreatic stellate cell (2191),0,0.0,pancreatic stellate cell
+05a8c945,285,2960907,173762,5.8685,2,fibroblast (129725); pericyte (44037),129725,74.6567,pericyte

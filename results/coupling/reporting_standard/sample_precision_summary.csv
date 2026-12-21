@@ -3,5 +3,5 @@ n_samples,26,GSE176078 逐样本表行数
 precision_median,0.5682,逐样本精度中位
 n_below_0.6,16,精度 < 0.6 的例数
 worst_called,924,最极端一例的判出细胞数
-worst_reference,12,最极端一例的作者参考细胞数（= 真阳）
+worst_reference,13,最极端一例的作者注释参考细胞数（不是真阳；真阳见 n_tp）
 precision_median_without_worst,0.5814,剔除最极端一例后的中位

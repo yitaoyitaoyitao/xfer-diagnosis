@@ -1,0 +1,5 @@
+cohort,rule,gene,n,n_high,n_low,state_lfc_reference,state_lfc_observed,state_fold_reference,state_fold_observed,state_bias_log2
+GSE176078,ruleA,sfrp4,23,11,12,0.0977,0.601,1.07,1.5167,0.5033
+GSE176078,ruleA,col4a1,23,11,12,0.0475,-0.0078,1.0334,0.9946,-0.0552
+GSE198732,ruleA,sfrp4,26,13,13,0.0281,0.4169,1.0197,1.3351,0.3888
+GSE198732,ruleA,col4a1,26,13,13,-0.0302,-0.104,0.9793,0.9304,-0.0738

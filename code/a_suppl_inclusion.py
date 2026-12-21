@@ -71,7 +71,7 @@ def main():
     p176 = read("natural/176078_per_sample_precision.csv")
     s26 = {r["sample"]: float(r["a"]) for r in read("dilution/sim_input_all26.csv")
            if r["cohort"] == "GSE176078"}
-    low = [r for r in p176 if int(float(r["n_author_caf"])) < 20]
+    low = [r for r in p176 if s26[r["gsm"]] < 20]
     low_caf = sorted(int(round(s26[r["gsm"]])) for r in low)
     assert len(p176) == 26, "176078 逐样本表应为 26 行，实为 %d" % len(p176)
     assert low_caf == [8, 13, 15], "3 个被剔除样本的作者 CAF 应为 8/15/13，实为 %s" % low_caf
@@ -196,7 +196,7 @@ def main():
               "与三种 assay（10x 3' v2、10x 3' v3、CEL-seq2）。旧版「fetal normal」来自 CellTypist 模型名，"
               "不是数据本身（v2 更正）。")
     md.append("")
-    with open(os.path.join(OUT, "Table_S8_cohort_inclusion.md"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(OUT, "Table_S8_cohort_inclusion.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(md))
 
     print("screened=%d retained=%d excluded=%d" % (tot_s, tot_k, tot_d))

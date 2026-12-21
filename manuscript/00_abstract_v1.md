@@ -2,22 +2,36 @@
 
 > 目标期刊：Genome Biology（Research 类型）；被拒后转 GigaScience
 > 结构：Background → Results → Conclusions（Genome Biology 要求摘要分这三节，且摘要内不引参考文献）
-> **v4 定稿摘要：英文实测 246 词（不含节标题）/ 249 词（含三个节标题）**（实测口径同 `40_clean_submission.py`，已去 `[Fn]`、按空白切分）；`[Fn]` 为内部校验编号，投稿时删除
+> **v6 摘要（2026-12-18 并入第二谱系验证）：英文实测 249 词（不含节标题）**（实测口径同 `40_clean_submission.py`，已去 `[Fn]`、按空白切分）；`[Fn]` 为内部校验编号，投稿时删除。本次修订：Results 新增第二谱系一句（两非 CAF 数据集：肾上皮 73 位供者、T 细胞 975 位供者；合并精度保持在 0.749 [F485] 及以上，终点 rho 在 10 个单元中 7 个过线 [F478]，区室占比 rho 为 1 个 [F481]），为压词数删去基线六单元范围句与「秩关联随规则变符号」句（二者仍在正文 §2.1 / §2.5），「全部 30 单元」句保留；v4 定稿摘要见文末变更记录
 > 上限依据：Genome Biology *Research* 投稿指南官方页面（2026-12-17 核对）：摘要不超过 250 词，Background / Results / Conclusions 三节，摘要内不引参考文献
 > 本版已并入 `manuscript_review/GB_enquiry_abstract_250w.md` 的 250 词摘要（含 a8 决策表的漏放/误排数），英文与中文对照同步；变更记录见文末「本次改动（v4 定稿补入）」
+> **v15 摘要（2026-12-20）：英文实测 247 词（不含节标签）、250 词（含节标签）**；Results 的 `flipping 14 [F575] verdicts` 改为 `flipping 14 [F575] rho-line verdicts`，同段 `(73 donors)` 改为 `(73)` 抵消 1 词；中文对照「判定翻转」改为「rho 线判定翻转」。
+> **v14 摘要（2026-12-19）：英文实测 247 词（不含节标签）、250 词（含节标签）**；Results 新增敏感性终点 COL4A1 一句（16 [F552] 个单元过线、14 [F575] 个判定翻转）并等量压词；`cleared it` → `cleared 0.85 [F252]`；Conclusions `off-target purity` → `off-target fraction`；中文对照同步。
+> **v13 摘要（2026-12-19）：英文实测 246 词（不含节标签）、249 词（含节标签）**；Results 的丰度对比例改用证据较强的 GSE198732（参考定义 2.87 → 报出 1.76 倍，F569–F570）；Conclusions 的终点位移改「with per-cell labels」，报告集措辞改为「warning signals for further checks」；中文对照同步。
+> **v12 摘要（2026-12-19）：英文实测 247 词（不含节标签）、250 词（含节标签）**；Background 点名终点基因 SFRP4（SFRP4 阳性成纤维/CAF 区室），中文对照同步；其余数字与断言编号未变。
+> **v10 摘要（2026-12-19）：英文实测 246 词（不含节标签）、249 词（含节标签）**；为把含节标签词数压到 250 词以内，删去 5 个词（five fibroblast/CAF rules→five gating rules、of 10 not reaching it→of the other 10、cleared the line→cleared it、three target lineages→three lineages、an unusable transfer→unusable transfers），数字与断言编号未变；中文对照同步。
+
+**v46（2026-12-21）**：按第三方对 v42 审阅 §12 的建议，摘要整篇改写为「定量保真度」主线，不再以工作线作主要动机；英文按 `40_clean_submission.py` 口径实测 238 词（不含节标签）/ 241 词（含节标签；源文去 `[Fn]` 前为 245 / 248 词），≤250；Results 保留全矩阵范围、四格计数、COL4A1 判定翻转、GSE198732 的 rho/合并精度与丰度压缩、第二谱系过线数；Conclusions 按审阅 §13 改为排序保持 vs 定量保真度的综合句；中文对照同步。
+
+**v39（2026-12-21）**：按第三方审阅改写 Results 首句（five rules 后注 four label-free, one label-using）与 Conclusions 的下界条件（called and reference counts sum past a donor's cell total），并压缩四处表述，词数不变；中文对照同步。
+
+**v40（2026-12-21）**：按 v39 复审（R3）消除 "of 10 below it" 的代词歧义（改为 "of 10 [F257] below 0.85 [F252]"），并把「(73)/(975)」补成「(n=73)/(n=975)」；实测英文 245 词（不含节标签）/ 248 词（含节标签）。中文对照原已写明「rho 未过线的 10 个中」，无需改动。
+
+**v41（2026-12-21）**：按第三方对 v40 的审阅（M1–M4）把 Results 的 `two [F261]` 改为 `2 [F261] (non-baseline)`（两单元均为非基线规则）；正文区分 pooled 主判据与 median 判据、§2.6 补全表的 recall 与训练来源重叠、§3.3 阈值降级为暂定内部值；中文对照同步。
+
+**v43（2026-12-21）**：按第三方对 v42 的审阅（P1 术语），Background 的 `fibroblast/CAF compartment` 改为 `fibroblast/CAF-like stromal compartment`（参考集含 stellate、pericyte、mesenchymal、stromal 标签）；实测英文 246 词（不含节标签）/ 249 词（含节标签），词数未变；中文对照同步。
 
 ---
 
 ## 英文稿
 
-**Background.** Single-cell atlases are sorted into compartments by marker gating or label transfer; compartments serve as denominators for abundance and cell-state comparisons. Usability is usually judged by a cross-donor rank correlation (Spearman rho) between computed and author-annotated endpoints, with rho >= 0.85 read as a pass. We asked whether it certifies quantitative usability.
+**Background.** Single-cell annotations define the compartments used for downstream comparisons of abundance and cell state. Strong agreement between donor-level summaries may nevertheless conceal errors in compartment membership. We investigated whether cross-donor rank concordance constrains annotation error or distortion of downstream quantitative comparisons.
 
-**Results.** We applied five gating rules to six cohorts from four organs (390 [F219] donors; three tumour, three non-tumour), scoring calls against the authors' labels, a reference, not truth. Across 30 [F255] dataset-by-rule units, endpoint rho ranged from 0.468 [F41] to 0.983 [F46] and pooled precision from 0.270 [F99] to 0.928 [F49]. Of 20 [F256] units reaching rho >= 0.85, two [F261] fell below the 0.60 [F253] usability line; of 10 [F257] not reaching it, seven [F262] were at or above 0.60 [F253]. The rho–precision rank association changed sign across rules (-0.43 [F115] to +0.66 [F118]). At common donor counts the threshold has little resolution: with author proportions fixed, a finite-cell endpoint-sampling reference gave median rho 0.804 [F108] in pancreas (12 donors) and 0.882 [F110] in lung (15 donors). Errors reached abundance contrasts, reporting a true 3.97-fold contrast [F87] as 2.90-fold [F88]. One breast cohort passed at 0.899 [F50] by endpoint rho and failed at 0.748 [F188] by compartment share.
+**Results.** We evaluated five annotation rules across six single-cell cohorts of 390 [F219] donors from four organs, using original annotations as a reference, not truth. Across 30 [F255] cohort–rule combinations, Spearman correlations between reference and computed within-compartment SFRP4-positive fractions ranged from −0.231 [F312] to 0.998 [F313]. Of 20 [F256] combinations with rho at or above 0.85 [F252], 2 [F261] had pooled precision below 0.60 [F253], including one with rho 0.939 [F43] and precision 0.135 [F42]. Conversely, 7 [F262] of 10 [F257] below the threshold reached the 0.60 [F253] precision line. Replacing SFRP4 with COL4A1 changed the threshold classification in 14 [F575] of 30 [F255] combinations. In GSE198732, endpoint rho was 0.899 [F04] and pooled precision 0.928 [F49], yet the reference-defined abundance contrast of 2.87-fold [F569] was reduced to 1.76-fold [F570]. In exploratory analyses of kidney epithelium and blood T cells, endpoint rho reached the threshold in 7 [F478] units while compartment-share rho did in 1 [F481]. Count-based inequalities constrained precision and recall but generally identified neither quantity.
 
-**Conclusions.** A rank correlation above threshold reports that an ordering survived, not that a compartment is quantitatively usable; counts alone give only upper bounds on precision and recall. We propose reporting donor counts, call ratio, off-target purity and, where reference counts exist, endpoint displacement: disqualifiers that exclude an unusable transfer but cannot certify a usable one.
-**Keywords:** cell type annotation; label transfer; rank correlation; single-cell atlas; annotation
-error; reporting standard
+**Conclusions.** Strong donor-level rank concordance does not establish cell-level annotation accuracy or preservation of downstream quantitative contrasts. We propose reporting donor-level cell counts, call ratios, reference-relative precision and recall where available, and endpoint displacement. These quantities distinguish preservation of donor ordering from quantitative fidelity and identify limitations that rank correlation alone cannot resolve.
 
+**Keywords:** cell type annotation; label transfer; rank correlation; single-cell atlas; annotation error; reporting checklist
 ---
 
 ## 引用
@@ -29,14 +43,13 @@ v4 起摘要不引参考文献（Genome Biology 要求摘要内不引文献）�
 
 ## 中文对照
 
-**背景**：单细胞图谱按 marker 门控或标签迁移把细胞划成区室，区室随后充当丰度与细胞状态比较的分母。判断区室是否可用于定量，通常看算出的与作者注释的**终点**之间的跨供者秩相关（Spearman rho），rho≥0.85 视为通过。我们问：它能否证明定量可用。
+**背景**：单细胞注释界定用于下游丰度与细胞状态比较的区室。供者层面的汇总量即使高度一致，也可能掩盖区室归属错误。我们考察跨供者秩相关能否约束注释误差或下游定量比较的失真。
 
-**结果**：我们在来自 4 个器官的 6 个队列（390 [F219] 位供者；3 个肿瘤样本、3 个非肿瘤样本）上应用 5 条门控规则，以作者标签为参照而非真值逐项评分。在 30 [F255] 个数据集×规则单元上，终点 rho 从 0.468 [F41] 到 0.983 [F46]，合并精度从 0.270 [F99] 到 0.928 [F49]。rho 过线（≥0.85 [F252]）的 20 [F256] 个单元中，2 [F261] 个低于 0.60 [F253] 可用线；未过线的 10 [F257] 个中，7 [F262] 个在 0.60 [F253] 及以上。rho–precision 的秩关联随规则改变符号（-0.43 [F115] 到 +0.66 [F118]）。在常见供者数下阈值几乎没有分辨率：固定作者比例后，有限细胞端点抽样参考的 rho 中位为胰腺（12 位供者）0.804 [F108]、肺（15 位供者）0.882 [F110]。误差传到丰度对比：真实的 3.97 倍 [F87] 对比被报成 2.90 倍 [F88]。一个乳腺队列按终点 rho 以 0.899 [F50] 通过，按区室占比以 0.748 [F188] 未通过。
+**结果**：我们在来自 4 个器官的 6 个单细胞队列（390 [F219] 位供者）上评估 5 条注释规则，以原始注释为参照而非真值。在 30 [F255] 个队列×规则组合中，参考注释与计算所得区室内 SFRP4 阳性比例的 Spearman 相关从 −0.231 [F312] 到 0.998 [F313]。rho 达到 0.85 [F252] 的 20 [F256] 个组合中，2 [F261] 个合并精度低于 0.60 [F253]，其中一个 rho 为 0.939 [F43]、精度为 0.135 [F42]。相反，rho 低于该阈值的 10 [F257] 个组合中，7 [F262] 个达到 0.60 [F253] 精度线。以 COL4A1 替换 SFRP4 使 30 [F255] 个组合中的 14 [F575] 个改变阈值分类。在 GSE198732 中，终点 rho 为 0.899 [F04]、合并精度为 0.928 [F49]，但参考定义的 2.87 倍 [F569] 丰度对比被压缩为 1.76 倍 [F570]。在肾上皮与外周血 T 细胞的探索性分析中，终点 rho 在 7 [F478] 个单元过线，区室占比 rho 在 1 [F481] 个单元过线。基于计数的容斥不等式约束了精度与召回，但通常无法确定其中任一量。
 
-**结论**：秩相关超过阈值只说明排序被保住，不说明区室可用于定量；仅凭计数只能得到 precision 与 recall 的上界。我们建议报告供者数、调用比、非目标纯度，以及在有参考计数时的终点位移：这是一组排除条件，可排除不可用的迁移，但不能证明其可用。
+**结论**：强供者层秩相关不能证明逐细胞注释准确，也不能证明下游定量对比被保住。我们建议报告供者层细胞计数、调用比、可得的相对参考精度与召回，以及终点位移。这些量区分供者排序的保持与定量保真度，并揭示单靠秩相关无法解决的局限。
 
-**关键词**：细胞类型注释；标签迁移；秩相关；单细胞图谱；注释误差；报告标准
-
+**关键词**：细胞类型注释；标签迁移；秩相关；单细胞图谱；注释误差；报告检查清单
 ---
 
 ## 写作自检（按 AGENTS.md §6）
@@ -76,8 +89,9 @@ v4 起摘要不引参考文献（Genome Biology 要求摘要内不引文献）�
 3. **「注释是结构性混杂」缺直接文献**：若要保留实证口吻，需补一篇单细胞注释误差 / 标签噪声的原始方法学论文。
 4. **词数**：v3 为 521 词（v2 为 396）。BMP 投稿须知页本次抓取失败，摘要上限未确认；
    [3] 自身摘要约 330 词可作旁证但不能替代规定。若转投 250 词上限刊物需大砍。
-5. **β 未跑的中间点**：GSE198732 实测 β̂ = −0.246，介于模拟网格 −0.2（0.3%）与 −0.35（96.7%）之间。
-   摘要已不再引用该值，但正文若要用「假证书率随耦合强度变化」这张图，补跑 β = −0.25 更稳。
+5. **β 未跑的中间点**：GSE198732 实测 β̂ = −0.246，介于模拟网格 −0.2 与 −0.35 之间。
+   （注：原「−0.2 时 0.3%、−0.35 时 96.7%」是旧 null 实现下的假证书率，2026-12-18 重跑后已撤回，
+   重做后的零效应家族见 Methods 4.5 与 Fig. S1（Additional file 7）。）
 
 ## 本次改动（v3 → v4，改投 Genome Biology）
 
@@ -123,3 +137,28 @@ v4 起摘要不引参考文献（Genome Biology 要求摘要内不引文献）�
 | 5 | Methods 4.3 | 只定义两条线 | 补一句说明 a8 决策表由 `code/a8_decision_table.py` 从冻结表生成 | 复现路径 |
 | 6 | `40_clean_submission.py` 摘要断言 | ≤350 词 | ≤250 词（与目标刊上限一致） | 防回归；`freeze.py --audit` 更新其 md5 |
 | 7 | 中文对照与标题页词数 | 345 词记录、旧中文摘要 | 同步为 246 词版与新的中英对照 | `05_title_page.md` 两项词数 |
+
+## 本次改动（v6 → v9，2026-12-19：外部评审后的定向修订）
+
+| # | 改动 | v6 | v9 | 依据 |
+|---|---|---|---|---|
+| 1 | 结论段写明受试范围 | 泛称「秩相关超过阈值只说明排序被保住」 | 「Across five gating rules and three target lineages」；并写明两个非 CAF 数据集没有检验 pass-fail 这一臂（The non-CAF datasets did not test the pass-fail arm） | 标题按作者决定不加谱系限定；范围限定只写进摘要与结论（正文 §3.4 已有限定） |
+| 2 | 压词至 250 词上限 | 249 词 | 250 词（`40_clean_submission.py` 断言通过） | 新增范围句后删去 Results 的冗余短语（At common donor counts、two、all 等），未删任何数字与断言引用 |
+| 3 | 结果句措辞 | two non-CAF datasets (kidney epithelium, 73 donors; T cells, 975 donors) | non-CAF kidney epithelium (73 donors) and T cells (975 donors) | 压词；数值与 F478/F481/F485 未变 |
+| 4 | 中文对照同步 | — | 结论、结果句同步 | 与英文一一对应 |
+
+## 本次改动（v5 → v6，2026-12-18：并入第二谱系验证）
+
+| # | 改动 | v5 | v6 | 依据 |
+|---|---|---|---|---|
+| 1 | Results 新增句 | — | 两非 CAF 数据集（肾上皮 73 位供者；T 细胞 975 位供者）：合并精度保持在 0.749 [F485] 及以上、终点 rho 在 10 个单元中 7 个过线 [F478]、区室占比 rho 为 1 个 [F481] | `results/lineage2/summary_lineage2_overview.csv`；F478、F481、F485 |
+| 2 | 删去的句子 | 基线六单元 rho / pooled precision 范围句（0.468–0.983、0.270–0.928）；「秩关联随规则变符号」句 | 只保留全部 30 单元范围（−0.231 至 0.998、0.135 至 0.988） | 压词数；删去的数字仍在正文 §2.1 与 §2.5 |
+| 3 | 词数 | 244 词 | 249 词（≤250，`40_clean_submission.py` 断言） | Genome Biology Research 摘要上限 |
+
+## 本次改动（v9 → v10，2026-12-19：外部评审回应）
+
+| # | 改动 | v9 | v10 | 依据 |
+|---|---|---|---|---|
+| 1 | 标题加最小范围限定 | an annotated compartment | an annotated fibroblast/CAF compartment（题名页、README、CITATION.cff、cover letter、`40_clean_submission.py` 同步） | 外部评审：标题的范围限定应与正文 §3.4 的三谱系/五规则限定一致；作者确认执行 |
+| 2 | 摘要词数 | 250 词（不含标签）/ 253 词（含标签） | 246 词（不含标签）/ 249 词（含标签）；压词未改任何数字与断言 | Genome Biology ≤250 词上限按含节标签口径也满足 |
+| 3 | 结论措辞 | three target lineages / an unusable transfer | three lineages / unusable transfers | 同为压词 |

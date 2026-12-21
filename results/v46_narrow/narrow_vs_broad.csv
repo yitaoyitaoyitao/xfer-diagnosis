@@ -1,0 +1,16 @@
+﻿dataset,rule,rule_name,n_donors_broad,n_donors_narrow,rho_endpoint_broad,rho_endpoint_narrow,rho_comp_broad,rho_comp_narrow,precision_pooled_broad,precision_pooled_narrow,recall_pooled_broad,recall_pooled_narrow,ratio_pooled_broad,ratio_pooled_narrow,pass_endpoint_broad,pass_endpoint_narrow,pass_precision_broad,pass_precision_narrow
+01ff5cf0,markerCOL1A1,single-marker COL1A1 rule,15,15,0.0393,0.0286,0.1107,0.1107,0.2094,0.2078,0.8814,0.8884,4.21,4.275,0,0,0,0
+01ff5cf0,markerPDGFRA,single-marker PDGFRA rule,15,15,0.8571,0.8643,0.9286,0.9286,0.911,0.911,0.3996,0.4058,0.439,0.445,1,1,1,1
+01ff5cf0,ruleA,cell-level score rule,15,15,0.4679,0.4214,0.925,0.925,0.7528,0.7522,0.9747,0.989,1.295,1.315,0,0,1,1
+01ff5cf0,ruleB,cluster-level score rule,14,14,0.6835,0.6835,0.9464,0.9464,0.848,0.8461,0.9667,0.9794,1.14,1.158,0,0,1,1
+01ff5cf0,ruleC,reference-informed cluster rule,15,15,0.5714,0.5321,0.9393,0.9393,0.8419,0.8397,0.9743,0.9868,1.157,1.175,0,0,1,1
+05a8c945,markerCOL1A1,single-marker COL1A1 rule,285,271,0.9725,0.9618,0.9508,0.9386,0.782,0.6019,0.8116,0.835,1.038,1.387,1,1,1,1
+05a8c945,markerPDGFRA,single-marker PDGFRA rule,285,271,0.879,0.9037,0.9181,0.9277,0.9111,0.8389,0.4109,0.5068,0.451,0.604,1,1,1,1
+05a8c945,ruleA,cell-level score rule,285,271,0.9829,0.9672,0.9674,0.97,0.8424,0.6491,0.9512,0.9765,1.129,1.504,1,1,1,1
+05a8c945,ruleB,cluster-level score rule,279,268,0.9452,0.9189,0.7526,0.7206,0.7763,0.5815,0.9808,0.9833,1.263,1.691,1,1,1,0
+05a8c945,ruleC,reference-informed cluster rule,274,264,0.9576,0.9452,0.964,0.9542,0.9511,0.7955,0.9002,0.9312,0.946,1.171,1,1,1,1
+31f657dc,markerCOL1A1,single-marker COL1A1 rule,12,0,0.7566,,0.6923,,0.5113,,0.3085,,0.603,,0,,0,
+31f657dc,markerPDGFRA,single-marker PDGFRA rule,12,0,-0.2314,,0.7483,,0.7493,,0.1173,,0.157,,0,,1,
+31f657dc,ruleA,cell-level score rule,12,0,0.8462,,0.4196,,0.2701,,0.7736,,2.864,,0,,0,
+31f657dc,ruleB,cluster-level score rule,10,0,0.9394,,0.5569,,0.1348,,0.8941,,6.634,,1,,0,
+31f657dc,ruleC,reference-informed cluster rule,12,0,0.9091,,0.5175,,0.8614,,0.9188,,1.067,,1,,1,

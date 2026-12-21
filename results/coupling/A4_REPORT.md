@@ -13,7 +13,7 @@
 > - **丰度对比被乘 exp(2β)**（恒等式，无需模拟）：本例 **0.73× / 0.61×，即被压缩**，所以报告的富集是真值的下界；
 > - **状态终点只吃过判的亏**：过判结构下随 β 变号（观察到 +0.50 / +0.39）；漏检结构在 μ≤1 的区间内（|β|≤0.23，即实测值附近）**偏差恒为 0**。
 >
-> 而 rho 要到 |β|>0.35 才开始明显下降（含抽样地板 0.978→0.676），**恰好在实测耦合区间之外**；漏检结构全程 ≥0.831。最能说明问题的一组数：**零效应队列 + 漏检结构 + β=−0.35 时，rho 中位 0.931、100% 的队列拿到 p<0.05，其中 97%（Wilson 95%CI 94–98%）同时满足 rho≥0.85**——纯注释误差制造的「显著丰度差异」，rho 几乎全额担保。
+> 而 rho 要到 |β|>0.35 才开始明显下降（含抽样地板 0.978→0.676），**恰好在实测耦合区间之外**；漏检结构全程 ≥0.831。零效应分支（2026-12-18 修正：耦合只随样本自身丰度、与随机组标签独立）里，**rho 过线率仍几乎全额**（GSE198732：92%–99%；GSE176078：82%–100%，|β|≤0.35），而区室占比的组间检验在 300 次重复里从未拒绝（所有 β 均为 0%）、终点检验拒绝率仅 0.3%–7.7%（名义 5%）——rho 过线既不能证明有差异，也不能证明无差异。旧版「96.7% 假证书率」来自把 β 加在随机化组标签上的实现错误，已撤回。
 
 ---
 
@@ -109,30 +109,31 @@ A-3 的 k 只在过判时成立、且跨样本同分布。A-4 要问方向，故
 
 ---
 
-## 5. 零效应分支：误差制造出的「显著丰度差异」
+## 5. 零效应分支：rho 不区分零效应，组间检验保持标定
 
-按真实占比排序配对、对内随机分组 → 真值差按构造≈0。任何拒绝都由注释误差产生。
+按真实占比排序配对、对内随机分组 → 参考定义的组间丰度差按构造≈0。**2026-12-18 修正**：耦合因子只随样本自身的丰度半区变化，与随机化组标签独立；主检验是区室占比（`called/N`）的组间 Mann–Whitney。旧版把 β 施加在随机化组标签上（误差随随机组别变化），由此得到的 96.7%「假证书率」是设计缺陷，已撤回。
 
-| β | 拒绝率 176078 | 拒绝率 198732 | rho 过线率 198732 | **rho 过线且显著（198732）[95%CI]** |
-|---|---|---|---|---|
-| -1.00 | 100% | 100% | 54% | **54% [48–59]** |
-| -0.75 | 100% | 100% | 75% | **75% [70–80]** |
-| -0.50 | 33% | 100% | 89% | **89% [85–92]** |
-| -0.35 | 0% | 100% | 97% | **97% [94–98]** |
-| -0.20 | 0% | 0% | 97% | **0% [0–2]** |
-| -0.10 | 0% | 0% | 99% | **0% [0–1]** |
-| +0.00 | 0% | 0% | 97% | **0% [0–1]** |
-| +0.10 | 0% | 0% | 97% | **0% [0–1]** |
-| +0.20 | 0% | 0% | 97% | **0% [0–2]** |
-| +0.35 | 46% | 100% | 97% | **97% [94–98]** |
-| +0.50 | 100% | 100% | 91% | **91% [87–94]** |
-| +0.75 | 100% | 100% | 80% | **80% [75–84]** |
-| +1.00 | 100% | 100% | 47% | **47% [42–53]** |
+| β | rho 过线 176078 | rho 过线 198732 | 占比检验拒绝 176078 | 拒绝 198732 | 终点检验拒绝 198732 |
+|---|---|---|---|---|---|
+| -1.00 | 0% | 51% | 0% | 0% | 6% |
+| -0.75 | 0% | 89% | 0% | 0% | 4% |
+| -0.50 | 4% | 98% | 0% | 0% | 4% |
+| -0.35 | 85% | 99% | 0% | 0% | 5% |
+| -0.20 | 100% | 99% | 0% | 0% | 5% |
+| -0.10 | 100% | 97% | 0% | 0% | 3% |
+| +0.00 | 100% | 97% | 0% | 0% | 4% |
+| +0.10 | 100% | 95% | 0% | 0% | 5% |
+| +0.20 | 99% | 94% | 0% | 0% | 7% |
+| +0.35 | 82% | 92% | 0% | 0% | 5% |
+| +0.50 | 11% | 83% | 0% | 0% | 5% |
+| +0.75 | 0% | 67% | 0% | 0% | 4% |
+| +1.00 | 0% | 37% | 0% | 0% | 3% |
 
-两件事必须分开读：
+三点必须分开读：
 
-1. **拒绝率是阶跃的**：制造出的倍数（exp(2β)）一旦超过样本间占比的自然离散（n≈12/组时约需 2×），拒绝率就从 0 跳到 100%。所以「显著」与否几乎只反映效应大小，不反映它是不是真的。
-2. **rho 担保的假显著是真实存在的**：漏检结构 + β=−0.35 时，97% 的零效应队列同时满足 rho≥0.85 与 p<0.05（Wilson 95%CI 94–98%；rho 中位 0.931）。这不是极端外推——198732 实测 β=−0.25 就在隔壁。
+1. **rho 仍几乎全额过线**：|β|≤0.35 时漏检结构 rho 过线率 92%–99%、过判结构 82%–100%（与主分支同一抽样地板）。在真值差为零的队列里 rho 也站在天花板上，**它不区分「有差异」与「无差异」**。
+2. **区室占比的组间检验从不拒绝（所有 β 均为 0%）**：按真实占比配对后，同一对内两样本的占比几乎相同，而误差只随丰度变化，组间因此没有可检出的差异；这个检验是保守的，不会把丰度耦合误差变成「显著差异」。
+3. **终点检验拒绝率贴近名义 5%**（全表 0.3%–7.7%）：配对按真实占比而非 p 匹配，组间 p 的抽样不平衡进入检验，其拒绝率因此与名义水平相当，不能读作「误差造成的假显著」。
 
 ---
 
@@ -147,7 +148,7 @@ A-3 的 k 只在过判时成立、且跨样本同分布。A-4 要问方向，故
 1. **耦合可测**：ρ(μ, 真实占比) = -0.41 / -0.90（β = -0.16 / -0.25）。注释偏差不是无方向噪声，方向可以直接从 ratio 序列里读出来。
 2. **丰度对比被乘 exp(2β)**（恒等式）。本队列 β<0，故报告的富集是**下界**（0.73× / 0.61×）；β>0 的队列则被放大，最多可到 7×。
 3. **rho 不是「对耦合免疫」，而是「窗口错位」**：它只在 |β|>0.35 才响应，而实测 β 在 0.16–0.25；把 A4b 与 A4c 联读，**同一 rho≈0.95 可对应 0.67× 或 1.50× 的丰度对比**（β=∓0.20 两处），**单看 rho 无法识别偏差的大小或方向**。
-4. **假证书**：漏检耦合 + 零真值差时，rho≥0.85 与 p<0.05 可同时成立（β=−0.35 时 97%）。所以「rho 通过」不能作为「组间对比可信」的证据，只能作为「序列未被打乱」的证据。
+4. **rho 通过不担保组间差异**：零效应队列中 rho 过线率在 |β|≤0.35 时仍为 92%–99%（如 GSE198732），而区室占比的组间检验在所有 β 下从未拒绝、终点检验只在名义 5% 附近拒绝（0.3%–7.7%）。所以「rho 通过」既不能作为「组间对比可信」的证据，也不能作为「存在真实差异」的证据；它只说明序列未被打乱。（2026-12-18 前本报告写的「β=−0.35 时 96.7% 同时过线且显著」已撤回，原因见 §5。）
 
 ---
 
@@ -157,7 +158,7 @@ A-3 的 k 只在过判时成立、且跨样本同分布。A-4 要问方向，故
 2. 分组按真实占比中位数切分（11v12 / 13v13），组差远大于真实生物学效应；偏差以 log2FC 差值报告，故 exp(2β) 恒等式不受此缩放影响，但**不可用它外推绝对效应量**。
 3. μ 与占比的共同上游（测序深度、消化效率、组织纯度）未被分解；本节只主张「可观测、方向一致、后果可算」，**不主张因果**。
 4. 过判分支假设真阳全召回（与 176078 实测合并 recall=0.994 接近）；漏检分支单独处理，两者不混用。真阳臂的阳性数已改为 `Binom(a, p)`（2026-12-13），因此零错判时 rho 也有抽样地板，**本节的 rho 曲线一律含该地板**；把 β=0 处的 rho 读作 1.0 会高估分辨力。
-5. 零效应分支只保证「丰度」无真差；「状态」无真差需按 p 另行配对，故表中「拒绝率（状态）」仅作参考，不单独引用。
+5. 零效应分支按真实占比配对，组间丰度差按构造为 0；耦合因子施加在样本自身丰度上、与随机标签独立。检验以占比的 Mann–Whitney 为主；终点 p 值仅作参考（配对未按 p 匹配），不单独引用。
 6. β 扫描允许 μ 越过 1（两种失效互换），实际门控可能发生，但 |β|>1 无数据支持，图只画到 ±1。
 7. 合并比估计量在极小计数下仍有偏，但比逐样本几何均值小一个量级（under-call 的零偏差由 +0.24 降到 +0.01）。
 ---
@@ -173,5 +174,5 @@ A-3 的 k 只在过判时成立、且跨样本同分布。A-4 要问方向，故
 
 ## 9. 图注（英文，可直接用于投稿）
 
-**Figure A4. Annotation yield couples to cell-type abundance, and the rank check cannot see it.** (a) Per-sample yield factor mu = called/true against the true CAF fraction in both cohorts; in each, yield falls as the cell type becomes more abundant (Spearman -0.41, p=0.055; -0.90, p<1e-9). (b) Cross-sample rank concordance of the domain endpoint as a function of the coupling coefficient beta: it stays above 0.88 for |beta| <= 0.35 and collapses only beyond that, i.e. outside the measured range (shaded). (c) Bias in the group contrast for cell-type abundance equals 2*beta/ln2 exactly (grey); coloured points are 300-replicate simulations, stars the two observed cohorts, both of which fall on the compressive side. (d) The same coupling shifts the state endpoint in the opposite direction when the failure mode is over-calling, whereas under-calling leaves it unchanged for |beta| <= 0.23. (e) False-certificate rate in a null cohort whose true group difference is zero by construction: under-calling coupling simultaneously delivers rho ~ 0.99 and p < 0.05 in up to 97% of cohorts. (f) Decision grid giving the sign and size of both biases for each combination of failure mode and coupling sign, evaluated at |beta| = 0.35; dots mark the two cohorts studied here.
+**Figure A4. Annotation yield couples to cell-type abundance, and the rank check cannot see it.** (a) Per-sample yield factor mu = called/true against the true CAF fraction in both cohorts; in each, yield falls as the cell type becomes more abundant (Spearman -0.41, p=0.055; -0.90, p<1e-9). (b) Cross-sample rank concordance of the domain endpoint as a function of the coupling coefficient beta: it stays above 0.88 for |beta| <= 0.35 and collapses only beyond that, i.e. outside the measured range (shaded). (c) Bias in the group contrast for cell-type abundance equals 2*beta/ln2 exactly (grey); coloured points are 300-replicate simulations, stars the two observed cohorts, both of which fall on the compressive side. (d) The same coupling shifts the state endpoint in the opposite direction when the failure mode is over-calling, whereas under-calling leaves it unchanged for |beta| <= 0.23. (e) Null cohorts whose reference-defined group difference is zero by construction: donors are paired by reference-defined abundance and the group label is randomised within each pair, while the yield factor tracks each donor's own abundance half rather than the randomised label. Lines give, across 300 simulated cohorts at each beta, the percentage in which endpoint rho reaches 0.85 (solid, filled symbols) and the percentage in which a two-sided Mann-Whitney test on the endpoint rejects at p < 0.05 (dotted, open symbols); the same test on compartment share rejected in no cohort at any beta. For |beta| <= 0.35 the rank check passes in 92-99% of cohorts under the GSE198732 structure and 82-100% under the GSE176078 structure, while endpoint rejection stays between 0.3% and 7.7%, around the nominal 5%. (f) Decision grid giving the sign and size of both biases for each combination of failure mode and coupling sign, evaluated at |beta| = 0.35; dots mark the two cohorts studied here.
 

@@ -1,0 +1,14 @@
+﻿metric,value,note
+n_units_without_ruleC,24,30 units minus the 6 ruleC units
+rho_pass_without_ruleC,15,endpoint rho >= 0.85 after removing ruleC
+pass_pass_without_ruleC,13,rho >= 0.85 and precision >= 0.60 after removing ruleC
+pass_fail_without_ruleC,2,rho >= 0.85 and precision < 0.60 after removing ruleC
+fail_pass_without_ruleC,6,rho < 0.85 and precision >= 0.60 after removing ruleC
+fail_fail_without_ruleC,3,rho < 0.85 and precision < 0.60 after removing ruleC
+rulec_units_passing_rho,5,ruleC units with endpoint rho >= 0.85 (removed in the sensitivity)
+col4a1_pearson_ruleB,0.7664,Pearson rho(COL4A1) vs pooled precision across the 6 ruleB units
+col4a1_pearson_without_ruleC,0.4912,same across the 24 units without ruleC
+colon_ruleC_precision,0.9511,colon ruleC pooled precision
+colon_ruleC_rho,0.9576,colon ruleC endpoint rho
+colon_markerPDGFRA_precision,0.9111,colon markerPDGFRA pooled precision
+colon_markerPDGFRA_rho,0.879,colon markerPDGFRA endpoint rho

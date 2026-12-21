@@ -1,0 +1,3 @@
+﻿scheme,n_boot,seed,ci_lo,median,ci_hi
+naive_unit,20000,0,-0.1436,0.2235,0.6445
+cluster_cohort,20000,0,-0.1825,0.1948,0.7633

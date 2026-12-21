@@ -1,0 +1,43 @@
+{
+ "KPMP_scRNA_v1.5": {
+  "rows_total": 77,
+  "n_ok": 73,
+  "n_skipped": 4,
+  "n_error": 0,
+  "n_skipped_plus_ok_eq_total": true,
+  "n_ok_eq_meta": true,
+  "n_donors_eq_meta_n_ok": true,
+  "rho_donors_le_ok": true,
+  "rho_excluded_eq_called_zero": true,
+  "comp_rho_uses_all_pooled": true,
+  "author_dropped_zero": true,
+  "all_rules_4_donor_min": true,
+  "overview_ok": true
+ },
+ "OneK1K": {
+  "rows_total": 981,
+  "n_ok": 975,
+  "n_skipped": 6,
+  "n_error": 0,
+  "n_skipped_plus_ok_eq_total": true,
+  "n_ok_eq_meta": true,
+  "n_donors_eq_meta_n_ok": true,
+  "rho_donors_le_ok": true,
+  "rho_excluded_eq_called_zero": true,
+  "comp_rho_uses_all_pooled": true,
+  "author_dropped_zero": true,
+  "all_rules_4_donor_min": true,
+  "overview_ok": true
+ },
+ "_global": {
+  "n_units_eq_10": true,
+  "n_overview_eq_3": true,
+  "n_decisions_eq_6": true,
+  "n_scale_eq_2": true,
+  "scale_n_ok_eq_checks": true,
+  "all_selfchecks_true": true,
+  "all_decisions_sum_to_n": true,
+  "pooled_precision_range_0_1": true,
+  "rho_range_m1_1": true
+ }
+}

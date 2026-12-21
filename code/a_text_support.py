@@ -218,24 +218,30 @@ def error_composition():
 def sample_precision():
     """176078 的 26 个逐样本精度只做「汇总」冻结，不逐行冻结。
 
-    理由：逐样本值属于附材（`results/natural/` 的上游副本），正文与图 1b 只用四个汇总数——
+    理由：逐样本值属于附材（`results/natural/176078_per_sample_precision.csv`，上游副本，
+    原 `n_author_caf` 列已改名为 `n_tp`），正文与图 1b 只用四个汇总数——
     中位、低于 0.6 的例数、最极端一例的调用/参考、以及剔除该例后的中位。
     把这四个数钉住，既能校验图，又不必维护 26 条断言。
     """
     rows = read("natural/176078_per_sample_precision.csv")
+    sim = {r["sample"]: r for r in read("dilution/sim_input_all26.csv")
+           if r["cohort"] == "GSE176078"}
     p = sorted(float(r["frac_author_fibro"]) for r in rows)
     n = len(p)
     med = st.median(p)
     low = sum(1 for v in p if v < 0.6)
     worst = min(rows, key=lambda r: float(r["frac_author_fibro"]))
+    assert int(float(sim[worst["gsm"]]["tp"])) == int(float(worst["n_tp"])), \
+        "逐样本表 n_tp 与 sim_input_all26 的 tp 不一致"
+    worst_ref = int(float(sim[worst["gsm"]]["a"]))
     med_no_worst = st.median([float(r["frac_author_fibro"]) for r in rows if r is not worst])
     out = [
         {"metric": "n_samples", "value": "%d" % n, "note": "GSE176078 逐样本表行数"},
         {"metric": "precision_median", "value": "%.4f" % med, "note": "逐样本精度中位"},
         {"metric": "n_below_0.6", "value": "%d" % low, "note": "精度 < 0.6 的例数"},
         {"metric": "worst_called", "value": worst["n_my_fib"], "note": "最极端一例的判出细胞数"},
-        {"metric": "worst_reference", "value": worst["n_author_caf"],
-         "note": "最极端一例的作者参考细胞数（= 真阳）"},
+        {"metric": "worst_reference", "value": "%d" % worst_ref,
+         "note": "最极端一例的作者注释参考细胞数（不是真阳；真阳见 n_tp）"},
         {"metric": "precision_median_without_worst", "value": "%.4f" % med_no_worst,
          "note": "剔除最极端一例后的中位"},
     ]

@@ -1,0 +1,117 @@
+  counts 来源=backed  shape=(1248980, 35528)
+  donors=981 target_cells=884454 (0.708)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+/home/xiutao/E/sfrp4_tnbc101/p2/xfersim/lineage2/scripts/a13_gate_lineage2.py:145: FutureWarning: In the future, the default backend for leiden will be igraph instead of leidenalg.
+
+ To achieve the future defaults please pass: flavor="igraph" and n_iterations=2.  directed must also be False to work with igraph's implementation.
+  sc.tl.leiden(a, resolution=0.6, random_state=SEED, key_added=key)
+  [20/981] elapsed=26s
+  [40/981] elapsed=34s
+  [60/981] elapsed=41s
+  [80/981] elapsed=48s
+  [100/981] elapsed=56s
+  [120/981] elapsed=64s
+  [140/981] elapsed=72s
+  [160/981] elapsed=80s
+  [180/981] elapsed=88s
+  [200/981] elapsed=95s
+  [220/981] elapsed=102s
+  [240/981] elapsed=110s
+  [260/981] elapsed=115s
+  [280/981] elapsed=125s
+  [300/981] elapsed=133s
+  [320/981] elapsed=141s
+  [340/981] elapsed=149s
+  [360/981] elapsed=155s
+  [380/981] elapsed=163s
+  [400/981] elapsed=170s
+  [420/981] elapsed=178s
+  [440/981] elapsed=184s
+  [460/981] elapsed=192s
+  [480/981] elapsed=199s
+  [500/981] elapsed=207s
+  [520/981] elapsed=213s
+  [540/981] elapsed=220s
+  [560/981] elapsed=228s
+  [580/981] elapsed=234s
+  [600/981] elapsed=241s
+  [620/981] elapsed=247s
+  [640/981] elapsed=255s
+  [660/981] elapsed=262s
+  [680/981] elapsed=269s
+  [700/981] elapsed=275s
+  [720/981] elapsed=282s
+  [740/981] elapsed=287s
+  [760/981] elapsed=294s
+  [780/981] elapsed=299s
+  [800/981] elapsed=305s
+  [820/981] elapsed=311s
+  [840/981] elapsed=317s
+  [860/981] elapsed=325s
+  [880/981] elapsed=333s
+  [900/981] elapsed=340s
+  [920/981] elapsed=347s
+  [940/981] elapsed=354s
+  [960/981] elapsed=360s
+  [980/981] elapsed=367s
+  [981/981] elapsed=367s
+
+写出 results/lineage2/OneK1K/gate_per_donor.csv（981 行，ok=975 skipped=6 error=0，376s）
+	Command being timed: "/home/xiutao/E/venvs/p2traj/bin/python scripts/a13_gate_lineage2.py --config configs/lineage2_panels_frozen.json --tag OneK1K --h5 raw/OneK1K.h5ad --outdir results/lineage2/OneK1K --workers 10 --backed"
+	User time (seconds): 3448.61
+	System time (seconds): 361.61
+	Percent of CPU this job got: 1008%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:17.75
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3774504
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 134994889
+	Voluntary context switches: 68946
+	Involuntary context switches: 3910469
+	Swaps: 0
+	File system inputs: 5388976
+	File system outputs: 2040
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

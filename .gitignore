@@ -4,6 +4,10 @@ raw/
 *.h5
 output/
 
+# Independent reproduction-check working directories (code/repro_check.py)
+_repro_check/
+_repro_check_*/
+
 # Python / OS noise
 __pycache__/
 *.pyc

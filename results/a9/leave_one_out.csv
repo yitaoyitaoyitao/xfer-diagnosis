@@ -1,0 +1,12 @@
+﻿kind,dropped,n_units,pearson_r,spearman_rho
+drop_cohort,01ff5cf0,25,0.0207,0.1546
+drop_cohort,05a8c945,25,0.2002,0.1592
+drop_cohort,31f657dc,25,0.5458,0.1592
+drop_cohort,CZI_TNBC101,25,0.1957,0.1085
+drop_cohort,GSE176078,25,0.2671,0.2692
+drop_cohort,GSE198732,25,0.2606,0.3608
+drop_rule,markerCOL1A1,24,0.0243,0.1278
+drop_rule,markerPDGFRA,24,0.3229,0.2478
+drop_rule,ruleA,24,0.2832,0.2017
+drop_rule,ruleB,24,0.3683,0.3870
+drop_rule,ruleC,24,0.1951,0.0609

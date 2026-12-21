@@ -1,0 +1,7 @@
+﻿scope,rho_def,n_units,rho_pass_n,rho_fail_n,precision_pass_n,precision_fail_n,pass_pass_n,pass_fail_n,fail_pass_n,fail_fail_n,miss_rate_among_low_precision,false_exclusion_rate_among_precise,disagreement_rate
+KPMP_scRNA_v1.5,endpoint,5,3,2,5,0,3,0,2,0,,0.4,0.4
+KPMP_scRNA_v1.5,comp,5,0,5,5,0,0,0,5,0,,1.0,1.0
+OneK1K,endpoint,5,4,1,5,0,4,0,1,0,,0.2,0.2
+OneK1K,comp,5,1,4,5,0,1,0,4,0,,0.8,0.8
+ALL,endpoint,10,7,3,10,0,7,0,3,0,,0.3,0.3
+ALL,comp,10,1,9,10,0,1,0,9,0,,0.9,0.9

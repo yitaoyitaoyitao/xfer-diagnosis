@@ -34,6 +34,7 @@ def read_section_42():
 
 
 def md_to_rl(s):
+    s = re.sub(r"\s*\[F\d+\]", "", s)   # 断言编号只用于内部核对，不进附材
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = s.replace("`", "")

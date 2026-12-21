@@ -21,12 +21,16 @@ Paper A · A-4 方向耦合模拟（P2：annotation bias 与真实细胞组成�
 
 分支
   A（真实分组）  g 由真实占比中位数切分；测对比被放大/压缩多少 + rho 是否察觉
-  B（零效应）    按真实占比排序配对、对内随机分组（真值差≈0）；测「纯误差制造出的显著差异」
+  B（零效应）    按真实占比排序配对、对内随机分组（真值差≈0）；测「纯误差与抽样能否制造
+                 显著差异」。2026-12-18 修正：耦合因子施加在样本自身的丰度半区上（与随机化
+                 组标签独立），组间检验对象为区室占比。旧版把 β 加在随机化组标签上，误差随
+                 组别变化，由此得到的「96.7% 假证书率」是设计缺陷，已撤回。
 
 运行（远端）
   /home/xiutao/E/venvs/p2traj/bin/python 31_coupling_sim.py
 """
 import os
+import sys
 
 import numpy as np
 import pandas as pd
@@ -35,6 +39,23 @@ from scipy.stats import spearmanr, mannwhitneyu
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+plt.rcParams["font.size"] = 5.0
+# v27: canvas width 6.0 in; _S = 6.0 / old width.  Every point-measured
+# quantity below follows the canvas, so the paper figure is identical to v26.
+_S = 6.0 / 16.6
+plt.rcParams.update({
+    "lines.linewidth": 0.75, "lines.markersize": 2.5,
+    "patch.linewidth": 0.45, "axes.linewidth": 0.36,
+    "axes.labelpad": 1.8, "axes.titlepad": 2.5,
+    "xtick.major.size": 1.5, "ytick.major.size": 1.5,
+    "xtick.minor.size": 0.85, "ytick.minor.size": 0.85,
+    "xtick.major.width": 0.36, "ytick.major.width": 0.36,
+    "xtick.minor.width": 0.36, "ytick.minor.width": 0.36,
+    "xtick.major.pad": 3.5 * _S, "ytick.major.pad": 3.5 * _S,
+    "xtick.minor.pad": 3.4 * _S, "ytick.minor.pad": 3.4 * _S,
+    "grid.linewidth": 0.8 * _S, "hatch.linewidth": 1.0 * _S,
+})
 
 RNG_SEED = 0
 N_REP = 300
@@ -266,7 +287,7 @@ def _summ(acc, g, true_comp, true_ep, beta):
 
 
 def _wilson(k, n, z=1.959963984540054):
-    """二项比例的 Wilson 95% 区间；假证书率是 300 次独立队列模拟的比例。"""
+    """二项比例的 Wilson 95% 区间；联合比例（rho 过线且占比检验拒绝）是 300 次独立队列模拟的比例。"""
     if n <= 0:
         return np.nan, np.nan
     p = k / n
@@ -277,6 +298,10 @@ def _wilson(k, n, z=1.959963984540054):
 
 
 def _summ_null(acc, beta):
+    """零效应家族的摘要。2026-12-18 修正后：耦合只随样本自身丰度（h）变化，组标签 g 为
+    配对内随机；`fpr_comp` 是区室占比（called/N）的组间 Mann–Whitney 拒绝率，`fpr_ep` 是
+    终点的拒绝率（仅参考：配对未按 p 匹配）；`rho_pass_and_sig` 是「rho 过线且占比检验拒绝」
+    的联合比例（列名沿用旧 schema，含义不再是「假证书率」）。"""
     rej_c, rej_e, rp, joint, rho_v = [], [], [], [], []
     for g, x in acc:
         m1, m0 = g == 1, g == 0
@@ -327,6 +352,10 @@ def sweep(df, betas, null=False, n_rep=N_REP, seed=RNG_SEED):
     if null:
         order = np.argsort(df["comp_true"].to_numpy())
         pairs = order[:-1].reshape(-1, 2) if len(order) % 2 else order.reshape(-1, 2)
+        # 2026-12-18 修正：耦合因子挂在样本自身的丰度半区 h（参考定义丰度的中位切分）上，
+        # 与每次重复随机抽出的组标签 g 独立。旧版把 β 施加在随机化后的 g 上，等于让注释误差
+        # 随随机组别变化，组间差因此被「造」出来（β=-0.35 时 96.7% 同时过线且显著），该数已撤回。
+        h = g0.copy()
         rows = []
         for b in betas:
             acc = []
@@ -337,7 +366,7 @@ def sweep(df, betas, null=False, n_rep=N_REP, seed=RNG_SEED):
                         g[i], g[j] = 1, 0
                     else:
                         g[i], g[j] = 0, 1
-                acc.append((g, one_rep(rng, N, a, p, q, g, mu_bar, b)))
+                acc.append((g, one_rep(rng, N, a, p, q, h, mu_bar, b)))
             rows.append(_summ_null(acc, b))
         return pd.DataFrame(rows)
 
@@ -348,9 +377,9 @@ def sweep(df, betas, null=False, n_rep=N_REP, seed=RNG_SEED):
 
 # ---------------------------------------------------------------- figure
 def figure(df, emp, c76, c98, n76, n98):
-    fig, axes = plt.subplots(2, 3, figsize=(16.6, 9.9))
-    fig.subplots_adjust(left=0.058, right=0.980, top=0.902, bottom=0.078,
-                        wspace=0.255, hspace=0.345)
+    fig, axes = plt.subplots(3, 2, figsize=(6.0, 6.5))
+    fig.subplots_adjust(left=0.070, right=0.985, top=0.925, bottom=0.040,
+                        wspace=0.26, hspace=0.40)
     e76 = emp[emp.cohort == "GSE176078"].iloc[0]
     e98 = emp[emp.cohort == "GSE198732"].iloc[0]
 
@@ -358,109 +387,98 @@ def figure(df, emp, c76, c98, n76, n98):
     ax = axes[0, 0]
     for c, col, mk, e in (("GSE176078", C_BLUE, "o", e76), ("GSE198732", C_GREEN, "s", e98)):
         g = df[df.cohort == c]
-        ax.scatter(g.comp_true, g.mu, s=24, marker=mk, color=col, alpha=0.78,
-                   edgecolor="white", linewidth=0.5,
+        ax.scatter(g.comp_true, g.mu, s=3.1354, marker=mk, color=col, alpha=0.78,
+                   edgecolor="white", linewidth=0.1807,
                    label="%s\n  rho=%+.2f  beta=%+.2f" % (c, e.rho_mu_comp, e.beta_hat))
-    ax.axhline(1.0, color=C_GREY, lw=1.1, ls="--")
-    ax.text(0.011, 1.05, "yield = truth", fontsize=7.4, color=C_GREY)
+    ax.axhline(1.0, color=C_GREY, lw=0.3976, ls="--")
+    ax.text(0.011, 1.05, "yield = 1 (parity)", fontsize=3.759, color=C_GREY)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_yticks([0.4, 0.6, 1.0, 2.0, 4.0])
     ax.set_yticklabels(["0.4", "0.6", "1", "2", "4"])
     ax.minorticks_off()
     ax.set_ylim(0.30, 7.5)
-    ax.set_xlabel("true CAF fraction of all cells (author)")
-    ax.set_ylabel("yield factor  mu = called / true")
-    ax.set_title("a   Yield sags where the cell type is abundant", loc="left", fontsize=10.4)
-    ax.legend(loc="upper right", fontsize=7.2, frameon=True, framealpha=0.9,
+    ax.set_xlabel("reference-defined CAF fraction of all cells (author)")
+    ax.set_ylabel("yield factor  mu = called / reference")
+    ax.set_title("a   Yield sags where the cell type is abundant", loc="left", fontsize=6.0)
+    ax.legend(loc="upper right", fontsize=3.6578, frameon=True, framealpha=0.9,
               borderpad=0.4, labelspacing=0.7)
-    ax.grid(alpha=0.16, lw=0.6, which="both")
+    ax.grid(alpha=0.16, lw=0.2169, which="both")
 
     # --- b  rho vs beta -------------------------------------------------
     ax = axes[0, 1]
     ax.fill_between(c76.beta, c76.rho_ep_lo, c76.rho_ep_hi, color=C_BLUE, alpha=0.15, lw=0)
-    ax.plot(c76.beta, c76.rho_ep_median, "-o", ms=4.2, lw=2.0, color=C_BLUE,
+    ax.plot(c76.beta, c76.rho_ep_median, "-o", ms=1.5181, lw=0.7229, color=C_BLUE,
             label="GSE176078 structure (over-calling)")
-    ax.plot(c98.beta, c98.rho_ep_median, "-s", ms=4.0, lw=2.0, color=C_GREEN,
+    ax.plot(c98.beta, c98.rho_ep_median, "-s", ms=1.4458, lw=0.7229, color=C_GREEN,
             label="GSE198732 structure (under-calling)")
-    ax.axhline(RHO_PASS, ls="--", color=C_GREY, lw=1.1)
-    ax.text(-0.98, RHO_PASS + 0.016, "pass line  rho = 0.85", fontsize=7.8, color=C_GREY)
+    ax.axhline(RHO_PASS, ls="--", color=C_GREY, lw=0.3976)
+    ax.text(-0.98, RHO_PASS + 0.016, "pass line  rho = 0.85", fontsize=3.9614, color=C_GREY)
     ax.axvspan(e98.beta_hat, e76.beta_hat, color=C_ORANGE, alpha=0.20, lw=0)
     ax.annotate("measured beta", xy=(0.5 * (e76.beta_hat + e98.beta_hat), 0.615),
-                xytext=(-0.55, 0.655), fontsize=7.4, color=C_ORANGE,
-                arrowprops=dict(arrowstyle="-", color=C_ORANGE, lw=0.8))
-    ax.set_xlabel("coupling  beta  (log-scale yield vs true abundance)")
+                xytext=(-0.55, 0.655), fontsize=3.759, color=C_ORANGE,
+                arrowprops=dict(arrowstyle="-", color=C_ORANGE, lw=0.2892))
+    ax.set_xlabel("coupling  beta  (log-scale yield vs reference abundance)")
     ax.set_ylabel("cross-sample rho (endpoint)")
     ax.set_xlim(-1.05, 1.05)
     ax.set_ylim(0.60, 1.03)
-    ax.set_title("b   rho collapses only at |beta| > 0.35", loc="left", fontsize=10.4)
-    ax.legend(loc="lower left", fontsize=7.2, frameon=True, framealpha=0.9,
+    ax.set_title("b   rho collapses only at |beta| > 0.35", loc="left", fontsize=6.0)
+    ax.legend(loc="lower left", fontsize=3.6578, frameon=True, framealpha=0.9,
               borderpad=0.4)
-    ax.grid(alpha=0.16, lw=0.6)
+    ax.grid(alpha=0.16, lw=0.2169)
 
     # --- c  composition bias = identity ---------------------------------
-    ax = axes[0, 2]
+    ax = axes[1, 0]
     bb = np.linspace(-1, 1, 201)
-    ax.plot(bb, 2 * bb / np.log(2), "-", color=C_GREY, lw=2.4,
+    ax.plot(bb, 2 * bb / np.log(2), "-", color=C_GREY, lw=0.8675,
             label="identity  2*beta/ln2  (exact)")
     for cur, col, lab in ((c76, C_BLUE, "GSE176078 structure"),
                           (c98, C_GREEN, "GSE198732 structure")):
         ax.fill_between(cur.beta, cur.comp_bias_lo, cur.comp_bias_hi,
                         color=col, alpha=0.16, lw=0)
-        ax.plot(cur.beta, cur.comp_bias, "o", ms=4.4, color=col, label=lab)
+        ax.plot(cur.beta, cur.comp_bias, "o", ms=1.5904, color=col, label=lab)
     for e, col in ((e76, C_BLUE), (e98, C_GREEN)):
-        ax.plot(e.beta_hat, e.comp_bias, "*", ms=17, color=col, zorder=6,
-                markeredgecolor="white", markeredgewidth=0.8,
+        ax.plot(e.beta_hat, e.comp_bias, "*", ms=6.1446, color=col, zorder=6,
+                markeredgecolor="white", markeredgewidth=0.2892,
                 label="observed %s: %.2fx" % (e.cohort, e.comp_inflate))
-    ax.axhline(0, color="#999999", lw=1.0)
+    ax.axhline(0, color="#999999", lw=0.3614)
     ax.set_xlabel("coupling  beta")
-    ax.set_ylabel("abundance contrast bias (log2FC obs - true)")
+    ax.set_ylabel("abundance contrast bias (log2FC obs - reference)")
     ax.set_xlim(-1.05, 1.05)
     ax.set_ylim(-3.1, 3.1)
-    ax.set_title("c   Abundance contrast is multiplied by exp(2*beta)", loc="left", fontsize=10.4)
-    ax.legend(loc="upper left", fontsize=7.2, frameon=True, framealpha=0.9, borderpad=0.4)
-    ax.grid(alpha=0.16, lw=0.6)
+    ax.set_title("c   Abundance contrast is multiplied\nby exp(2*beta)", loc="left", fontsize=6.0)
+    ax.legend(loc="upper left", fontsize=3.6578, frameon=True, framealpha=0.9, borderpad=0.4)
+    ax.grid(alpha=0.16, lw=0.2169)
 
     # --- d  endpoint bias ------------------------------------------------
-    ax = axes[1, 0]
+    ax = axes[1, 1]
     ax.fill_between(c76.beta, c76.ep_bias_lo, c76.ep_bias_hi, color=C_BLUE, alpha=0.15, lw=0)
-    ax.plot(c76.beta, c76.ep_bias, "-o", ms=4.2, lw=2.0, color=C_BLUE,
+    ax.plot(c76.beta, c76.ep_bias, "-o", ms=1.5181, lw=0.7229, color=C_BLUE,
             label="over-calling: pulled toward background")
-    ax.plot(c98.beta, c98.ep_bias, "-s", ms=4.0, lw=2.0, color=C_GREEN,
+    ax.plot(c98.beta, c98.ep_bias, "-s", ms=1.4458, lw=0.7229, color=C_GREEN,
             label="under-calling: zero only while all samples stay below parity")
-    ax.axhline(0, color="#999999", lw=1.0)
+    ax.axhline(0, color="#999999", lw=0.3614)
     for e, col, lab in ((e76, C_BLUE, "observed GSE176078 (%+.2f)" % e76.ep_bias),
                         (e98, C_GREEN, "observed GSE198732 (%+.2f)" % e98.ep_bias)):
-        ax.plot(e.beta_hat, e.ep_bias, "*", ms=17, color=col, zorder=6,
-                markeredgecolor="white", markeredgewidth=0.8, label=lab)
+        ax.plot(e.beta_hat, e.ep_bias, "*", ms=6.1446, color=col, zorder=6,
+                markeredgecolor="white", markeredgewidth=0.2892, label=lab)
     ax.set_xlabel("coupling  beta")
-    ax.set_ylabel("state-endpoint bias (log2FC obs - true)")
+    ax.set_ylabel("state-endpoint bias (log2FC obs - reference)")
     ax.set_xlim(-1.05, 1.05)
-    ax.set_title("d   State is biased opposite to abundance", loc="left", fontsize=10.4)
-    ax.legend(loc="lower left", fontsize=7.2, frameon=True, framealpha=0.9, borderpad=0.4)
-    ax.grid(alpha=0.16, lw=0.6)
+    ax.set_title("d   State bias depends on error mode", loc="left", fontsize=6.0)
+    ax.legend(loc="lower left", fontsize=3.6578, frameon=True, framealpha=0.9, borderpad=0.4)
+    ax.grid(alpha=0.16, lw=0.2169)
 
-    # --- e  null branch --------------------------------------------------
-    ax = axes[1, 1]
-    ax.plot(n76.beta, 100 * n76.rho_pass_and_sig, "-o", ms=4.2, lw=2.0, color=C_BLUE,
-            label="GSE176078 structure")
-    ax.plot(n98.beta, 100 * n98.rho_pass_and_sig, "-s", ms=4.0, lw=2.0, color=C_GREEN,
-            label="GSE198732 structure")
-    ax.set_xlabel("coupling  beta   (true group difference = 0 by design)")
-    ax.set_ylabel("false-certificate rate  (%)")
-    ax.set_xlim(-1.05, 1.05)
-    ax.set_ylim(0, 104)
-    ax.set_title("e   A null cohort reaches rho~0.99 and p<0.05", loc="left", fontsize=10.4)
-    ax.legend(loc="center", fontsize=7.4, frameon=True, framealpha=0.95,
-              borderpad=0.5, handlelength=1.8)
-    ax.grid(alpha=0.16, lw=0.6)
-
-    # --- f  decision grid ------------------------------------------------
-    ax = axes[1, 2]
+    # --- e  decision grid (old panel f; old panel e moved to Fig. S1) ----
+    ax = axes[2, 0]
+    axes[2, 1].set_axis_off()
+    # centre the bottom-row panel (v45: old panel e moved to Additional file 7)
+    _p = ax.get_position()
+    ax.set_position([0.5 - _p.width / 2.0, _p.y0, _p.width, _p.height])
     ax.set_axis_off()
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    ax.set_title("f   Read off your own bias from mode and beta", loc="left", fontsize=10.4)
+    ax.set_title("e   Read off your own bias from mode and beta", loc="left", fontsize=6.0)
 
     q = lambda d, b: d.iloc[(d.beta - b).abs().argmin()]
     o_up, o_dn = q(c76, 0.35), q(c76, -0.35)
@@ -470,48 +488,54 @@ def figure(df, emp, c76, c98, n76, n98):
     w, h, ytop = 0.335, 0.30, 0.50
     y = [ytop, ytop - h - 0.10]
 
-    ax.text(x[0] + w / 2, 0.895, "yield tracks abundance\n(beta > 0)", ha="center",
-            va="center", fontsize=7.8, color="#333333")
-    ax.text(x[1] + w / 2, 0.895, "yield sags where abundant\n(beta < 0)", ha="center",
-            va="center", fontsize=7.8, color="#333333")
+    ax.text(x[0] + w / 2, 0.895, "yield tracks\nabundance\n(beta > 0)", ha="center",
+            va="center", fontsize=3.9614, color="#333333")
+    ax.text(x[1] + w / 2, 0.895, "yield sags where\nabundant\n(beta < 0)", ha="center",
+            va="center", fontsize=3.9614, color="#333333")
     ax.text(0.118, y[0] + h / 2, "over-calling\n(mu > 1)", ha="center", va="center",
-            fontsize=7.8, color="#333333", rotation=90)
+            fontsize=3.9614, color="#333333", rotation=90)
     ax.text(0.118, y[1] + h / 2, "under-calling\n(mu < 1)", ha="center", va="center",
-            fontsize=7.8, color="#333333", rotation=90)
+            fontsize=3.9614, color="#333333", rotation=90)
 
+    # v39（2026-12-21 第三方审阅 M2）：四个格子是 |beta|=0.35 的同质模拟情形。
+    # 橙点只标同质过判的 GSE176078；GSE198732 含 5/26 过判样本，属混合情形，
+    # 不放入 "state unchanged" 格，改在图下注记中说明。
     cells = [(x[0], y[0], o_up.comp_bias, o_up.ep_bias, False),
              (x[1], y[0], o_dn.comp_bias, o_dn.ep_bias, True),
              (x[0], y[1], u_up.comp_bias, u_up.ep_bias, False),
-             (x[1], y[1], u_dn.comp_bias, u_dn.ep_bias, True)]
+             (x[1], y[1], u_dn.comp_bias, u_dn.ep_bias, False)]
     for cx, cy, cb, eb, here in cells:
         anti = cb > 0
         ax.add_patch(plt.Rectangle((cx, cy), w, h, transform=ax.transAxes,
                                    facecolor="#f7d9d1" if anti else "#d9ebdd",
-                                   edgecolor="white", lw=2.0, zorder=1))
+                                   edgecolor="white", lw=0.7229, zorder=1))
         c_txt = "#8c2f1e" if anti else "#245c34"
         ax.text(cx + w / 2, cy + h * 0.80, "abundance", ha="center", va="center",
-                fontsize=6.8, color="#555555",
+                fontsize=3.4554, color="#555555",
                 transform=ax.transAxes)
         ax.text(cx + w / 2, cy + h * 0.60, "%+.2f log2 = %.2fx" % (cb, 2 ** cb),
-                ha="center", va="center", fontsize=8.0, color=c_txt)
+                ha="center", va="center", fontsize=3.759, color=c_txt)
         ax.text(cx + w / 2, cy + h * 0.39, "INFLATED" if anti else "deflated",
-                ha="center", va="center", fontsize=7.0, color=c_txt,
+                ha="center", va="center", fontsize=3.5566, color=c_txt,
                 transform=ax.transAxes)
         ax.text(cx + w / 2, cy + h * 0.17,
                 ("state  %+.2f log2" % eb) if abs(eb) > 0.05 else "state  unchanged",
-                ha="center", va="center", fontsize=7.0,
+                ha="center", va="center", fontsize=3.5566,
                 color="#7a4fa3" if abs(eb) > 0.05 else "#8a8f98")
         if here:
-            ax.plot([cx + w - 0.030], [cy + h - 0.040], "o", ms=5.5, color=C_ORANGE,
+            ax.plot([cx + w - 0.030], [cy + h - 0.040], "o", ms=1.988, color=C_ORANGE,
                     transform=ax.transAxes, clip_on=False, zorder=3)
-    ax.text(0.992, 0.035, "dots = the two cohorts here", ha="right", va="center",
-            fontsize=6.8, color=C_ORANGE, transform=ax.transAxes)
+    ax.text(0.992, 0.040,
+            "dot = GSE176078 (over-calling, beta < 0). GSE198732 is a mixed regime\n"
+            "(5/26 over-call; observed state bias +0.39 log2), not placed in a cell.",
+            ha="right", va="center", fontsize=3.05, color=C_ORANGE, transform=ax.transAxes,
+            linespacing=1.3)
 
-    fig.suptitle("A4   Annotation bias couples to abundance: abundance contrasts are scaled by "
-                 "exp(2beta), state contrasts are not, and rho cannot tell which",
-                 x=0.058, ha="left", fontsize=12.2)
+    fig.suptitle("Annotation bias couples to abundance: abundance contrasts are scaled\n"
+                 "by exp(2beta), state contrasts are not, and rho cannot tell which",
+                 x=0.058, y=0.995, ha="left", fontsize=8.0)
     for ext in (".png", ".pdf"):
-        fig.savefig(os.path.join(FIG, "A4_coupling" + ext), dpi=320)
+        fig.savefig(os.path.join(FIG, "A4_coupling" + ext), dpi=300)
     plt.close(fig)
 
 
@@ -537,19 +561,24 @@ def report(emp, c76, c98, n76, n98):
              "> - **状态终点只吃过判的亏**：过判结构下随 β 变号（观察到 %+.2f / %+.2f）；"
              "漏检结构在 μ≤1 的区间内（|β|≤%.2f，即实测值附近）**偏差恒为 0**。\n>\n"
              "> 而 rho 要到 |β|>0.35 才开始明显下降（含抽样地板 %.3f→%.3f），"
-             "**恰好在实测耦合区间之外**；漏检结构全程 ≥%.3f。最能说明问题的一组数："
-             "**零效应队列 + 漏检结构 + β=−0.35 时，rho 中位 %.3f、100%% 的队列拿到 p<0.05，"
-             "其中 %.0f%%（Wilson 95%%CI %.0f–%.0f%%）同时满足 rho≥0.85**——"
-             "纯注释误差制造的「显著丰度差异」，rho 几乎全额担保。\n\n"
+             "**恰好在实测耦合区间之外**；漏检结构全程 ≥%.3f。零效应分支（2026-12-18 修正："
+             "耦合只随样本自身丰度、与随机组标签独立）里，**rho 过线率仍几乎全额**"
+             "（GSE198732：%.0f%%–%.0f%%；GSE176078：%.0f%%–%.0f%%，|β|≤0.35），"
+             "而区室占比的组间检验在 300 次重复里从未拒绝（所有 β 均为 0%%）、终点检验拒绝率仅 %.1f%%–%.1f%%"
+             "（名义 5%%）——rho 过线既不能证明有差异，也不能证明无差异。旧版「96.7%% 假证书率」来自把 β 加在"
+             "随机化组标签上的实现错误，已撤回。\n\n"
              % (e76.rho_mu_comp, e76.rho_mu_comp_p, e98.rho_mu_comp, e98.rho_mu_comp_p,
                 e76.beta_hat, e98.beta_hat,
                 e76.comp_inflate, e98.comp_inflate, e76.ep_bias, e98.ep_bias,
                 np.log(1.0 / e98.mu_geo),
                 at(c76, 0.0).rho_ep_median, c76.rho_ep_median.min(),
                 c98.rho_ep_median.min(),
-                at(n98, -0.35).rho_ep_median,
-                100 * at(n98, -0.35).rho_pass_and_sig,
-                100 * at(n98, -0.35).cert_lo, 100 * at(n98, -0.35).cert_hi))
+                100 * n98.rho_pass[n98.beta.abs() <= 0.35].min(),
+                100 * n98.rho_pass[n98.beta.abs() <= 0.35].max(),
+                100 * n76.rho_pass[n76.beta.abs() <= 0.35].min(),
+                100 * n76.rho_pass[n76.beta.abs() <= 0.35].max(),
+                100 * min(n76.fpr_ep.min(), n98.fpr_ep.min()),
+                100 * max(n76.fpr_ep.max(), n98.fpr_ep.max())))
 
     L.append("---\n\n## 1. 参数化：为什么用 β，以及它为什么不是自由参数\n\n")
     L.append("A-3 的 k 只在过判时成立、且跨样本同分布。A-4 要问方向，故换成**产额因子**\n\n"
@@ -643,27 +672,33 @@ def report(emp, c76, c98, n76, n98):
                 c98[np.abs(c98.beta) <= np.log(1.0 / e98.mu_geo)].ep_bias.max(),
                 c98.ep_bias.iloc[0]))
 
-    L.append("---\n\n## 5. 零效应分支：误差制造出的「显著丰度差异」\n\n")
-    L.append("按真实占比排序配对、对内随机分组 → 真值差按构造≈0。任何拒绝都由注释误差产生。\n\n")
-    L.append("| β | 拒绝率 176078 | 拒绝率 198732 | rho 过线率 198732 | **rho 过线且显著（198732）[95%CI]** |\n")
-    L.append("|---|---|---|---|---|\n")
+    L.append("---\n\n## 5. 零效应分支：rho 不区分零效应，组间检验保持标定\n\n")
+    L.append("按真实占比排序配对、对内随机分组 → 参考定义的组间丰度差按构造≈0。"
+             "**2026-12-18 修正**：耦合因子只随样本自身的丰度半区变化，与随机化组标签独立；"
+             "主检验是区室占比（`called/N`）的组间 Mann–Whitney。旧版把 β 施加在随机化组标签上"
+             "（误差随随机组别变化），由此得到的 96.7%「假证书率」是设计缺陷，已撤回。\n\n")
+    L.append("| β | rho 过线 176078 | rho 过线 198732 | 占比检验拒绝 176078 | 拒绝 198732 | 终点检验拒绝 198732 |\n")
+    L.append("|---|---|---|---|---|---|\n")
     for _, r in n76.iterrows():
         q = n98.iloc[(n98.beta - r.beta).abs().argmin()]
-        L.append("| %+.2f | %.0f%% | %.0f%% | %.0f%% | **%.0f%% [%.0f–%.0f]** |\n"
-                 % (r.beta, 100 * r.fpr_comp, 100 * q.fpr_comp,
-                    100 * q.rho_pass, 100 * q.rho_pass_and_sig,
-                    100 * q.cert_lo, 100 * q.cert_hi))
-    L.append("\n两件事必须分开读：\n\n"
-             "1. **拒绝率是阶跃的**：制造出的倍数（exp(2β)）一旦超过样本间占比的自然离散"
-             "（n≈12/组时约需 2×），拒绝率就从 0 跳到 100%%。所以「显著」与否几乎只反映效应大小，"
-             "不反映它是不是真的。\n"
-             "2. **rho 担保的假显著是真实存在的**：漏检结构 + β=−0.35 时，"
-             "%.0f%% 的零效应队列同时满足 rho≥0.85 与 p<0.05"
-             "（Wilson 95%%CI %.0f–%.0f%%；rho 中位 %.3f）。"
-             "这不是极端外推——198732 实测 β=−%.2f 就在隔壁。\n\n"
-             % (100 * at(n98, -0.35).rho_pass_and_sig,
-                100 * at(n98, -0.35).cert_lo, 100 * at(n98, -0.35).cert_hi,
-                at(n98, -0.35).rho_ep_median, abs(e98.beta_hat)))
+        L.append("| %+.2f | %.0f%% | %.0f%% | %.0f%% | %.0f%% | %.0f%% |\n"
+                 % (r.beta, 100 * r.rho_pass, 100 * q.rho_pass,
+                    100 * r.fpr_comp, 100 * q.fpr_comp, 100 * q.fpr_ep))
+    L.append("\n三点必须分开读：\n\n"
+             "1. **rho 仍几乎全额过线**：|β|≤0.35 时漏检结构 rho 过线率 %.0f%%–%.0f%%、"
+             "过判结构 %.0f%%–%.0f%%（与主分支同一抽样地板）。在真值差为零的队列里 rho 也站在天花板上，"
+             "**它不区分「有差异」与「无差异」**。\n"
+             "2. **区室占比的组间检验从不拒绝（所有 β 均为 0%%）**：按真实占比配对后，同一对内两样本的"
+             "占比几乎相同，而误差只随丰度变化，组间因此没有可检出的差异；这个检验是保守的，"
+             "不会把丰度耦合误差变成「显著差异」。\n"
+             "3. **终点检验拒绝率贴近名义 5%%**（全表 %.1f%%–%.1f%%）：配对按真实占比而非 p 匹配，"
+             "组间 p 的抽样不平衡进入检验，其拒绝率因此与名义水平相当，不能读作「误差造成的假显著」。\n\n"
+             % (100 * n98.rho_pass[n98.beta.abs() <= 0.35].min(),
+                100 * n98.rho_pass[n98.beta.abs() <= 0.35].max(),
+                100 * n76.rho_pass[n76.beta.abs() <= 0.35].min(),
+                100 * n76.rho_pass[n76.beta.abs() <= 0.35].max(),
+                100 * min(n76.fpr_ep.min(), n98.fpr_ep.min()),
+                100 * max(n76.fpr_ep.max(), n98.fpr_ep.max())))
 
     L.append("---\n\n## 6. 对 P2 措辞的裁决（必须改）\n\n")
     L.append("**原写法**（§1 第 4 步）：「若污染与分组同向，k 与真实占比正相关，错误会强化排序，rho 不降反升。」\n\n")
@@ -681,9 +716,15 @@ def report(emp, c76, c98, n76, n98):
     L.append("3. **rho 不是「对耦合免疫」，而是「窗口错位」**：它只在 |β|>0.35 才响应，"
              "而实测 β 在 0.16–0.25；把 A4b 与 A4c 联读，**同一 rho≈0.95 可对应 0.67× 或 1.50× 的丰度对比**"
              "（β=∓0.20 两处），**单看 rho 无法识别偏差的大小或方向**。\n")
-    L.append("4. **假证书**：漏检耦合 + 零真值差时，rho≥0.85 与 p<0.05 可同时成立"
-             "（β=−0.35 时 %.0f%%）。所以「rho 通过」不能作为「组间对比可信」的证据，"
-             "只能作为「序列未被打乱」的证据。\n\n" % (100 * at(n98, -0.35).rho_pass_and_sig))
+    L.append("4. **rho 通过不担保组间差异**：零效应队列中 rho 过线率在 |β|≤0.35 时仍为 %.0f%%–%.0f%%"
+             "（如 GSE198732），而区室占比的组间检验在所有 β 下从未拒绝、终点检验只在名义 5%% 附近拒绝"
+             "（%.1f%%–%.1f%%）。所以「rho 通过」既不能作为"
+             "「组间对比可信」的证据，也不能作为「存在真实差异」的证据；它只说明序列未被打乱。"
+             "（2026-12-18 前本报告写的「β=−0.35 时 96.7%% 同时过线且显著」已撤回，原因见 §5。）\n\n"
+             % (100 * n98.rho_pass[n98.beta.abs() <= 0.35].min(),
+                100 * n98.rho_pass[n98.beta.abs() <= 0.35].max(),
+                100 * min(n76.fpr_ep.min(), n98.fpr_ep.min()),
+                100 * max(n76.fpr_ep.max(), n98.fpr_ep.max())))
 
     L.append("---\n\n## 7. 限制（必须随图交代）\n\n")
     L.append("1. β̂ 用作者注释作真值，属**诊断上界**，不是可部署估计量；实际使用需无标签代理"
@@ -696,8 +737,9 @@ def report(emp, c76, c98, n76, n98):
              "真阳臂的阳性数已改为 `Binom(a, p)`（2026-12-13），因此零错判时 rho 也有抽样地板，"
              "**本节的 rho 曲线一律含该地板**；把 β=0 处的 rho 读作 1.0 会高估分辨力。\n"
              % e76.recall_pooled)
-    L.append("5. 零效应分支只保证「丰度」无真差；「状态」无真差需按 p 另行配对，"
-             "故表中「拒绝率（状态）」仅作参考，不单独引用。\n")
+    L.append("5. 零效应分支按真实占比配对，组间丰度差按构造为 0；耦合因子施加在样本自身丰度上、"
+             "与随机标签独立。检验以占比的 Mann–Whitney 为主；终点 p 值仅作参考"
+             "（配对未按 p 匹配），不单独引用。\n")
     L.append("6. β 扫描允许 μ 越过 1（两种失效互换），实际门控可能发生，但 |β|>1 无数据支持，图只画到 ±1。\n")
     L.append("7. 合并比估计量在极小计数下仍有偏，但比逐样本几何均值小一个量级"
              "（under-call 的零偏差由 +0.24 降到 %+.2f）。\n" % c98.ep_bias.iloc[6])
@@ -727,14 +769,28 @@ def report(emp, c76, c98, n76, n98):
              "coloured points are 300-replicate simulations, stars the two observed cohorts, both of "
              "which fall on the compressive side. (d) The same coupling shifts the state endpoint in "
              "the opposite direction when the failure mode is over-calling, whereas under-calling "
-             "leaves it unchanged for |beta| <= %.2f. (e) False-certificate rate in a null cohort whose "
-             "true group difference is zero by construction: under-calling coupling simultaneously "
-             "delivers rho ~ 0.99 and p < 0.05 in up to %.0f%% of cohorts. (f) Decision grid giving the "
+             "leaves it unchanged for |beta| <= %.2f. (e) Null cohorts whose reference-defined group "
+             "difference is zero by construction: donors are paired by reference-defined abundance and "
+             "the group label is randomised within each pair, while the yield factor tracks each donor's "
+             "own abundance half rather than the randomised label. Lines give, across 300 simulated "
+             "cohorts at each beta, the percentage in which endpoint rho reaches 0.85 (solid, filled "
+             "symbols) and the percentage in which a two-sided Mann-Whitney test on the endpoint "
+             "rejects at p < 0.05 (dotted, open symbols); the same test on compartment share rejected "
+             "in no cohort at any beta. For |beta| <= 0.35 the rank check passes in %.0f-%.0f%% of "
+             "cohorts under the "
+             "GSE198732 structure and %.0f-%.0f%% under the GSE176078 structure, while endpoint "
+             "rejection stays between %.1f%% and %.1f%%, "
+             "around the nominal 5%%. (f) Decision grid giving the "
              "sign and size of both biases for each combination of failure mode and coupling sign, "
              "evaluated at |beta| = 0.35; dots mark the two cohorts studied here.\n\n"
              % (e76.rho_mu_comp, e76.rho_mu_comp_p, e98.rho_mu_comp,
                 np.log(1.0 / e98.mu_geo),
-                100 * max(n98.rho_pass_and_sig.max(), n76.rho_pass_and_sig.max())))
+                100 * n98.rho_pass[n98.beta.abs() <= 0.35].min(),
+                100 * n98.rho_pass[n98.beta.abs() <= 0.35].max(),
+                100 * n76.rho_pass[n76.beta.abs() <= 0.35].min(),
+                100 * n76.rho_pass[n76.beta.abs() <= 0.35].max(),
+                100 * min(n76.fpr_ep.min(), n98.fpr_ep.min()),
+                100 * max(n76.fpr_ep.max(), n98.fpr_ep.max())))
 
     with open(os.path.join(RES, "A4_REPORT.md"), "w", encoding="utf-8") as f:
         f.write("".join(L))
@@ -776,11 +832,33 @@ def main():
             for _, r in cur.iterrows()))
     for name, cur in (("176078", n76), ("198732", n98)):
         print("[null %s] " % name + " | ".join(
-            "%+.2f rho=%.3f fpr=%.2f cert=%.2f"
+            "%+.2f rho=%.3f fpr=%.2f pass_sig=%.2f"
             % (r.beta, r.rho_pass, r.fpr_comp, r.rho_pass_and_sig)
             for _, r in cur.iterrows()))
     print("DONE -> %s" % RES)
 
 
+def figure_only():
+    """Redraw Fig. 5 (A4) from the frozen result tables without re-running the simulations.
+
+    Added for the v39 caption/panel revision (2026-12-21): the figure labels changed but the
+    frozen result tables (coupling_curves.csv, null_fpr.csv, empirical_coupling.csv,
+    coupling_input_per_sample.csv) must not be rewritten.
+    """
+    df = pd.read_csv(os.path.join(RES, "coupling_input_per_sample.csv"))
+    emp = pd.read_csv(os.path.join(RES, "empirical_coupling.csv"))
+    curves = pd.read_csv(os.path.join(RES, "coupling_curves.csv"))
+    nulls = pd.read_csv(os.path.join(RES, "null_fpr.csv"))
+    c76 = curves[curves.cohort == "GSE176078"].reset_index(drop=True)
+    c98 = curves[curves.cohort == "GSE198732"].reset_index(drop=True)
+    n76 = nulls[nulls.cohort == "GSE176078"].reset_index(drop=True)
+    n98 = nulls[nulls.cohort == "GSE198732"].reset_index(drop=True)
+    figure(df, emp, c76, c98, n76, n98)
+    print("DONE (figure only) ->", os.path.join(FIG, "A4_coupling.png/.pdf"))
+
+
 if __name__ == "__main__":
-    main()
+    if "--figure-only" in sys.argv:
+        figure_only()
+    else:
+        main()

@@ -1,0 +1,139 @@
+{
+  "generated": "2026-12-18T21:26:04",
+  "tag": "OneK1K",
+  "h5": "raw/OneK1K.h5ad",
+  "config": "configs/lineage2_panels_frozen.json",
+  "seed": 0,
+  "min_target": 20,
+  "min_nontarget": 100,
+  "bulk_r": 0.8,
+  "margin": 0.05,
+  "blas_threads_rule_b": 1,
+  "workers": 10,
+  "backed": true,
+  "env_omp_num_threads": "1",
+  "compartment_genes": {
+    "T": [
+      "CD3D",
+      "CD3E",
+      "CD3G",
+      "TRAC",
+      "TRBC2",
+      "CD6",
+      "CD28",
+      "ICOS"
+    ],
+    "B": [
+      "MS4A1",
+      "CD79A",
+      "CD79B",
+      "CD19",
+      "BANK1",
+      "CD22",
+      "TNFRSF13C",
+      "IGHM",
+      "IGKC",
+      "MZB1"
+    ],
+    "myeloid": [
+      "CD14",
+      "LYZ",
+      "CD68",
+      "CSF1R",
+      "MS4A7",
+      "S100A8",
+      "S100A9",
+      "VCAN",
+      "FCER1G",
+      "TYROBP",
+      "CST3",
+      "LST1",
+      "AIF1",
+      "C1QA",
+      "C1QB",
+      "IRF7",
+      "CLEC4C"
+    ],
+    "NK": [
+      "KLRF1",
+      "NCAM1",
+      "NCR1",
+      "KLRD1",
+      "IL2RB",
+      "XCL1",
+      "XCL2",
+      "KLRB1"
+    ]
+  },
+  "audit_genes": {
+    "T": [
+      "CD247",
+      "CD40LG",
+      "LCK",
+      "ZAP70",
+      "THEMIS",
+      "CD5",
+      "TRAT1",
+      "ITK",
+      "SH2D1A"
+    ],
+    "B": [
+      "PAX5",
+      "TCL1A",
+      "FCRL1",
+      "FCER2",
+      "CR2",
+      "BLK",
+      "POU2AF1",
+      "SPIB"
+    ],
+    "myeloid": [
+      "ITGAM",
+      "CD33",
+      "CSF2RA",
+      "FPR1",
+      "SERPINA1",
+      "LGALS3",
+      "CTSD",
+      "MS4A6A",
+      "CD36",
+      "MSR1"
+    ],
+    "NK": [
+      "GNLY",
+      "NKG7",
+      "PRF1",
+      "GZMB",
+      "GZMA",
+      "CST7",
+      "FGFBP2",
+      "SPON2",
+      "CX3CR1"
+    ]
+  },
+  "target_key": "T",
+  "ref_col": "cell_type",
+  "donor_col": "donor_id",
+  "target_regex": "t cell|thymocyte",
+  "endpoints": {
+    "end": "IL7R",
+    "end2": "GZMB"
+  },
+  "marker_rules": {
+    "ruleD": "CD3D",
+    "ruleE": "CD3E"
+  },
+  "python": "3.10.22",
+  "anndata": "0.11.4",
+  "scanpy": "1.10.4",
+  "numpy": "2.0.2",
+  "n_obs": 1248980,
+  "n_vars": 35528,
+  "counts_from": "backed",
+  "n_donors_total": 981,
+  "n_target_total": 884454,
+  "n_ok": 975,
+  "n_skipped": 6,
+  "n_error": 0,
+  "elapsed_sec": 375.7
+}

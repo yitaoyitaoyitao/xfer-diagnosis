@@ -15,12 +15,14 @@ A-6 补：30 单元的双 rho 口径（endpoint 与 compartment share 并列）
   endpoint          = Spearman(sfrp4_frac1_<rule>, sfrp4_frac1_author)
   compartment share = Spearman(called / N, author / N)
 其中 N = 该样本全部细胞数，called = `<rule>_called`，author = `n_fib_author`。
-供者集与 `a5_rho.py` / `rho_endpoint_plus.csv` 相同：status == ok 且两列 endpoint 均有定义；
+rho_endpoint 的供者集与 `a5_rho.py` / `rho_endpoint_plus.csv` 相同：status == ok 且两列 endpoint 均有定义；
+rho_comp 的供者集是 status == ok 且 N>0、author>0 的全部保留供者（零调用供者 called=0，
+called/N = 0 有定义，必须计入；2026-12-21 v43 修订，原实现误与 endpoint 取同一子集）；
 逐单元断言 rho_endpoint 与 `rho_endpoint_plus.csv` 的 rho 一致（复算核对，不重跑上游）。
 
 输出（results/a6/）
 ------------------
-  rho_comp_plus.csv      30 行：dataset, rule, rule_name, n_donors,
+  rho_comp_plus.csv      30 行：dataset, rule, rule_name, n_donors, n_donors_comp,
                          rho_endpoint, rho_comp, pass_endpoint, pass_comp, flip
   rho_comp_summary.csv   1 行：rho_threshold, n_units, n_pass_endpoint, n_pass_comp,
                          n_flip_total, n_flip_ep_to_comp, n_flip_comp_to_ep
@@ -96,24 +98,30 @@ def main():
     out = []
     for (ds, rule), rr in ref.items():
         sub = [r for r in rows if r["dataset"] == ds]
-        pairs = []
+        pairs, comp_pairs = [], []
         for r in sub:
             N = num(r.get("n_cells"))
             c = num(r.get(f"{rule}_called"))
             a = num(r.get("n_fib_author"))
             e_author = num(r.get("sfrp4_frac1_author"))
             e_rule = num(r.get(f"sfrp4_frac1_{rule}"))
-            if None in (N, c, a, e_author, e_rule):
+            if None in (N, c, a):
                 continue
             if N <= 0 or a <= 0:
                 continue
+            # 区室占比对零调用供者有定义（called/N = 0）：全部保留供者进入 rho_comp
+            comp_pairs.append((c / N, a / N))
+            if e_author is None or e_rule is None:
+                continue
+            # endpoint 对零调用供者无定义：与 rho_endpoint_plus 同一供者子集
             pairs.append((c / N, a / N, e_rule, e_author))
         assert len(pairs) == int(rr["n_donors"]), (ds, rule, len(pairs), rr["n_donors"])
+        assert len(comp_pairs) >= len(pairs), (ds, rule, len(comp_pairs), len(pairs))
         if len(pairs) < 4:
             raise ValueError("单元供者不足：%s %s n=%d" % (ds, rule, len(pairs)))
 
         re = spearman([p[2] for p in pairs], [p[3] for p in pairs])
-        rc = spearman([p[0] for p in pairs], [p[1] for p in pairs])
+        rc = spearman([p[0] for p in comp_pairs], [p[1] for p in comp_pairs])
         assert abs(re - float(rr["rho"])) < 1e-4, (ds, rule, re, rr["rho"])
         pe = int(re >= RHO_PASS)
         pc = int(rc >= RHO_PASS)
@@ -124,7 +132,7 @@ def main():
             flip = "comp_only"
         out.append({
             "dataset": ds, "rule": rule, "rule_name": rr["rule_name"],
-            "n_donors": len(pairs),
+            "n_donors": len(pairs), "n_donors_comp": len(comp_pairs),
             "rho_endpoint": round(re, 4), "rho_comp": round(rc, 4),
             "pass_endpoint": pe, "pass_comp": pc, "flip": flip,
         })
@@ -138,8 +146,8 @@ def main():
         assert abs(row["rho_comp"] - float(rp[ds]["rho_comp"])) < 1e-4, (ds, row, rp[ds])
         assert abs(row["rho_endpoint"] - float(rp[ds]["rho_endpoint"])) < 1e-4, (ds, row, rp[ds])
 
-    header = ["dataset", "rule", "rule_name", "n_donors", "rho_endpoint", "rho_comp",
-              "pass_endpoint", "pass_comp", "flip"]
+    header = ["dataset", "rule", "rule_name", "n_donors", "n_donors_comp",
+              "rho_endpoint", "rho_comp", "pass_endpoint", "pass_comp", "flip"]
     with open(os.path.join(A6, "rho_comp_plus.csv"), "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=header)
         w.writeheader()

@@ -174,12 +174,14 @@ def operational(dl, ts):
                 pv = [x["precision"] for x in pas]
                 rec["pass_prec_med"] = round(st.median(pv), 3)
                 rec["pass_prec_min"] = round(min(pv), 3)
-                rec["pass_bad_frac"] = round(sum(1 for v in pv if v < PREC_TARGET) / len(pv), 3)
+                rec["pass_bad_n"] = sum(1 for v in pv if v < PREC_TARGET)
+                rec["pass_bad_frac"] = round(rec["pass_bad_n"] / len(pv), 3)
             if flg:
                 fv = [x["precision"] for x in flg]
                 rec["flag_prec_med"] = round(st.median(fv), 3)
                 rec["flag_prec_max"] = round(max(fv), 3)
-                rec["flag_good_frac"] = round(sum(1 for v in fv if v >= PREC_TARGET) / len(fv), 3)
+                rec["flag_good_n"] = sum(1 for v in fv if v >= PREC_TARGET)
+                rec["flag_good_frac"] = round(rec["flag_good_n"] / len(fv), 3)
             out.append(rec)
     return out
 
@@ -291,7 +293,7 @@ def main():
     sw, pos, neg = sweep(dl)
     fl = floor(dl)
     fp = fp_comp(dl)
-    op = operational(dl, [0.10, 0.12, 0.14, 0.15, 0.20, 0.25])
+    op = operational(dl, [0.10, 0.12, 0.14, 0.15, 0.20, 0.25, 0.30, 0.50])
     tol = tolerance(dl)
     bd = by_dataset(dl)
 

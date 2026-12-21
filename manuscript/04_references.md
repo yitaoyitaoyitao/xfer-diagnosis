@@ -1,7 +1,8 @@
 # References
 
-> 状态：**25 条**（2026-12-14 补至投稿要求的量）。正文实引 [1]–[25]，逐条落位见文末「引用位置」。
+> 状态：**41 条**（2026-12-14 补至 25 条；2026-12-17 外部评审后追加 [26]–[37]，同日 prevalence 核查后再补 [38]–[39]；2026-12-18 追加第二谱系数据集 [40]–[41]）。正文与 Declarations 实引 [1]–[41]，逐条落位见文末「引用位置」。
 > 本轮新增 12 条：5 条数据来源（14–18）、2 条方法与软件（19–20）、5 条统计与边界（21–25）。
+> 2026-12-17 prevalence 核查追加 2 条投影工具阈值先例：[38] scmap、[39] clustifyr。
 >
 > ✅ **核对状态（2026-12-14，逐条按 DOI 查 Crossref 官方元数据）**：25 条全部核对完毕。
 > **改正 4 条**：第 3 条原写 *Comput Struct Biotechnol J* 17:1296–1306（错刊错页，DOI 指向另一篇论文），
@@ -14,17 +15,17 @@
 
 ## 主要文献
 
-1. Novella-Rausell C, Grimes HL, Guibentif C. scGate: marker-based purification of cell types from heterogeneous single-cell and spatial transcriptomics datasets. *Bioinformatics*. 2022;38:2624–30. doi:10.1093/bioinformatics/btac141.
+1. Andreatta M, Berenstein AJ, Carmona SJ. scGate: marker-based purification of cell types from heterogeneous single-cell RNA-seq datasets. *Bioinformatics*. 2022;38(9):2642–4. doi:10.1093/bioinformatics/btac141.
 
-2. Ergen C, Xing G, Xu C, Kim M, Jayasuriya M, McGeever E, et al. Consensus prediction of cell type labels in single-cell data with popV. *Nat Genet*. 2024;56:2876–87. doi:10.1038/s41588-024-01993-3.
+2. Ergen C, Xing G, Xu C, Kim M, Jayasuriya M, McGeever E, et al. Consensus prediction of cell type labels in single-cell data with popV. *Nat Genet*. 2024;56(12):2731–8. doi:10.1038/s41588-024-01993-3.
 
 3. Abdelaal T, Michielsen L, Cats D, Hoogduin D, Mei H, Reinders MJT, et al. A comparison of automatic cell identification methods for single-cell RNA sequencing data. *Genome Biol*. 2019;20:194. doi:10.1186/s13059-019-1795-z.
 
-4. Fu J. Scoring cell types by RNA content: a reusable audit framework and its application to single-cell lactylation claims. *Biol Methods Protoc*. 2026. doi:10.1093/biomethods/bpag069.
+4. Fu J. Scoring cell types by RNA content: a reusable audit framework and its application to single-cell lactylation claims. *Biol Methods Protoc*. 2026;11(1):bpag069. doi:10.1093/biomethods/bpag069.
 
-5. Chang C-J, Hsu C-Y, Liu Q, Shyr Y. VICTOR: validation and inspection of cell type annotation through optimal regression. *Comput Struct Biotechnol J*. 2024;23:3464–72. doi:10.1016/j.csbj.2024.08.028.
+5. Chang C-J, Hsu C-Y, Liu Q, Shyr Y. VICTOR: validation and inspection of cell type annotation through optimal regression. *Comput Struct Biotechnol J*. 2024;23:3270–80. doi:10.1016/j.csbj.2024.08.028.
 
-6. Christidis A, Ghazi A, Chawla S, Turaga N, Gentleman R, Geistlinger L. scDiagnostics: systematic assessment of cell type annotation in single-cell transcriptomics data. *Brief Bioinform*. 2026. doi:10.1093/bib/bbag496.
+6. Christidis A, Ghazi A, Chawla S, Turaga N, Gentleman R, Geistlinger L. scDiagnostics: systematic assessment of cell type annotation in single-cell transcriptomics data. *Brief Bioinform*. 2026;27(5):bbag496. doi:10.1093/bib/bbag496.
 
 7. Pasquini G, Rojo Arias JE, Schäfer P, Busskamp V. Automated methods for cell type annotation on scRNA-seq data. *Comput Struct Biotechnol J*. 2021;19:961–9. doi:10.1016/j.csbj.2021.01.015.
 
@@ -34,7 +35,7 @@
 
 10. Xu C, Prete M, Webb S, Jardine L, Stewart BJ, Hoo R, et al. Automatic cell-type harmonization and integration across Human Cell Atlas datasets. *Cell*. 2023;186(26):5876–91.e20. doi:10.1016/j.cell.2023.11.026.
 
-11. Caglayan E, Liu Y, Konopka G. Neuronal ambient RNA contamination causes misinterpreted and masked cell types in brain single-nuclei datasets. *Neuron*. 2022;110:4043–56. doi:10.1016/j.neuron.2022.09.010.
+11. Caglayan E, Liu Y, Konopka G. Neuronal ambient RNA contamination causes misinterpreted and masked cell types in brain single-nuclei datasets. *Neuron*. 2022;110(24):4043–4056.e5. doi:10.1016/j.neuron.2022.09.010.
 
 12. Young MD, Behjati S. SoupX removes ambient RNA contamination from droplet-based single-cell RNA sequencing data. *GigaScience*. 2020;9:giaa151. doi:10.1093/gigascience/giaa151.
 
@@ -70,6 +71,44 @@
 
 25. Lähnemann D, Köster J, Szczurek E, McCarthy DJ, Hicks SC, Robinson MD, et al. Eleven grand challenges in single-cell data science. *Genome Biol*. 2020;21:31. doi:10.1186/s13059-020-1926-6.
 
+## 统计学方法与验证框架（2026-12-17 追加）
+
+26. Hurlbert SH. Pseudoreplication and the design of ecological field experiments. *Ecol Monogr*. 1984;54(2):187–211. doi:10.2307/1942661.
+
+27. Cameron AC, Gelbach JB, Miller DL. Bootstrap-based improvements for inference with clustered errors. *Rev Econ Stat*. 2008;90(3):414–27. doi:10.1162/rest.90.3.414.
+
+28. Bolker BM, Brooks ME, Clark CJ, Geange SW, Poulsen JR, Stevens MHH, et al. Generalized linear mixed models: a practical guide for ecology and evolution. *Trends Ecol Evol*. 2009;24(3):127–35. doi:10.1016/j.tree.2008.10.008.
+
+29. Zimmerman KD, Espeland MA, Langefeld CD. A practical solution to pseudoreplication bias in single-cell studies. *Nat Commun*. 2021;12:738. doi:10.1038/s41467-021-21038-1.
+
+30. Bland JM, Altman DG. Statistical methods for assessing agreement between two methods of clinical measurement. *Lancet*. 1986;327(8476):307–10. doi:10.1016/S0140-6736(86)90837-8.
+
+31. Lin LI-K. A concordance correlation coefficient to evaluate reproducibility. *Biometrics*. 1989;45(1):255–68. doi:10.2307/2532051.
+
+32. Schober P, Boer C, Schwarte LA. Correlation coefficients: appropriate use and interpretation. *Anesth Analg*. 2018;126(5):1763–8. doi:10.1213/ANE.0000000000002864.
+
+33. Kim T, Lo K, Geddes TA, Kim HJ, Yang JYH, Yang P. scReClassify: post hoc cell type classification of single-cell RNA-seq data. *BMC Genomics*. 2019;20(Suppl 9):913. doi:10.1186/s12864-019-6305-x.
+
+34. Li B, Zhang W, Guo C, Xu H, Li L, Fang M, et al. Benchmarking spatial and single-cell transcriptomics integration methods for transcript distribution prediction and cell type deconvolution. *Nat Methods*. 2022;19(6):662–70. doi:10.1038/s41592-022-01480-9.
+
+35. Wolff RF, Moons KGM, Riley RD, Whiting PF, Westwood M, Collins GS, et al. PROBAST: a tool to assess the risk of bias and applicability of prediction model studies. *Ann Intern Med*. 2019;170(1):51–8. doi:10.7326/M18-1376.
+
+36. Collins GS, Moons KGM, Dhiman P, Riley RD, Beam AL, Van Calster B, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. *BMJ*. 2024;385:e078378. doi:10.1136/bmj-2023-078378.
+
+37. Nature [Editorial]. Tools such as ChatGPT threaten transparent science; here are our ground rules for their use. *Nature*. 2023;613(7945):612. doi:10.1038/d41586-023-00191-1.
+
+## 投影工具与相关系数阈值（2026-12-17 prevalence 核查后追加）
+
+38. Kiselev VY, Yiu A, Hemberg M. scmap: projection of single-cell RNA-seq data across data sets. *Nat Methods*. 2018;15(5):359–62. doi:10.1038/nmeth.4644.
+
+39. Fu R, Gillen AE, Sheridan RM, Tian C, Daya M, Hao Y, et al. clustifyr: an R package for automated single-cell RNA sequencing cluster classification. *F1000Res*. 2020;9:223. doi:10.12688/f1000research.22969.2.
+
+## 第二谱系数据集（2026-12-18 追加）
+
+40. Lake BB, Menon R, Winfree S, et al. An atlas of healthy and injured cell states and niches in the human kidney. *Nature*. 2023;619(7970):585–94. doi:10.1038/s41586-023-05769-3.
+
+41. Yazar S, Alquicira-Hernandez J, Wing K, et al. Single-cell eQTL mapping identifies cell type–specific genetic control of autoimmune disease. *Science*. 2022;376(6589):eabf3041. doi:10.1126/science.abf3041.
+
 ---
 
 ## 引用位置（正文逐条落位）
@@ -96,11 +135,27 @@
 | 18 | Methods 4.1 | CZI TNBC101 |
 | 19 | Methods 4.2、4.6 | scanpy |
 | 20 | Methods 4.2 | Leiden |
-| 21 | Methods 4.5 | 多重比较校正 |
-| 22 | Methods 4.5 | Wilson 区间 |
+| 21 | Methods 4.5 | 多重比较校正（Table S3 的 BH q） |
+| 22 | Methods 4.5、Fig. 4e 图注 | Wilson 区间（仅用于独立模拟的零效应队列比例） |
 | 23 | Methods 4.5 | 重抽样做法 |
 | 24 | §3.4 | 组成数据的可解释性边界 |
 | 25 | §3.4 | 单细胞的普遍挑战 |
+| 26 | §2.5、Methods 4.5 | 伪重复（单元非独立） |
+| 27 | §2.5、Methods 4.5 | 按队列聚类的 bootstrap |
+| 28 | §2.5、Methods 4.5 | 层级/混合模型的适用边界（6 个 cluster 不足） |
+| 29 | §2.5 | 单细胞数据的伪重复偏差 |
+| 30 | §3.1 | 一致性≠相关（Bland–Altman） |
+| 31 | §3.1 | 一致性相关系数 |
+| 32 | §3.1 | 相关系数的恰当解读 |
+| 33 | §3.4 | 标注噪声的事后校正（scReClassify） |
+| 34 | §3.4 | 空间/单细胞整合与解卷积基准（外部验证方向） |
+| 35 | §3.3 | 预测/诊断工具的偏倚风险评估（PROBAST） |
+| 36 | §3.3 | 报告规范（TRIPOD+AI） |
+| 37 | Methods 4.6、06_declarations | 生成式 AI 使用与署名政策（Nature 社论） |
+| 38 | §1 第 4 段、§3.4、Methods 4.3 | 投影工具相似度阈值先例（scmap：0.7 簇级默认 / 0.5 细胞级，细胞级相似度） |
+| 39 | §1 第 4 段、§3.4、Methods 4.3 | 投影工具相关阈值先例（clustifyr：最小相关阈值 0.4–0.5；另有相对规则） |
+| 40 | Methods 4.7 | KPMP 肾 scRNA v1.5 数据集（第二谱系：肾上皮） |
+| 41 | Methods 4.7 | OneK1K PBMC 数据集（第二谱系：T 细胞） |
 
 ---
 
@@ -124,6 +179,25 @@ Crossref 无条目时（如部分预印本、老书）另用 bibliographic 检�
 **一条方法论教训**：前一轮有两条是「按检索结果摘要的片段直接填」，结果一条张冠李戴（DOI 指向
 另一篇论文）、一条错刊错页。**DOI 只能来自题名页或 Crossref 记录本身，不能从摘要片段反推**。
 本轮改成「先搜到 DOI，再用 `api.crossref.org/works/{doi}` 取权威字段」，两条错误都是这样被查出来的。
+
+## 复检记录（2026-12-17，外部评审后逐条按 Crossref 重核）
+
+外部评审（DSH）指出 6 处元数据错误，逐条按 `api.crossref.org/works/{doi}` 复核，**全部属实并已改正**：
+
+| 编号 | 原写法 | 改正后（Crossref） |
+|---|---|---|
+| 1 | 题名 "…single-cell and spatial transcriptomics datasets"；38:2624–30 | "…single-cell RNA-seq datasets"；38(9):2642–4 |
+| 2 | 56:2876–87 | 56(12):2731–8 |
+| 4 | 2026. doi:…（缺卷与文章号） | 2026;11(1):bpag069（OpenAlex 复核卷/文章号） |
+| 5 | 23:3464–72 | 23:3270–80 |
+| 6 | 2026. doi:…（缺卷与文章号） | 2026;27(5):bbag496 |
+| 11 | 110:4043–56 | 110(24):4043–4056.e5 |
+
+新增 [26]–[37] 均按 PubMed esummary / Crossref 核对题名、作者、刊、卷期页与年。**教训**：2026-12-14 记录中「25 条全部核对完毕」只验了 DOI 可解析与题名，**卷期页未逐条比对**，口径过宽，本表更正。
+
+**2026-12-17 晚追加 [38]–[39]**：两条均按 PubMed esummary 核题名、作者、刊、卷期页与 DOI；clustifyr 数值原句逐字核自 PMC7383722 全文（`efetch`），scmap 的 0.7/0.5 默认值与 bioRxiv v3（doi:10.1101/150292）方法文字一致（出版版 Nature Methods 全文为订阅获取，未再次抓取）。
+
+**2026-12-18 追加 [40]–[41]**（第二谱系数据集）：两条均按 `api.crossref.org/works/{doi}` 核对题名、刊、卷、期、页/文章号与年。[40] Lake 2023 *Nature* 619(7970):585–594；[41] Yazar 2022 *Science* 376(6589):eabf3041（Crossref 字段为 `article-number`）。
 
 ## 仍需做的事（不属于题录核对）
 

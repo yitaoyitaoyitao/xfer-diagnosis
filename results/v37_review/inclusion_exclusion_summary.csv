@@ -1,0 +1,14 @@
+﻿metric,value,note
+caf_units,30,fibroblast/CAF dataset-by-rule units
+caf_positive_units,11,CAF units with LB_TP > 0 (per-donor sum)
+caf_pooled_bound_zero_units,30,CAF units with pooled LB_TP = 0
+caf_max_lb_precision,0.234625,largest per-donor LB precision in the CAF matrix
+noncaf_units,10,non-CAF dataset-by-rule units
+noncaf_positive_units,10,non-CAF units with LB_TP > 0
+noncaf_min_lb_precision,0.291279,smallest per-donor LB precision among non-CAF units
+kidney_ruleA_lb_tp,58961,kidney ruleA LB_TP summed over donors
+kidney_ruleA_lb_precision,0.53074,kidney ruleA LB precision
+kidney_ruleA_lb_recall,0.357899,kidney ruleA LB recall
+pbmc_ruleC_lb_tp,812318,PBMC ruleC LB_TP summed over donors
+pbmc_ruleC_lb_precision,0.691254,PBMC ruleC LB precision
+pbmc_ruleC_lb_recall,0.922612,PBMC ruleC LB recall

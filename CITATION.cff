@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these derived tables, please cite the article and the archived release."
-title: "A rank correlation above threshold does not certify that an annotated compartment is fit for quantitative use: analysis code and frozen tables"
+title: "High donor-level rank concordance can conceal annotation error and quantitative bias in single-cell compartments: analysis code and frozen tables"
 type: software
 authors:
   - family-names: "Lu"
@@ -19,7 +19,7 @@ keywords:
   - rank correlation
 preferred-citation:
   type: article
-  title: "A rank correlation above threshold does not certify that an annotated compartment is fit for quantitative use"
+  title: "High donor-level rank concordance can conceal annotation error and quantitative bias in single-cell compartments"
   year: 2026
   authors:
     - family-names: "Lu"

@@ -9,8 +9,8 @@ a  主矩阵：6 数据集 × 5 规则的 **rho** 与 **precision** 两张热图
    读法只有一个：两张图颜色对不上。若 rho 能代替 precision，两图应逐格同色。
    三处反例已用黑框标出——胰腺 ruleB（rho 0.939 / P 0.135）、肺 COL1A1（rho 0.039 / P 0.209）、
    胰腺 PDGFRA（rho −0.231 / P 0.749）：红蓝方向完全颠倒。
-b  阈值没有分辨力：横轴每供者目标细胞数（中位），纵轴 rho。竖条是有限细胞端点抽样参考
-   （固定作者比例、按 n_i 细胞重估端点）的 95% 区间，空心点是实测。竖条横跨阈值线
+b  阈值在常用供者数下缺少分辨力（resolving power）：横轴每供者目标细胞数（中位），纵轴 rho。竖条是有限细胞端点抽样参考
+   （固定作者比例、按 n_i 细胞重估端点）的 2.5–97.5 百分位区间（每队列 2,000 次重抽），空心点是实测。竖条横跨阈值线
    表示在该目标细胞数下抽样波动本身就能跨线。
 c  跨 30 单元 rho 与 precision 的散点，按规则分色；Spearman 与 Pearson 标在图上，
    两者都由数据算出、不手写。
@@ -50,11 +50,11 @@ DS_LABEL = {
 }
 RULE_ORDER = ["ruleA", "ruleB", "ruleC", "markerCOL1A1", "markerPDGFRA"]
 RULE_LABEL = {
-    "ruleA": "A score\ncell",
-    "ruleB": "B score\ncluster",
-    "ruleC": "C bulk\ncorr",
-    "markerCOL1A1": "COL1A1\n>=1",
-    "markerPDGFRA": "PDGFRA\n>=1",
+    "ruleA": "ruleA\ncell",
+    "ruleB": "ruleB\ncluster",
+    "ruleC": "ruleC\nbulk",
+    "markerCOL1A1": "ruleD\nCOL1A1",
+    "markerPDGFRA": "ruleE\nPDGFRA",
 }
 GROUP_BREAK = 3      # 前 3 行 = 肺/结肠/胰腺，后 3 行 = 乳腺三队列
 
@@ -64,11 +64,26 @@ RULE_COL = {"ruleA": C_RED, "ruleB": C_BLUE, "ruleC": C_GREEN,
             "markerCOL1A1": C_ORANGE, "markerPDGFRA": C_PURPLE}
 
 plt.rcParams.update({
-    "font.size": 9,
+    "font.size": 5.0,
     "axes.unicode_minus": False,
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
-    "figure.dpi": 120,
+    "figure.dpi": 300,
+})
+# v27: canvas width 6.0 in; _S = 6.0 / old width.  Every point-measured
+# quantity below follows the canvas, so the paper figure is identical to v26.
+_S = 6.0 / 15
+plt.rcParams.update({
+    "lines.linewidth": 0.75, "lines.markersize": 2.5,
+    "patch.linewidth": 0.45, "axes.linewidth": 0.36,
+    "axes.labelpad": 1.8, "axes.titlepad": 2.5,
+    "xtick.major.size": 1.5, "ytick.major.size": 1.5,
+    "xtick.minor.size": 0.85, "ytick.minor.size": 0.85,
+    "xtick.major.width": 0.36, "ytick.major.width": 0.36,
+    "xtick.minor.width": 0.36, "ytick.minor.width": 0.36,
+    "xtick.major.pad": 3.5 * _S, "ytick.major.pad": 3.5 * _S,
+    "xtick.minor.pad": 3.4 * _S, "ytick.minor.pad": 3.4 * _S,
+    "grid.linewidth": 0.8 * _S, "hatch.linewidth": 1.0 * _S,
 })
 
 # 两张热图共用：−0.3 … 1.0。共用是刻意的——否则「颜色对不上」这句话本身不成立。
@@ -141,10 +156,11 @@ def panel_a(ax, M):
     ax.imshow(data, cmap=CMAP, vmin=VMIN, vmax=VMAX, aspect="auto")
     ax.set_xticks(range(data.shape[1]))
     labels = [RULE_LABEL[r] for r in RULE_ORDER] + [""] + [RULE_LABEL[r] for r in RULE_ORDER]
-    ax.set_xticklabels(labels, fontsize=7.6, linespacing=1.15)
+    ax.set_xticklabels(labels, fontsize=3.86, rotation=0, ha="center", va="top", linespacing=1.15)
     ax.set_yticks(range(len(DS_ORDER)))
-    ax.set_yticklabels([DS_LABEL[d] for d in DS_ORDER], fontsize=7.8, linespacing=1.15)
-    ax.tick_params(length=0)
+    ax.set_yticklabels([DS_LABEL[d] for d in DS_ORDER], fontsize=3.964, linespacing=1.15)
+    ax.tick_params(axis="y", length=0)
+    ax.tick_params(axis="x", length=0, pad=5.0)
     for s in ax.spines.values():
         s.set_visible(False)
 
@@ -154,22 +170,22 @@ def panel_a(ax, M):
             if not np.isfinite(v):
                 continue
             frac = (v - VMIN) / (VMAX - VMIN)
-            ax.text(j, i, "%.2f" % v, ha="center", va="center", fontsize=8.0,
+            ax.text(j, i, "%.2f" % v, ha="center", va="center", fontsize=4.064,
                     color="white" if (frac < 0.18 or frac > 0.82) else "#111111")
 
-    ax.axhline(GROUP_BREAK - 0.5, color="white", lw=3.0)
-    ax.axhline(GROUP_BREAK - 0.5, color="#333333", lw=0.7)
+    ax.axhline(GROUP_BREAK - 0.5, color="white", lw=1.2)
+    ax.axhline(GROUP_BREAK - 0.5, color="#333333", lw=0.28)
     # 图组标题
-    ax.text(2.0, -0.78, "rho", ha="center", va="bottom", fontsize=10)
-    ax.text(8.0, -0.78, "pooled precision", ha="center", va="bottom", fontsize=10)
+    ax.text(2.0, -0.78, "rho", ha="center", va="bottom", fontsize=5.08)
+    ax.text(8.0, -0.78, "pooled precision", ha="center", va="bottom", fontsize=5.08)
     # 黑框标三处反例（两张图同一格都框）
     for ds, rule in HILITE:
         i, j = DS_ORDER.index(ds), RULE_ORDER.index(rule)
         for jj in (j, j + len(RULE_ORDER) + 1):
             ax.add_patch(Rectangle((jj - 0.5, i - 0.5), 1, 1, fill=False,
-                                   edgecolor="#111111", lw=1.9, zorder=5))
-    ax.set_xlabel("3 circled cells: rho and precision disagree in opposite directions",
-                  fontsize=7.6, labelpad=8)
+                                   edgecolor="#111111", lw=0.76, zorder=5))
+    ax.set_xlabel("3 boxed cells: high rho / low precision; low rho / high precision; low on both",
+                  fontsize=5.0, labelpad=3.2)
     return ax
 
 
@@ -185,29 +201,35 @@ def panel_b(ax, M):
         seen.add(r["dataset"])
         x = float(corpus[r["dataset"]]["target_cells_median"])
         lo, hi, med = float(r["ceil_lo"]), float(r["ceil_hi"]), float(r["ceil_med"])
-        ax.plot([x, x], [lo, hi], color=C_BLUE, lw=2.2, alpha=0.85,
+        ax.plot([x, x], [lo, hi], color=C_BLUE, lw=0.88, alpha=0.85,
                 solid_capstyle="round", zorder=2)
-        ax.plot([x], [med], marker="_", ms=11, color=C_BLUE, zorder=3)
+        ax.plot([x], [med], marker="_", ms=4.4, color=C_BLUE, zorder=3)
 
     for ds in DS_ORDER:
         x = float(corpus[ds]["target_cells_median"])
         ys = [M[(ds, r)]["rho"] for r in RULE_ORDER]
         jit = np.linspace(-0.075, 0.075, len(ys)) * (x ** 0.62)
-        ax.scatter(np.full(len(ys), x) + jit, ys, s=25, zorder=4,
-                   facecolor="white", edgecolor="#222222", linewidth=0.85)
+        ax.scatter(np.full(len(ys), x) + jit, ys, s=4, zorder=4,
+                   facecolor="white", edgecolor="#222222", linewidth=0.34)
 
     ax.set_xscale("log")
-    ax.axhline(0.85, color=C_RED, lw=1.1, ls=(0, (4, 3)))
-    # 放在左端、数据点最稀的位置（右侧 9e2 附近有两个点压在阈值线上）
-    ax.text(0.02, 0.862, "threshold", color=C_RED, fontsize=7.8, va="bottom", ha="left",
+    ax.axhline(0.85, color=C_RED, lw=0.44, ls=(0, (4, 3)))
+    # 右侧留白放阈值标签与说明框，避免压在竖条/实测点上
+    ax.set_xlim(70, 540)
+    ax.xaxis.set_major_locator(matplotlib.ticker.FixedLocator([100, 200, 300, 400, 500]))
+    ax.xaxis.set_major_formatter(matplotlib.ticker.FixedFormatter(
+        ["100", "200", "300", "400", "500"]))
+    ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.text(0.99, 0.862, "threshold", color=C_RED, fontsize=3.964, va="bottom", ha="right",
             transform=ax.get_yaxis_transform())
     ax.set_xlabel("median target cells per donor")
     ax.set_ylabel("Spearman rho")
     ax.set_ylim(-0.42, 1.08)
-    ax.set_title("b   resolution at the donor counts in use", loc="left", fontsize=10, pad=6)
-    ax.text(0.03, 0.035,
-            "vertical bars: 95% endpoint-sampling reference\n(fixed author proportion, re-estimated\nfrom n target cells); hollow circles:\nobserved, one per rule",
-            transform=ax.transAxes, fontsize=7.4, va="bottom", color="#333333", linespacing=1.45)
+    ax.set_title("b   resolving power at the donor counts in use", loc="left", fontsize=6.0, pad=2.4)
+    ax.text(0.985, 0.030,
+            "vertical bars: endpoint-sampling interval\n(2.5th-97.5th percentile, 2,000 draws;\nfixed author proportion, re-estimated\nfrom n target cells); hollow circles:\nobserved, one per rule",
+            transform=ax.transAxes, fontsize=3.556, va="bottom", ha="right", color="#333333",
+            linespacing=1.40)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     return ax
@@ -215,47 +237,50 @@ def panel_b(ax, M):
 
 # ---------------------------------------------------------------- 面板 c
 def panel_c(ax, M):
+    short = {k: v.split("\n")[0] for k, v in RULE_LABEL.items()}   # ruleA … ruleE
     for rule in RULE_ORDER:
         ax.scatter([M[(ds, rule)]["P"] for ds in DS_ORDER],
                    [M[(ds, rule)]["rho"] for ds in DS_ORDER],
-                   s=40, color=RULE_COL[rule], edgecolor="white", linewidth=0.7,
-                   label=RULE_LABEL[rule].replace("\n", " "), zorder=3)
+                   s=6.4, color=RULE_COL[rule], edgecolor="white", linewidth=0.28,
+                   label=short[rule], zorder=3)
     xs = [M[k]["P"] for k in M]
     ys = [M[k]["rho"] for k in M]
-    ax.axhline(0.85, color=C_RED, lw=1.0, ls=(0, (4, 3)))
-    ax.axvline(0.60, color=C_GREY, lw=1.0, ls=(0, (4, 3)))
-    ax.text(0.605, -0.36, "usable line 0.60", fontsize=6.8, color=C_GREY, va="bottom")
+    ax.axhline(0.85, color=C_RED, lw=0.4, ls=(0, (4, 3)))
+    ax.axvline(0.60, color=C_GREY, lw=0.4, ls=(0, (4, 3)))
+    ax.text(0.605, -0.36, "precision line 0.60", fontsize=3.456, color=C_GREY, va="bottom")
     ax.set_xlabel("pooled precision")
     ax.set_ylabel("Spearman rho")
-    ax.set_title("c   the same 30 units, paired", loc="left", fontsize=10, pad=6)
+    ax.set_title("c   the same 30 units, paired", loc="left", fontsize=6.0, pad=2.4)
     # 图例放在数据区最稀的下半区（rho<0.3 只有 PDGFRA 一个点，位于 x~0.75）
-    ax.legend(fontsize=6.9, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.155),
-              ncols=3, handletextpad=0.25, columnspacing=0.9, borderaxespad=0.0,
+    ax.legend(fontsize=3.504, frameon=False, loc="lower right", bbox_to_anchor=(1.0, -0.35),
+              bbox_transform=ax.transData, ncols=1, handletextpad=0.25, columnspacing=0.9, borderaxespad=0.0,
               labelspacing=0.28, handlelength=1.1)
     ax.set_ylim(-0.42, 1.08)
     ax.set_xlim(0.05, 1.04)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    ax.text(0.0, -0.395,
-            "over all 30 units:  Pearson r = %.2f,  Spearman rho = %.2f"
+    ax.text(0.07, -0.30,
+            "over all 30 units:\nPearson r = %.2f,  Spearman rho = %.2f"
             % (pearson(xs, ys), spearman(xs, ys)),
-            transform=ax.transAxes, ha="left", va="top", fontsize=7.0)
+            transform=ax.transData, ha="left", va="center", fontsize=3.556,
+            linespacing=1.5)
     return ax
 
 
 def main():
     M = matrix()
-    fig = plt.figure(figsize=(15.0, 5.6))
-    gs = fig.add_gridspec(1, 3, width_ratios=[2.05, 1.0, 1.05], wspace=0.30)
-    ax_a = fig.add_subplot(gs[0, 0])
-    ax_b = fig.add_subplot(gs[0, 1])
-    ax_c = fig.add_subplot(gs[0, 2])
+    fig = plt.figure(figsize=(6.0, 4.5))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1.12, 1.0], width_ratios=[1.0, 1.0],
+                          wspace=0.30, hspace=0.50)
+    ax_a = fig.add_subplot(gs[0, :])
+    ax_b = fig.add_subplot(gs[1, 0])
+    ax_c = fig.add_subplot(gs[1, 1])
     panel_a(ax_a, M)
     panel_b(ax_b, M)
     panel_c(ax_c, M)
-    fig.text(0.006, 0.968, "a   if rho could stand in for precision, these two halves would match cell for cell",
-             fontsize=10.2, va="top")
-    fig.subplots_adjust(left=0.055, right=0.988, top=0.815, bottom=0.26)
+    fig.text(0.006, 0.972, "a   if rho could stand in for precision, these two halves would match cell for cell",
+             fontsize=6.0, va="top")
+    fig.subplots_adjust(left=0.105, right=0.985, top=0.900, bottom=0.060)
 
     os.makedirs(FIG, exist_ok=True)
     for ext in ("png", "pdf"):

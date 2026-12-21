@@ -1,0 +1,6 @@
+﻿threshold,rho_pass_n,pass_pass_n,pass_fail_n,fail_pass_n,fail_fail_n
+0.50,20,19,1,8,2
+0.55,20,18,2,7,3
+0.60,20,18,2,7,3
+0.65,20,15,5,7,3
+0.70,20,15,5,7,3

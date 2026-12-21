@@ -1,6 +1,7 @@
-# Run from the repository root (all paths below are relative to it).
-# PY: interpreter with numpy / pandas / scipy / matplotlib (figures were rendered with matplotlib 3.10.9)
-PY=${PY:-python3}
+#PaperA_manual_check is the root folder
+PY=~/E/venvs/p2traj/bin/python
+cd ~/exDrive/smb_share/PaperA_manual_check/
+#this script is in the code/ folder
 #region manual_download
 cd raw
 
@@ -72,6 +73,8 @@ OMP_NUM_THREADS=1 $UPY code/week3_upstream/41_process_tnbc101.py --h5ad raw/CZI_
     --outdir $W/tnbc101/results_tnbc101 > $W/logs/41.log 2>&1
 #   两张 natural 表 = 其中两表（逐字节同 md5）
 cp $W/gse176078/results_cross/annotation_check.csv results/natural/176078_per_sample_precision.csv
+# 上游列 n_author_caf 实为真阳数；本地副本改名 n_tp，值不变（v9 补修）
+sed -i '1s/,n_author_caf,/,n_tp,/' results/natural/176078_per_sample_precision.csv
 cp $W/normal198732/results/per_sample_metrics.csv results/natural/198732_per_sample_metrics.csv
 #endregion
 
@@ -179,15 +182,21 @@ for m in combined Fasolino Tosti Muraro; do
 done
 #   30 单元双 rho 口径（endpoint 与 compartment share 并列；读 results/a6/gate_per_donor_all_plus.csv）
 $PY code/a6_rho_comp.py
-#   30 单元决策表（过线/漏放/误排四格；读 a6 冻结表与 a8 阈值）
-$PY code/a8_decision_table.py
 #   胰腺模型对比表（读 results/a7/celltypist_31f657dc.csv 与 results/a7_adult/ 四个目录）
 $PY code/a7b_compare.py
 #endregion
 
+#region 7 投稿前与外部评审后增补（2026-12-17）：a8 决策表+阈值敏感性、a9 单元依赖敏感性、a10 过离散敏感性、a11 文献阈值先例表
+$PY code/a8_decision_table.py
+$PY code/a9_unit_sensitivity.py
+$PY code/a10_overdispersion_sensitivity.py
+$PY code/a11_prevalence_check.py
+#endregion
+
 #region # ---- 核验 ----
-$PY code/freeze.py --audit          # 生成 FREEZE.md + 全树 md5（复核为实际扫描数）
-$PY code/freeze.py --verify         # 248 条断言 + md5 全比对
-bash   code/gate.sh                     # 规则一致 + 冻结 + 编号 三项
-$PY code/test_writing_rules.py      # 检查器回归 18 例
+# 治理脚本位置：gate 在 code/governance/gate/，build 在 code/governance/build/，repro 在 code/governance/repro/
+python code/governance/gate/freeze.py --audit     # 生成 FREEZE.md + 全树 md5（复核为实际扫描数）
+# gate.sh 已含：规则一致 + freeze --verify + 正文/图注编号 + 结论台账 + 两个回归测试（共 6 步）
+bash   code/governance/gate/gate.sh                # 一条命令跑完全部写作闸门
+bash   code/governance/build/release.sh v8         # 重建全部交付物（clean → sync → submission/review/docx → suppl → gate）
 #endregion

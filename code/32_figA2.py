@@ -13,8 +13,9 @@
 ------
 a  队列级：x = precision，y = rho。模拟曲线为背景（同一错误量下 rho 几乎不动），
    三个实测队列点落在「低 precision / 高 rho」区 → rho 看不见 precision。
-b  逐样本：x = ratio（对数），y = precision。虚线为 1/ratio 上界；离虚线的垂直距离 = 漏检率。
-   176078 贴线（recall≈1，纯过假阳），198732 远离右下方（漏检为主），CZI 居中。
+b  逐样本：x = ratio（对数），y = precision。虚线为 1/ratio 上界；离虚线的垂直距离是到界的差距：
+   ratio<1 时为 1 − precision（即 FP/called），ratio>1 时为 FN/called；不是 1 − recall。
+   176078 贴线（recall≈1，纯过假阳），198732 位于 parity 以下（漏检为主），CZI 居中。
 
 阈值计数统一由 a_stats.prec_cut_text 生成（`<0.6 = 16 / <=0.6 = 17`），
 与 A1 面板 c 共用同一函数，避免两图各数一遍（详见 a_stats.py 文件头）。
@@ -33,6 +34,23 @@ from scipy.stats import spearmanr
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+plt.rcParams["font.size"] = 5.0
+# v27: canvas width 6.0 in; _S = 6.0 / old width.  Every point-measured
+# quantity below follows the canvas, so the paper figure is identical to v26.
+_S = 6.0 / 13.2
+plt.rcParams.update({
+    "lines.linewidth": 0.75, "lines.markersize": 2.5,
+    "patch.linewidth": 0.45, "axes.linewidth": 0.36,
+    "axes.labelpad": 1.8, "axes.titlepad": 2.5,
+    "xtick.major.size": 1.5, "ytick.major.size": 1.5,
+    "xtick.minor.size": 0.85, "ytick.minor.size": 0.85,
+    "xtick.major.width": 0.36, "ytick.major.width": 0.36,
+    "xtick.minor.width": 0.36, "ytick.minor.width": 0.36,
+    "xtick.major.pad": 3.5 * _S, "ytick.major.pad": 3.5 * _S,
+    "xtick.minor.pad": 3.4 * _S, "ytick.minor.pad": 3.4 * _S,
+    "grid.linewidth": 0.8 * _S, "hatch.linewidth": 1.0 * _S,
+})
 
 import a_stats
 
@@ -55,7 +73,7 @@ C_ORANGE, C_GREEN, C_PURPLE = "#d9822b", "#3f8f5b", "#7a4fa3"
 
 
 def czi_points():
-    """CZI/ARTEMIS：29 位供者，门控 vs 作者。字段已含 ann_precision / ann_recall。"""
+    """CZI_TNBC101：29 位供者，门控 vs 作者。字段已含 ann_precision / ann_recall。"""
     if not os.path.exists(CZI):
         return None
     d = pd.read_csv(CZI)
@@ -67,7 +85,7 @@ def czi_points():
     tp = d["ann_precision"] * d["n_fib_ruleA"]
     rho = spearmanr(d["sfrp4_frac1_ruleA"], d["sfrp4_frac1_auth"]).correlation
     summ = {
-        "cohort": "CZI/ARTEMIS", "n": len(d), "n_unit": "donors",
+        "cohort": "CZI_TNBC101", "n": len(d), "n_unit": "donors",
         "rho_endpoint": rho,
         "precision_median": d["ann_precision"].median(),
         "recall_median": d["ann_recall"].median(),
@@ -76,7 +94,7 @@ def czi_points():
         "recall_pooled": tp.sum() / d["n_fib_author"].sum(),
     }
     per = pd.DataFrame({
-        "cohort": "CZI/ARTEMIS",
+        "cohort": "CZI_TNBC101",
         "ratio": d["n_fib_ruleA"] / d["n_fib_author"],
         "precision": d["ann_precision"],
         "recall": d["ann_recall"],
@@ -106,109 +124,108 @@ def main():
     pts.to_csv(os.path.join(RES, "A2_points.csv"), index=False, encoding="utf-8-sig")
     print(pts.to_string(index=False))
 
-    fig, axes = plt.subplots(1, 2, figsize=(13.2, 5.6))
-    fig.subplots_adjust(left=0.065, right=0.985, top=0.885, bottom=0.115, wspace=0.22)
+    fig, axes = plt.subplots(1, 2, figsize=(6.0, 2.5))
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.870, bottom=0.115, wspace=0.22)
 
     # ---------------------------------------------------------------- a
     ax = axes[0]
-    ax.plot(over.precision_median, over.rho_endpoint_median, "-", color=C_BLUE, lw=2.0,
+    ax.plot(over.precision_median, over.rho_endpoint_median, "-", color=C_BLUE, lw=0.9091,
             label="simulated over-calling (k: 0 -> 0.95)")
     for _, r in under.iterrows():
-        ax.plot(r.precision_median, r.rho_endpoint_median, "s", color=C_GREEN, ms=6,
+        ax.plot(r.precision_median, r.rho_endpoint_median, "s", color=C_GREEN, ms=2.7273,
                 label="simulated under-calling (r: 1 -> 0.05)" if r.level == 1.0 else None)
-    ax.plot(under.precision_median, under.rho_endpoint_median, ":", color=C_GREEN, lw=2.0)
+    ax.plot(under.precision_median, under.rho_endpoint_median, ":", color=C_GREEN, lw=0.9091)
 
     ax.axvspan(0, PREC_OK, color=C_RED, alpha=0.055, lw=0)
-    ax.axhline(RHO_PASS, ls="--", color=C_GREY, lw=1.2)
-    ax.axvline(PREC_OK, ls="--", color=C_RED, lw=1.2)
-    ax.text(0.015, RHO_PASS + 0.008, "conventional pass line  rho = 0.85", fontsize=8.6, color=C_GREY)
-    ax.text(PREC_OK + 0.008, 1.012, "P = 0.60", fontsize=8.4, color=C_RED,
+    ax.axhline(RHO_PASS, ls="--", color=C_GREY, lw=0.5455)
+    ax.axvline(PREC_OK, ls="--", color=C_RED, lw=0.5455)
+    ax.text(0.015, RHO_PASS + 0.008, "working line  rho = 0.85", fontsize=4.3682, color=C_GREY)
+    ax.text(PREC_OK + 0.008, 1.012, "precision line  P = 0.60", fontsize=4.2682, color=C_RED,
             va="bottom", ha="left")
-    ax.text(0.03, 0.775, "rho passes,\nprecision fails", fontsize=9.2, color=C_RED, va="bottom")
+    ax.text(0.03, 0.775, "rho passes,\nprecision fails", fontsize=4.6727, color=C_RED, va="bottom")
 
-    style = {"GSE176078": (C_ORANGE, "*", 17), "GSE198732": (C_GREEN, "D", 10),
-             "CZI/ARTEMIS": (C_PURPLE, "o", 10)}
-    off = {"GSE176078": ((-10, 6), "right"), "GSE198732": ((-8, -24), "right"),
-           "CZI/ARTEMIS": ((2, 13), "center")}
+    style = {"GSE176078": (C_ORANGE, "*", 7.7273), "GSE198732": (C_GREEN, "D", 4.5455),
+             "CZI_TNBC101": (C_PURPLE, "o", 4.5455)}
     for _, r in pts.iterrows():
         col, mk, ms = style[r.cohort]
         ax.plot(r.precision_median, r.rho_endpoint, mk, ms=ms, color=col, zorder=6,
                 label="%s  n=%d %s" % (r.cohort, int(r.n), r.n_unit))
         ax.plot(r.precision_pooled, r.rho_endpoint, mk, ms=ms * 0.72, mfc="none", mec=col,
-                mew=1.4, zorder=5)
-        xy, ha = off[r.cohort]
-        ax.annotate("%s\nP %.2f / rho %.3f" % (r.cohort, r.precision_median, r.rho_endpoint),
-                    (r.precision_median, r.rho_endpoint), textcoords="offset points",
-                    xytext=xy, fontsize=8.0, color=col, ha=ha)
+                mew=0.6364, zorder=5)
+    # v26: numeric labels moved from the crowded point cluster to the empty
+    # lower-left corner (3 colour-matched blocks, same text, min tier 6.4*0.5)
+    for k, (_, r) in enumerate(pts.iterrows()):
+        ax.text(0.015, 0.298 - k * 0.092,
+                "%s\nmedian P %.2f / pooled P %.2f\nrho %.3f"
+                % (r.cohort, r.precision_median, r.precision_pooled, r.rho_endpoint),
+                transform=ax.transAxes, va="top", ha="left", fontsize=3.25,
+                color=style[r.cohort][0], linespacing=1.15)
     ax.set_xlabel("precision (TP / called, measured)")
     ax.set_ylabel("cross-sample Spearman rho (endpoint)")
     ax.set_xlim(0, 1.03)
     ax.set_ylim(0.60, 1.035)
-    ax.set_title("a   rho is flat across a 0.58 -> 0.95 precision range", loc="left", fontsize=11)
-    ax.legend(loc="lower right", fontsize=8.0, frameon=False, ncol=1)
-    ax.grid(alpha=0.18, lw=0.6)
-    ax.text(0.015, 0.975, "filled = median sample,  hollow = pooled",
-            transform=ax.transAxes, va="top", fontsize=7.6, color="#666666")
-    ax.text(0.015, 0.30, "176078: n=23 here (rho needs author CAF>=20);\n"
-            "panel b draws all 26, open = 3 below 20 CAF",
-            transform=ax.transAxes, va="top", fontsize=7.2, color="#777777")
+    ax.set_title("a   rho is flat across a 0.58 -> 0.95 median precision range", loc="left", fontsize=6.0)
+    ax.legend(loc="lower right", fontsize=4.0636, frameon=False, ncol=1)
+    ax.grid(alpha=0.18, lw=0.2727)
+    ax.text(0.015, 0.975, "filled = median over samples,  hollow = pooled",
+            transform=ax.transAxes, va="top", fontsize=3.8591, color="#666666")
 
     # ---------------------------------------------------------------- b
     ax = axes[1]
     rr = np.linspace(0.28, 90.0, 500)
-    ax.plot(rr, np.minimum(1.0, 1 / rr), ":", color=C_GREY, lw=1.7,
+    ax.plot(rr, np.minimum(1.0, 1 / rr), ":", color=C_GREY, lw=0.7727,
             label="upper bound  precision = 1/ratio")
-    ax.axhline(PREC_OK, ls="--", color=C_RED, lw=1.1)
-    ax.axhline(1.0, ls="-", color="#cccccc", lw=0.9)
+    ax.axhline(PREC_OK, ls="--", color=C_RED, lw=0.5)
+    ax.axhline(1.0, ls="-", color="#cccccc", lw=0.4091)
 
-    colors = {"GSE176078": C_ORANGE, "GSE198732": C_GREEN, "CZI/ARTEMIS": C_PURPLE}
-    markers = {"GSE176078": "o", "GSE198732": "s", "CZI/ARTEMIS": "^"}
+    colors = {"GSE176078": C_ORANGE, "GSE198732": C_GREEN, "CZI_TNBC101": C_PURPLE}
+    markers = {"GSE176078": "o", "GSE198732": "s", "CZI_TNBC101": "^"}
     for coh, g in samp.groupby("cohort"):
         if coh == "GSE176078":
             keep = g.a >= 20
-            ax.scatter(g.ratio[keep], g.precision[keep], s=34, color=colors[coh],
-                       marker=markers[coh], alpha=0.75, edgecolor="white", linewidth=0.5,
+            ax.scatter(g.ratio[keep], g.precision[keep], s=7.0248, color=colors[coh],
+                       marker=markers[coh], alpha=0.75, edgecolor="white", linewidth=0.2273,
                        label="%s (n=%d; open = %d below 20 author CAF)"
-                       % (coh, int(keep.sum()), int((~keep).sum())))
-            ax.scatter(g.ratio[~keep], g.precision[~keep], s=40, facecolor="none",
-                       edgecolor=colors[coh], marker=markers[coh], linewidth=1.3, zorder=5)
+                       % (coh, len(g), int((~keep).sum())))
+            ax.scatter(g.ratio[~keep], g.precision[~keep], s=8.2645, facecolor="none",
+                       edgecolor=colors[coh], marker=markers[coh], linewidth=0.5909, zorder=5)
         else:
-            ax.scatter(g.ratio, g.precision, s=34, color=colors[coh], marker=markers[coh],
-                       alpha=0.75, edgecolor="white", linewidth=0.5,
+            ax.scatter(g.ratio, g.precision, s=7.0248, color=colors[coh], marker=markers[coh],
+                       alpha=0.75, edgecolor="white", linewidth=0.2273,
                        label="%s (n=%d)" % (coh, len(g)))
     if czi is not None and len(czi[1]):
         g = czi[1]
-        ax.scatter(g.ratio, g.precision, s=38, color=C_PURPLE, marker="^", alpha=0.55,
-                   edgecolor="white", linewidth=0.5, label="CZI/ARTEMIS (n=%d donors)" % len(g))
+        ax.scatter(g.ratio, g.precision, s=7.8512, color=C_PURPLE, marker="^", alpha=0.55,
+                   edgecolor="white", linewidth=0.2273, label="CZI_TNBC101 (n=%d donors)" % len(g))
 
     n76 = samp[samp.cohort == "GSE176078"]
     fp = (n76.called - n76.tp).sum()
     fn = (n76.a - n76.tp).sum()
-    ax.annotate("GSE176078, all %d sequenced samples://n"
+    ax.annotate("GSE176078, all %d sequenced samples:\n"
                 "%s\n"
                 "pooled P %.3f / R %.3f\n"
                 "FP = %.0f%% of errors; %d/%d have R<1"
                 % (len(n76), a_stats.prec_cut_text(n76.precision),
                    n76.tp.sum() / n76.called.sum(), n76.tp.sum() / n76.a.sum(),
                    100 * fp / (fp + fn), int((n76.recall < 1 - 1e-9).sum()), len(n76)),
-                (2.6, 0.63), fontsize=6.4, color=C_ORANGE, ha="left", va="bottom")
+                (2.6, 0.63), fontsize=3.25, color=C_ORANGE, ha="left", va="bottom")
     n98 = samp[samp.cohort == "GSE198732"]
-    ax.annotate("GSE198732: recall %.2f\n(vertical gap to the bound = missed cells)"
+    ax.annotate("GSE198732: median recall %.2f\n(below parity: gap to the bound = 1 - precision, FP/called)"
                 % n98.recall.median(),
-                (1.45, 0.91), fontsize=8.2, color=C_GREEN, ha="left")
+                (1.45, 0.91), fontsize=3.8591, color=C_GREEN, ha="left")
     ax.set_xscale("log")
     ax.set_xlabel("ratio  =  called / author  (log scale)")
     ax.set_ylabel("precision (TP / called, measured)")
     ax.set_xlim(0.28, 110)
     ax.set_ylim(0, 1.08)
-    ax.set_title("b   Which side of the bound each cohort sits on", loc="left", fontsize=11)
-    ax.legend(loc="lower center", fontsize=7.8, frameon=False)
-    ax.grid(alpha=0.18, lw=0.6, which="both")
+    ax.set_title("b   Which side of the bound each cohort sits on", loc="left", fontsize=6.0)
+    ax.legend(loc="lower left", fontsize=3.9636, frameon=False)
+    ax.grid(alpha=0.18, lw=0.2727, which="both")
 
-    fig.suptitle("A2   Rank concordance survives the annotation failure it cannot see",
-                 x=0.065, ha="left", fontsize=12.5)
+    fig.suptitle("Rank concordance survives the annotation failure it cannot see",
+                 x=0.065, ha="left", fontsize=8.0)
     for ext in (".png", ".pdf"):
-        fig.savefig(os.path.join(FIG, "A2_rho_precision" + ext), dpi=320)
+        fig.savefig(os.path.join(FIG, "A2_rho_precision" + ext), dpi=300)
     plt.close(fig)
     print("DONE ->", FIG)
 

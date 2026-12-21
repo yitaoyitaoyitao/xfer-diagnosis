@@ -1,0 +1,39 @@
+﻿metric,sfrp4,col4a1,note
+n_units,30,30,
+rho_min,-0.2314,-0.0036,
+rho_max,0.9975,0.9956,
+rho_median,0.903,0.8686,
+n_pass_rho_line,20,16,rho >= 0.85
+pearson_rho_vs_precision_pooled,0.2372,0.541,30 单元，描述性
+spearman_rho_vs_precision_pooled,0.1996,0.5115,30 单元，描述性
+tally_pass_pass,18,14,rho >= 0.85 为 pass；pooled precision >= 0.6 为 pass
+tally_pass_fail,2,2,rho >= 0.85 为 pass；pooled precision >= 0.6 为 pass
+tally_fail_pass,7,11,rho >= 0.85 为 pass；pooled precision >= 0.6 为 pass
+tally_fail_fail,3,3,rho >= 0.85 为 pass；pooled precision >= 0.6 为 pass
+tally_disagreement_rate,0.3,0.4333,
+gene_agreement_both_pass,,11,30 单元中两种终点基因的过线判定
+gene_agreement_sfrp4_only,,9,30 单元中两种终点基因的过线判定
+gene_agreement_col4a1_only,,5,30 单元中两种终点基因的过线判定
+gene_agreement_both_fail,,5,30 单元中两种终点基因的过线判定
+spearman_rho_sfrp4_vs_rho_col4a1,,0.3237,30 单元
+median_abs_rho_diff,,0.1083,
+gene_agreement_verdict_flip,,14,30 单元中随终点基因改变而翻转 rho 过线判定的单元数（sfrp4_only + col4a1_only）
+pearson_rho_vs_precision_ruleBC,-0.1302,0.8023,两条聚类规则（ruleB+ruleC；聚类输入为每供者 2000 个高变基因），n=12，描述性
+pearson_rho_vs_precision_ruleA,0.0534,0.047,基线规则 ruleA（四区室打分），n=6，描述性
+pearson_rho_vs_precision_noncluster,0.3242,0.5185,非聚类三规则（ruleA+两条单标记），n=18，描述性
+spearman_rho_vs_precision_noncluster,0.29,0.2962,非聚类三规则（ruleA+两条单标记），n=18，描述性
+identity_max_abs_residual,9.38e-07,9.69e-07,p̃ = w·p_tp + (1−w)·q 的复算残差上限
+identity_n_combinations,1459,1459,肺/胰腺/结肠三队列中有 p_tp 与 q 的供者×规则组合数（与冻结的 1459 同口径）
+identity_n_combinations_all6,1808,1808,六队列同口径组合数
+lung_ruleA_rho_obs,0.4679,0.7893,
+lung_ruleA_rho_if_q_const,0.4857,0.7893,把 q 冻结到合并值后
+lung_ruleA_rho_if_k_const,0.9286,0.9857,把 k 冻结到合并值后
+median_sd_d_over_sd_p,0.5234,0.5217,30 单元的中位数
+col4a1_in_hvg_donors,,337,COL4A1 入选 ruleB/ruleC 高变基因集的供者数（390 中）
+col4a1_in_hvg_fraction,,0.8641,
+GSE176078_state_contrast_reference_fold,1.07,1.0334,
+GSE176078_state_contrast_observed_fold,1.5167,0.9946,
+GSE176078_state_contrast_bias_log2,0.5033,-0.0552,
+GSE198732_state_contrast_reference_fold,1.0197,0.9793,
+GSE198732_state_contrast_observed_fold,1.3351,0.9304,
+GSE198732_state_contrast_bias_log2,0.3888,-0.0738,

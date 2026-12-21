@@ -1,0 +1,9 @@
+﻿metric,value,note
+sfrp4_pearson_without_ruleC,0.1951,"Pearson rho(SFRP4) vs pooled precision, 24 units without ruleC"
+sfrp4_spearman_without_ruleC,0.0609,"Spearman rho(SFRP4) vs pooled precision, same 24 units"
+kidney_ruleA_called_share,0.5054,kidney ruleA: sum called / sum N across donors
+kidney_ruleA_author_share,0.7495,kidney ruleA: sum author / sum N across donors
+kidney_ruleA_donors_over_parity,63,kidney ruleA donors with called_i + author_i > N_i (of 73)
+pbmc_ruleC_called_share,0.9443,PBMC ruleC: sum called / sum N across donors
+pbmc_ruleC_author_share,0.7075,PBMC ruleC: sum author / sum N across donors
+pbmc_ruleC_donors_over_parity,966,PBMC ruleC donors with called_i + author_i > N_i (of 975)

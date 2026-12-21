@@ -1,0 +1,42 @@
+﻿metric,value,note
+pooled_pass_pass_n,18,pooled criterion: number of units in cell pass_pass
+pooled_pass_fail_n,2,pooled criterion: number of units in cell pass_fail
+pooled_fail_pass_n,7,pooled criterion: number of units in cell fail_pass
+pooled_fail_fail_n,3,pooled criterion: number of units in cell fail_fail
+median_pass_pass_n,17,median criterion: number of units in cell pass_pass
+median_pass_fail_n,3,median criterion: number of units in cell pass_fail
+median_fail_pass_n,7,median criterion: number of units in cell fail_pass
+median_fail_fail_n,3,median criterion: number of units in cell fail_fail
+median_pass_fail_czi_tnbc101_markercol1a1_precision,0.5918,median-precision criterion: CZI_TNBC101 markerCOL1A1 median precision
+median_pass_fail_czi_tnbc101_markercol1a1_rho,0.8695,median-precision criterion: CZI_TNBC101 markerCOL1A1 endpoint rho
+median_pass_fail_gse176078_rulea_precision,0.5817,median-precision criterion: GSE176078 ruleA median precision
+median_pass_fail_gse176078_rulea_rho,0.9348,median-precision criterion: GSE176078 ruleA endpoint rho
+median_pass_fail_gse176078_ruleb_precision,0.5929,median-precision criterion: GSE176078 ruleB median precision
+median_pass_fail_gse176078_ruleb_rho,0.8864,median-precision criterion: GSE176078 ruleB endpoint rho
+criterion_discordant_units,5,units whose four-cell classification differs between pooled and median criteria
+pooled_pass_fail_gse176078_col1a1_rho,0.9071,pooled criterion: GSE176078 COL1A1 endpoint rho
+pooled_pass_fail_gse176078_col1a1_precision,0.5393,pooled criterion: GSE176078 COL1A1 pooled precision
+loo_drop_ruleB_pass_fail,1,pass_fail units after dropping ruleB (pooled criterion; 24 units)
+loo_drop_col1a1_pass_fail,1,pass_fail units after dropping markerCOL1A1 (pooled criterion; 24 units)
+loo_drop_both_pass_fail,0,"pass_fail units after dropping markerCOL1A1,ruleB (pooled criterion; 18 units)"
+loo_drop_both_median_pass_fail,1,"pass_fail units after dropping markerCOL1A1,ruleB (median criterion; 18 units)"
+lung_celltypist_recall,0.8216,lung CellTypist pooled recall (18 donors)
+lung_celltypist_precision,0.8783,lung CellTypist pooled precision (18 donors)
+lung_ruleA_recall,0.9747,lung local ruleA pooled recall (18 donors)
+colon_celltypist_recall,0.7327,colon CellTypist pooled recall (535 donors)
+colon_celltypist_precision,0.965,colon CellTypist pooled precision (535 donors)
+colon_ruleA_recall,0.9511,colon local ruleA pooled recall (535 donors)
+adult_fasolino_pairs,15,AdultFasolino: number of pairs entering rho
+adult_fasolino_recall,0.3744,AdultFasolino: pooled recall of CellTypist
+adult_tosti_pairs,15,AdultTosti: number of pairs entering rho
+adult_tosti_recall,0.9306,AdultTosti: pooled recall of CellTypist
+adult_muraro_pairs,12,AdultMuraro: number of pairs entering rho
+adult_muraro_recall,0.1092,AdultMuraro: pooled recall of CellTypist
+adult_combined_pairs,15,AdultCombined: number of pairs entering rho
+adult_combined_recall,0.9964,AdultCombined: pooled recall of CellTypist
+fetal_pairs,14,Fetal: number of pairs entering rho
+fetal_recall,0.743,Fetal: pooled recall of CellTypist
+adult_tosti_precision,0.7361,AdultTosti: pooled precision of CellTypist
+adult_muraro_rho,0.9152,"AdultMuraro: rho(author, CellTypist)"
+adult_muraro_called,254,AdultMuraro: number of cells called by CellTypist
+pancreas_ruleA_recall,0.7743,31f657dc local ruleA pooled recall (19 donors)

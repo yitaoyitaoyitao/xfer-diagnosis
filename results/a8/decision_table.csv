@@ -1,16 +1,16 @@
 ﻿dataset,organ,condition,rule,rule_name,n_donors,rho_endpoint,pass_endpoint,precision_pooled,usable_precision,class_endpoint,rho_comp,pass_comp,class_comp
 01ff5cf0,lung,adjacent normal (tumour-adjacent lung),ruleA,双轨·细胞级(argmax+0.05),15,0.4679,0,0.7528,1,fail_pass,0.925,1,pass_pass
-01ff5cf0,lung,adjacent normal (tumour-adjacent lung),ruleB,双轨·簇级,15,0.6835,0,0.848,1,fail_pass,0.9341,1,pass_pass
+01ff5cf0,lung,adjacent normal (tumour-adjacent lung),ruleB,双轨·簇级,15,0.6835,0,0.848,1,fail_pass,0.9464,1,pass_pass
 01ff5cf0,lung,adjacent normal (tumour-adjacent lung),ruleC,聚类后 bulk 相关,15,0.5714,0,0.8419,1,fail_pass,0.9393,1,pass_pass
 01ff5cf0,lung,adjacent normal (tumour-adjacent lung),markerCOL1A1,单标记 COL1A1>=1,15,0.0393,0,0.2094,0,fail_fail,0.1107,0,fail_fail
 01ff5cf0,lung,adjacent normal (tumour-adjacent lung),markerPDGFRA,单标记 PDGFRA>=1,15,0.8571,1,0.911,1,pass_pass,0.9286,1,pass_pass
 05a8c945,colon,tumour (primary colorectal cancer),ruleA,双轨·细胞级(argmax+0.05),285,0.9829,1,0.8424,1,pass_pass,0.9674,1,pass_pass
-05a8c945,colon,tumour (primary colorectal cancer),ruleB,双轨·簇级,285,0.9452,1,0.7763,1,pass_pass,0.7509,0,fail_pass
-05a8c945,colon,tumour (primary colorectal cancer),ruleC,聚类后 bulk 相关,285,0.9576,1,0.9511,1,pass_pass,0.9708,1,pass_pass
+05a8c945,colon,tumour (primary colorectal cancer),ruleB,双轨·簇级,285,0.9452,1,0.7763,1,pass_pass,0.7526,0,fail_pass
+05a8c945,colon,tumour (primary colorectal cancer),ruleC,聚类后 bulk 相关,285,0.9576,1,0.9511,1,pass_pass,0.964,1,pass_pass
 05a8c945,colon,tumour (primary colorectal cancer),markerCOL1A1,单标记 COL1A1>=1,285,0.9725,1,0.782,1,pass_pass,0.9508,1,pass_pass
 05a8c945,colon,tumour (primary colorectal cancer),markerPDGFRA,单标记 PDGFRA>=1,285,0.879,1,0.9111,1,pass_pass,0.9181,1,pass_pass
 31f657dc,pancreas,normal (adult),ruleA,双轨·细胞级(argmax+0.05),12,0.8462,0,0.2701,0,fail_fail,0.4196,0,fail_fail
-31f657dc,pancreas,normal (adult),ruleB,双轨·簇级,12,0.9394,1,0.1348,0,pass_fail,0.2727,0,fail_fail
+31f657dc,pancreas,normal (adult),ruleB,双轨·簇级,12,0.9394,1,0.1348,0,pass_fail,0.5569,0,fail_fail
 31f657dc,pancreas,normal (adult),ruleC,聚类后 bulk 相关,12,0.9091,1,0.8614,1,pass_pass,0.5175,0,fail_pass
 31f657dc,pancreas,normal (adult),markerCOL1A1,单标记 COL1A1>=1,12,0.7566,0,0.5113,0,fail_fail,0.6923,0,fail_fail
 31f657dc,pancreas,normal (adult),markerPDGFRA,单标记 PDGFRA>=1,12,-0.2314,0,0.7493,1,fail_pass,0.7483,0,fail_pass

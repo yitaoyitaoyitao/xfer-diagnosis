@@ -2,10 +2,7 @@
 
 > 目标期刊：**Genome Biology**（BMC / Springer Nature 格式）。
 > Genome Biology 要求 Research 类型稿件包含 `Declarations` 一节，含下列全部子标题。
-> `⟨…⟩` 为待确认内容。本文档只写能从项目产物核实的部分；无法核实的事实留占位，需要本人确认。
-
-## 写作自检（元信息区，以下不参与编号判定）
-
+> 单作者稿：作者、通讯作者为 Xiutao Lu；Competing interests、Funding、Authors' contributions 与 LLM 使用声明已按作者确认填写。仍待投稿前补齐 GitHub commit hash 与本次修订的 Zenodo DOI（资料可用性一节两处 `⟨…⟩`）。
 
 ---
 
@@ -13,11 +10,8 @@
 
 Not applicable. This study re-analyses publicly available, de-identified single-cell datasets. No new
 human participants or animals were involved, and no new specimens were collected. The original studies'
-ethics approvals and consent procedures are reported in the source publications cited in Methods 4.1
-(refs [14]–[18]).
-
-> *待确认*：结肠与肺队列来自 CELLxGENE，其原始伦理声明需按数据集页面核对；若期刊要求逐数据集列出，
-> 需补一张「数据集 → 原始伦理批号/来源」对照表。
+ethics approvals and consent procedures are reported in the source publications cited in Methods 4.1 and 4.7
+(refs [14]–[18], [40], [41]).
 
 ## Consent for publication
 
@@ -25,76 +19,48 @@ Not applicable. No individual-level identifying information is reported.
 
 ## Availability of data and materials
 
-All datasets analysed are public and are cited in Methods 4.1 with their accession identifiers
-(CELLxGENE collection IDs `05a8c945`, `01ff5cf0`, `31f657dc`, `CZI_TNBC101`; GEO series `GSE176078`,
-`GSE198732`). No new data were generated.
+All datasets analysed are public and are cited in Methods 4.1 and 4.7 with their dataset identifiers
+(CELLxGENE dataset identifiers `05a8c945` = `4a8b9568-965e-46b8-a427-baab6bf018e5`,
+`01ff5cf0` = `229e74ee-9b3e-4ab2-bddb-9eccbac85b48`, `31f657dc` = `30747cff-bc75-41f1-8d64-e6144075ff5a`,
+`CZI_TNBC101` = `af8c4fce-4c63-4671-b339-91a383cf36f6`; GEO series `GSE176078`, `GSE198732`;
+second-lineage files pinned by CELLxGENE dataset versions `08648660-9898-4644-a9a1-ff3a159a0041`
+and `1e44db10-b572-46cc-adae-dcc7acd44ca6`). No new data were generated.
 
-Derived tables supporting every number in the text are provided as Additional files 1–5 (Methods 5.1).
+Derived tables and supplementary figure supporting every number in the text are provided as Additional files 1–7 (Section 5.1).
 The analysis code is plain Python and is openly available at
-https://github.com/yitaoyitaoyitao/xfer-diagnosis, archived at Zenodo (DOI: 10.5281/zenodo.25313950;
-concept DOI for all versions: 10.5281/zenodo.25238310). Raw input data (~43 GB) and intermediate `.h5ad`
+https://github.com/yitaoyitaoyitao/xfer-diagnosis (code commit ⟨to be inserted at submission⟩); the
+earlier release v1.1.0 is archived at Zenodo (DOI: 10.5281/zenodo.25313950; concept DOI for all versions:
+10.5281/zenodo.25238310), and the revision analysed here at doi:⟨Zenodo DOI for this revision⟩. Raw
+input data (~43 GB) and intermediate `.h5ad`
 files are not redistributed; download links and checksums are given in the repository README.
-
-> *投稿前确认*：仓库已公开、README 含下载链接与校验和；Zenodo v1.1.0（DOI 10.5281/zenodo.25313950，2026-12-17 发布）归档内容与本稿代码/结果版本一致（248 断言 / 247 文件；文件 md5 `41aadaae…`）。
 
 ## Competing interests
 
-⟨待确认⟩。若全部作者无利益冲突，写：
-
-> The authors declare that they have no competing interests.
-
-> *需自查*：是否有试剂/软件厂商资助、是否与单细胞注释工具（如 CellTypist 的维护方）存在咨询或资助关系。
-> 本文评测了 CellTypist，若与该工具有任何关联需主动披露。
+The author declares that they have no competing interests.
 
 ## Funding
 
-⟨待填：资助项目名称与编号⟩。若无可写：
-
-> This work received no specific grant from any funding agency in the public, commercial, or
-> not-for-profit sectors.
+This work received no specific grant from any funding agency in the public, commercial, or
+not-for-profit sectors.
 
 ## Authors' contributions
 
-⟨待确认⟩。建议按以下模板分配：
+Xiutao Lu conceived and designed the study, curated the public datasets, performed the analyses,
+developed the code, prepared the figures, interpreted the results, and wrote and revised the manuscript.
+The author read and approved the final manuscript.
 
-| 贡献项 | 作者 |
-|---|---|
-| Conceptualization | ⟨…⟩ |
-| Data curation | ⟨…⟩ |
-| Formal analysis | ⟨…⟩ |
-| Methodology | ⟨…⟩ |
-| Software | ⟨…⟩ |
-| Validation | ⟨…⟩ |
-| Visualization | ⟨…⟩ |
-| Writing – original draft | ⟨…⟩ |
-| Writing – review & editing | ⟨…⟩ |
-| Supervision | ⟨…⟩ |
-
-> Genome Biology 使用 CRediT 分类法；投稿系统会要求逐人勾选。
+CRediT roles: Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Software,
+Validation, Visualization, Writing – original draft, Writing – review & editing.
 
 ## Acknowledgements
 
-⟨待填⟩。本次分析使用了 CELLxGENE 与 GEO 的公开数据集，建议致谢原始数据生产团队；
-
-> We thank the authors of the six source cohorts for making their annotations and count matrices
-> publicly available, and the CELLxGENE and GEO teams for data curation.
+The author thanks the authors of the source cohorts and datasets for making their annotations and count
+matrices publicly available, and the CELLxGENE and GEO teams for data curation.
 
 ## Use of large language models
 
-⟨待确认⟩。若使用过 AI 辅助写作或代码生成，须在 Methods 中说明。建议表述：
-
-> ⟨No generative AI tool was used / The following tools were used: …⟩. All numerical results were
-> produced by the analysis scripts listed in Methods 4.6 and verified against the recorded output
-> tables; no numerical value in the text was generated by a language model.
-
----
-
-## 期刊政策自查（投稿前逐条打勾）
-
-- [ ] 通讯作者 ORCID 已提供
-- [ ] 全体作者已批准投稿（Cover letter 需声明）
-- [ ] 内容未在他处发表或投稿（Cover letter 需声明）
-- [ ] 数据可得性声明已写（GitHub 仓库与 Zenodo DOI 已写入本节与 Methods 5）
-- [x] 图件 alt text 已提供（6 条图注下方均有 `Alt text:`，并收入投稿主文件 Figure legends 段）
-- [x] 图片分辨率 ≥ 300 dpi（现有 PDF 为 fonttype 42 矢量，PNG 为 300 dpi，符合）
-- [x] 参考文献格式已按 Genome Biology / BMC 风格排版（前 6 位作者 + et al.、期刊缩写斜体加句点、年份;卷:页；2026-12-17）
+WorkBuddy (an AI agent harness) and the DeepSeek model were used to assist with code development and
+debugging and with language editing of the manuscript. All numerical results were produced by the
+analysis scripts described in Methods 4.6 and verified against the recorded output tables; no numerical
+value in the text was generated by a language model. The author reviewed all AI-assisted output and takes
+full responsibility for the content.

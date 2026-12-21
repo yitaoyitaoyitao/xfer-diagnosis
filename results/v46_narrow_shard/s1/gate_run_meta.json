@@ -1,0 +1,109 @@
+{
+  "generated": "2026-12-21T15:02:07",
+  "seed": 0,
+  "min_fib": 20,
+  "min_nonfib": 100,
+  "truth_regex": "fibroblast|fibro|myofibroblast|caf",
+  "bulk_r": 0.8,
+  "marker_rules": {
+    "COL1A1": 1.0,
+    "PDGFRA": 1.0
+  },
+  "blas_threads_rule_b": 1,
+  "env_omp_num_threads": "1",
+  "compartment_genes": {
+    "fib": [
+      "COL1A1",
+      "COL1A2",
+      "COL3A1",
+      "COL6A1",
+      "DCN",
+      "LUM",
+      "PDGFRA",
+      "FN1",
+      "FBLN1"
+    ],
+    "immune": [
+      "PTPRC",
+      "CD3D",
+      "CD3E",
+      "CD2",
+      "MS4A1",
+      "CD14",
+      "LYZ",
+      "NKG7",
+      "CD68"
+    ],
+    "endo": [
+      "PECAM1",
+      "CDH5",
+      "VWF",
+      "CLDN5",
+      "EGFL7"
+    ],
+    "epi": [
+      "EPCAM",
+      "KRT8",
+      "KRT18",
+      "KRT19",
+      "KRT5",
+      "KRT14",
+      "MUC1"
+    ]
+  },
+  "audit_genes": {
+    "fib": [
+      "COL5A1",
+      "COL5A2",
+      "COL8A1",
+      "PDGFRB",
+      "MFAP4",
+      "THY1",
+      "ELN"
+    ],
+    "immune": [
+      "CD3G",
+      "CD247",
+      "CD79A",
+      "CD79B",
+      "AIF1",
+      "TYROBP",
+      "C1QA",
+      "ITGAM"
+    ],
+    "endo": [
+      "FLT1",
+      "KDR",
+      "ESAM",
+      "RAMP2",
+      "SOX17"
+    ],
+    "epi": [
+      "KRT7",
+      "KRT10",
+      "KRT13",
+      "SFN",
+      "CEACAM6",
+      "TFF1",
+      "ELF3",
+      "KRT15"
+    ]
+  },
+  "purity_off_genes_n": "COMPARTMENT immune+endo+epi 的并集（逐基因 log1p(CP10K)>=1）",
+  "python": "3.10.22",
+  "anndata": "0.11.4",
+  "scanpy": "1.10.4",
+  "numpy": "2.0.2",
+  "datasets": [
+    {
+      "dataset": "05a8c945",
+      "counts_from": "backed",
+      "n_obs": 3790266,
+      "n_vars": 28127,
+      "n_donors_total": 588,
+      "n_fib_total": 130138,
+      "donors_run": 98
+    }
+  ],
+  "elapsed_sec": 1147.5
+}

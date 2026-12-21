@@ -44,6 +44,23 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+plt.rcParams["font.size"] = 5.0
+# v27: canvas width 6.0 in; _S = 6.0 / old width.  Every point-measured
+# quantity below follows the canvas, so the paper figure is identical to v26.
+_S = 6.0 / 13
+plt.rcParams.update({
+    "lines.linewidth": 0.75, "lines.markersize": 2.5,
+    "patch.linewidth": 0.45, "axes.linewidth": 0.36,
+    "axes.labelpad": 1.8, "axes.titlepad": 2.5,
+    "xtick.major.size": 1.5, "ytick.major.size": 1.5,
+    "xtick.minor.size": 0.85, "ytick.minor.size": 0.85,
+    "xtick.major.width": 0.36, "ytick.major.width": 0.36,
+    "xtick.minor.width": 0.36, "ytick.minor.width": 0.36,
+    "xtick.major.pad": 3.5 * _S, "ytick.major.pad": 3.5 * _S,
+    "xtick.minor.pad": 3.4 * _S, "ytick.minor.pad": 3.4 * _S,
+    "grid.linewidth": 0.8 * _S, "hatch.linewidth": 1.0 * _S,
+})
+
 RNG_SEED = 0
 N_REP = 300
 RHO_PASS = 0.85
@@ -327,7 +344,7 @@ C_BLUE, C_ORANGE, C_GREY, C_GREEN = "#2f6db5", "#d9822b", "#8a8f98", "#3f8f5b"
 
 
 def figure(c76o, c76u, c98u, het, obs, cs=None, c76oN=None, c98uN=None, hetN=None):
-    fig, axes = plt.subplots(2, 2, figsize=(13.0, 10.8))
+    fig, axes = plt.subplots(2, 2, figsize=(6.0, 4.5))
     fig.subplots_adjust(left=0.085, right=0.975, top=0.915, bottom=0.090,
                         wspace=0.26, hspace=0.34)
     r76 = obs[obs.cohort == "GSE176078"].iloc[0]
@@ -336,118 +353,118 @@ def figure(c76o, c76u, c98u, het, obs, cs=None, c76oN=None, c98uN=None, hetN=Non
     ax = axes[0, 0]
     ax.fill_between(c76o.level, c76o.rho_endpoint_lo, c76o.rho_endpoint_hi,
                     color=C_BLUE, alpha=0.20, lw=0)
-    ax.plot(c76o.level, c76o.rho_endpoint_median, "-o", color=C_BLUE, ms=4.5, lw=2.0,
+    ax.plot(c76o.level, c76o.rho_endpoint_median, "-o", color=C_BLUE, ms=2.0769, lw=0.9231,
             label="uniform k (upper envelope of rho)")
     if cs is not None:
         s_lab = cs["sigma"].iloc[0]
-        ax.plot(cs.level, cs.rho_endpoint_median, "--", color="#7a4fa3", lw=1.8,
+        ax.plot(cs.level, cs.rho_endpoint_median, "--", color="#7a4fa3", lw=0.8308,
                 label="same amount of error, sigma = %.2f (uneven)" % s_lab)
-    ax.axhline(RHO_PASS, ls="--", color=C_GREY, lw=1.2)
-    ax.text(0.45, RHO_PASS + 0.014, "conventional pass line  rho = 0.85", fontsize=9, color=C_GREY)
+    ax.axhline(RHO_PASS, ls="--", color=C_GREY, lw=0.5538)
+    ax.text(0.45, RHO_PASS + 0.014, "working line  rho = 0.85", fontsize=4.5738, color=C_GREY)
     if c76oN is not None:
-        ax.plot(c76oN.level, c76oN.rho_endpoint_median, ":", color="#444444", lw=1.9,
+        ax.plot(c76oN.level, c76oN.rho_endpoint_median, ":", color="#444444", lw=0.8769,
                 label="+ cell-sampling noise (k=0 floor %.2f)" % c76oN.rho_endpoint_median.iloc[0])
-    ax.plot(r76.k_implied, r76.rho_endpoint, "*", ms=16, color=C_ORANGE, zorder=6,
+    ax.plot(r76.k_implied, r76.rho_endpoint, "*", ms=7.3846, color=C_ORANGE, zorder=6,
             label="observed GSE176078  (k=%.2f, rho=%.3f)" % (r76.k_implied, r76.rho_endpoint))
     ax.set_xlabel("dilution factor k   (false positives = k x true positives)")
     ax.set_ylabel("cross-sample Spearman rho (endpoint)")
     ax.set_xlim(-0.03, 1.0)
     ax.set_ylim(0.60, 1.02)
-    ax.set_title("a   Rank concordance is blind to uniform over-calling", loc="left", fontsize=11)
-    ax.legend(loc="lower left", fontsize=8.0, frameon=False)
-    ax.grid(alpha=0.18, lw=0.6)
+    ax.set_title("a   Rank concordance is blind to uniform over-calling", loc="left", fontsize=6.0)
+    ax.legend(loc="lower left", fontsize=4.0662, frameon=False)
+    ax.grid(alpha=0.18, lw=0.2769)
 
     ax = axes[0, 1]
     ax.fill_between(c76o.level, c76o.precision_p05, c76o.precision_p95,
                     color=C_BLUE, alpha=0.15, lw=0)
-    ax.plot(c76o.level, c76o.precision_median, "-o", color=C_BLUE, ms=4.5, lw=2.0,
+    ax.plot(c76o.level, c76o.precision_median, "-o", color=C_BLUE, ms=2.0769, lw=0.9231,
             label="simulated precision (median)")
     kk = np.linspace(0, 0.97, 200)
-    ax.plot(kk, 1 / (1 + kk), ls=":", color=C_GREY, lw=1.7, label="analytical bound 1/(1+k)")
-    ax.plot(r76.k_implied, r76.precision_median, "*", ms=16, color=C_ORANGE, zorder=6,
+    ax.plot(kk, 1 / (1 + kk), ls=":", color=C_GREY, lw=0.7846, label="analytical bound 1/(1+k)")
+    ax.plot(r76.k_implied, r76.precision_median, "*", ms=7.3846, color=C_ORANGE, zorder=6,
             label="observed GSE176078  (measured %.3f)" % r76.precision_median)
-    ax.axhline(0.60, ls="--", color="#b03a2e", lw=1.2)
-    ax.text(0.03, 0.615, "precision = 0.60", fontsize=9, color="#b03a2e")
+    ax.axhline(0.60, ls="--", color="#b03a2e", lw=0.5538)
+    ax.text(0.03, 0.615, "precision = 0.60", fontsize=4.5738, color="#b03a2e")
     ax.set_xlabel("dilution factor k")
     ax.set_ylabel("per-sample precision (median)")
     ax.set_xlim(-0.03, 1.0)
     ax.set_ylim(0, 1.03)
-    ax.set_title("b   ...while precision collapses as 1/(1+k)", loc="left", fontsize=11)
-    ax.legend(loc="lower left", fontsize=8.2, frameon=False)
-    ax.grid(alpha=0.18, lw=0.6)
+    ax.set_title("b   ...while precision collapses as 1/(1+k)", loc="left", fontsize=6.0)
+    ax.legend(loc="lower left", fontsize=4.1677, frameon=False)
+    ax.grid(alpha=0.18, lw=0.2769)
 
     ax = axes[1, 0]
-    ax.plot(c76o.precision_median, c76o.recall_median, "-o", color=C_BLUE, ms=4.0, lw=2.0,
+    ax.plot(c76o.precision_median, c76o.recall_median, "-o", color=C_BLUE, ms=1.8462, lw=0.9231,
             label="over-calling (k: 0 -> 0.95)")
-    ax.plot(c98u.precision_median, c98u.recall_median, "-s", color=C_GREEN, ms=4.0, lw=2.0,
+    ax.plot(c98u.precision_median, c98u.recall_median, "-s", color=C_GREEN, ms=1.8462, lw=0.9231,
             label="under-calling (r: 1 -> 0.05)")
     r95 = _at(c76o, 0.95)
     r50 = _at(c76o, 0.50)
     ax.annotate("k=0.95\nP 0.51", (r95.precision_median, 1.0),
-                textcoords="offset points", xytext=(-16, -40), fontsize=7.5, color=C_BLUE)
+                textcoords="offset points", xytext=(-7.3846, -18.4615), fontsize=3.8123, color=C_BLUE)
     ax.annotate("k=0.50\nP 0.67", (r50.precision_median, 1.0),
-                textcoords="offset points", xytext=(-6, -70), fontsize=7.5, color=C_BLUE)
+                textcoords="offset points", xytext=(-2.7692, -32.3077), fontsize=3.8123, color=C_BLUE)
     u30 = _at(c98u, 0.30)
     u05 = _at(c98u, 0.05)
     ax.annotate("r=0.30", (1.0, u30.recall_median), textcoords="offset points",
-                xytext=(-40, 5), fontsize=7.5, color=C_GREEN)
+                xytext=(-18.4615, 2.3077), fontsize=3.8123, color=C_GREEN)
     ax.annotate("r=0.05", (1.0, u05.recall_median), textcoords="offset points",
-                xytext=(-40, 8), fontsize=7.5, color=C_GREEN)
-    ax.text(0.02, 1.135, "rho = 1.00 by construction (deterministic TP arm)", fontsize=8.4,
+                xytext=(-18.4615, 3.6923), fontsize=3.8123, color=C_GREEN)
+    ax.text(0.02, 1.135, "rho = 1.00 by construction (deterministic TP arm)", fontsize=4.2692,
             color="#444444")
     if c76oN is not None:
         ax.text(0.02, 1.075, "with cell-sampling noise the floor is rho = %.2f"
-                % c76oN.rho_endpoint_median.iloc[0], fontsize=7.6, color="#666666")
+                % c76oN.rho_endpoint_median.iloc[0], fontsize=3.8631, color="#666666")
     else:
         ax.text(0.02, 1.075, "observed points use measured TP (author x gate intersection)",
-                fontsize=7.6, color="#666666")
-    ax.plot(r76.precision_median, r76.recall_median, "*", ms=16, color=C_ORANGE, zorder=6)
+                fontsize=3.8631, color="#666666")
+    ax.plot(r76.precision_median, r76.recall_median, "*", ms=7.3846, color=C_ORANGE, zorder=6)
     ax.annotate("GSE176078\nP %.2f / R %.2f" % (r76.precision_median, r76.recall_median),
                 (r76.precision_median, r76.recall_median),
-                textcoords="offset points", xytext=(10, -30), fontsize=8.0, color=C_ORANGE,
+                textcoords="offset points", xytext=(4.6154, -13.8462), fontsize=4.0662, color=C_ORANGE,
                 ha="left")
-    ax.plot(r98.precision_median, r98.recall_median, "D", ms=9, color=C_ORANGE, zorder=6)
+    ax.plot(r98.precision_median, r98.recall_median, "D", ms=4.1538, color=C_ORANGE, zorder=6)
     ax.annotate("GSE198732\nP %.2f / R %.2f" % (r98.precision_median, r98.recall_median),
                 (r98.precision_median, r98.recall_median),
-                textcoords="offset points", xytext=(-12, -30), fontsize=8.0, color=C_ORANGE,
+                textcoords="offset points", xytext=(-5.5385, -13.8462), fontsize=4.0662, color=C_ORANGE,
                 ha="right")
     ax.set_xlabel("precision (TP / called, measured)")
     ax.set_ylabel("recall (TP / author)")
     ax.set_xlim(0, 1.10)
     ax.set_ylim(0, 1.20)
-    ax.set_title("c   Two cohorts, opposite failure directions, both pass rho", loc="left", fontsize=11)
-    ax.legend(loc="lower left", fontsize=8.2, frameon=False)
-    ax.grid(alpha=0.18, lw=0.6)
+    ax.set_title("c   Two cohorts, opposite failure directions, both pass rho", loc="left", fontsize=6.0)
+    ax.legend(loc="lower left", fontsize=4.1677, frameon=False)
+    ax.grid(alpha=0.18, lw=0.2769)
 
     ax = axes[1, 1]
     for kb, col, lab in ((0.72, C_BLUE, "k = 0.72  (GSE176078 level)"),
                          (0.05, C_GREEN, "k = 0.05  (near-clean level)")):
         h = het[np.isclose(het.kbar, kb)].sort_values("sigma")
         ax.fill_between(h.sigma, h.rho_endpoint_lo, h.rho_endpoint_hi, color=col, alpha=0.12, lw=0)
-        ax.plot(h.sigma, h.rho_endpoint_median, "--", ms=3.5, lw=1.4, color=col,
+        ax.plot(h.sigma, h.rho_endpoint_median, "--", ms=1.6154, lw=0.6462, color=col,
                 label=lab + "  analytic")
     if hetN is not None:
         hN = hetN[np.isclose(hetN.kbar, 0.72)].sort_values("sigma")
         ax.fill_between(hN.sigma, hN.rho_endpoint_lo, hN.rho_endpoint_hi,
                         color=C_BLUE, alpha=0.16, lw=0)
-        ax.plot(hN.sigma, hN.rho_endpoint_median, "-o", ms=4.0, lw=2.0, color=C_BLUE,
+        ax.plot(hN.sigma, hN.rho_endpoint_median, "-o", ms=1.8462, lw=0.9231, color=C_BLUE,
                 label="k = 0.72  with TP sampling noise")
-    ax.axhline(RHO_PASS, ls="--", color=C_GREY, lw=1.2)
-    ax.axhline(r76.rho_endpoint, ls=":", color=C_ORANGE, lw=1.5)
+    ax.axhline(RHO_PASS, ls="--", color=C_GREY, lw=0.5538)
+    ax.axhline(r76.rho_endpoint, ls=":", color=C_ORANGE, lw=0.6923)
     ax.text(0.02, r76.rho_endpoint + 0.012, "observed rho = %.3f" % r76.rho_endpoint,
-            fontsize=9, color=C_ORANGE)
+            fontsize=4.5738, color=C_ORANGE)
     ax.set_xlabel("cross-sample dispersion of k  (sigma, log-normal)")
     ax.set_ylabel("cross-sample Spearman rho (endpoint)")
     ax.set_xlim(-0.02, 0.82)
     ax.set_ylim(0.55, 1.02)
-    ax.set_title("d   Inverting rho: how uneven must the error be to lower it?", loc="left", fontsize=11)
-    ax.legend(loc="lower left", fontsize=8.2, frameon=False)
-    ax.grid(alpha=0.18, lw=0.6)
+    ax.set_title("d   Inverting rho: how uneven must the error be to lower it?", loc="left", fontsize=6.0)
+    ax.legend(loc="lower left", fontsize=4.1677, frameon=False)
+    ax.grid(alpha=0.18, lw=0.2769)
 
-    fig.suptitle("A3   Uniform dilution keeps the endpoint ranking while destroying the annotation domain",
-                 x=0.085, ha="left", fontsize=12.5)
+    fig.suptitle("Uniform dilution keeps the endpoint ranking while destroying the annotation domain",
+                 x=0.085, ha="left", fontsize=8.0)
     for ext in (".png", ".pdf"):
-        fig.savefig(os.path.join(FIG, "A3_dilution" + ext), dpi=320)
+        fig.savefig(os.path.join(FIG, "A3_dilution" + ext), dpi=300)
     plt.close(fig)
 
 

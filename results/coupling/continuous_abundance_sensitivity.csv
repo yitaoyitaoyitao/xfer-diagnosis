@@ -1,0 +1,3 @@
+cohort,n_donors,x_gap_high_minus_low,ols_slope,ols_boot_sd,ols_ci_lo,ols_ci_hi,ols_n_valid,ts_slope,ts_boot_sd,ts_ci_lo,ts_ci_hi,ts_n_valid,beta_q35,beta_q50,beta_q65,implied_compression_ols,measured_compression,n_boot,seed,ci_level
+GSE176078,23,1.480441,-0.230291,0.086968,-0.377521,-0.043770,10000,-0.115949,0.081011,-0.316171,0.012295,10000,-0.182245,-0.157507,-0.196958,0.711107,0.729779,10000,0,0.95
+GSE198732,26,1.136180,-0.376037,0.065518,-0.527760,-0.273722,10000,-0.423436,0.093510,-0.629390,-0.276143,10000,-0.232717,-0.245682,-0.228415,0.652303,0.611792,10000,0,0.95

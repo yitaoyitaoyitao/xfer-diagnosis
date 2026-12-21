@@ -2,26 +2,28 @@
 
 **Title**
 
-A rank correlation above threshold does not certify that an annotated compartment is fit for quantitative use
+High donor-level rank concordance can conceal annotation error and quantitative bias in single-cell compartments
 
-**Running title:** No cheap certificate for compartment transfer
+**Running title:** Rank concordance conceals annotation error
 
 **Authors**
 
-Xiutao Lu¹, ⟨Author 2 given name family name⟩¹, ⟨Author 3 given name family name⟩², …
+Xiutao Lu¹
 
 **Affiliations**
 
-¹ ⟨Department⟩, The University of Hong Kong, Hong Kong, China
-² ⟨Department, Institution, City, Country⟩
+¹ Department of Pharmacology and Pharmacy, LKS Faculty of Medicine, The University of Hong Kong, L02-44, 2/F, Laboratory Block, 21 Sassoon Road, Pokfulam, Hong Kong SAR, China
 
 **Corresponding author**
 
-⟨Name⟩
-⟨Department, Institution⟩
-⟨Street address, City, Postcode, Country⟩
-Tel: ⟨+86 …⟩
-Email: ⟨…⟩
-ORCID: ⟨0000-0000-0000-0000⟩
+Xiutao Lu
+Department of Pharmacology and Pharmacy, LKS Faculty of Medicine
+The University of Hong Kong
+L02-44, 2/F, Laboratory Block
+21 Sassoon Road, Pokfulam
+Hong Kong SAR, China
+Tel: +86 199 6267 5586
+Email: u3009052@connect.hku.hk
+ORCID: https://orcid.org/0009-0001-0235-6057
 
-**Keywords:**cell type annotation; label transfer; rank correlation; single-cell atlas; annotation error; reporting standard
+**Keywords:**cell type annotation; label transfer; rank correlation; single-cell atlas; annotation error; reporting checklist

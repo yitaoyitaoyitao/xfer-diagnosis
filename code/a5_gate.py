@@ -262,7 +262,14 @@ def main():
     ap.add_argument("--max-donors", type=int, default=None)
     ap.add_argument("--backed", action="store_true",
                     help="逐供者从磁盘切片（30 GB 级 h5ad 必须用，否则内存放不下）")
+    ap.add_argument("--truth-regex", default=None,
+                    help="覆盖 PAT_FIB 的参考标签正则（默认用 PAT_FIB；供 v46 较窄参考敏感性）")
+    ap.add_argument("--shard", default=None,
+                    help="i/n：只处理供者唯一顺序的第 i 片（0 起，i::n），用于并行；输出仍写同一 CSV")
     args = ap.parse_args()
+    if args.truth_regex:
+        global PAT_FIB
+        PAT_FIB = args.truth_regex
 
     raw, out = Path(args.raw), Path(args.outdir)
     out.mkdir(parents=True, exist_ok=True)
@@ -294,6 +301,10 @@ def main():
         donors = list(a.obs[dn_col].astype(str).unique())
         if args.max_donors:
             donors = donors[: args.max_donors]
+        if args.shard:
+            si, sn = (int(x) for x in args.shard.split("/"))
+            assert 0 <= si < sn
+            donors = donors[si::sn]
 
         for di, dn in enumerate(donors, 1):
             mask = (a.obs[dn_col].astype(str) == dn).to_numpy()
@@ -453,6 +464,7 @@ def main():
         json.dump({
             "generated": time.strftime("%Y-%m-%dT%H:%M:%S"),
             "seed": SEED, "min_fib": MIN_FIB, "min_nonfib": MIN_NONFIB,
+            "truth_regex": PAT_FIB,
             "bulk_r": BULK_R, "marker_rules": MARKER_RULES,
             "blas_threads_rule_b": 1,
             "env_omp_num_threads": os.environ.get("OMP_NUM_THREADS", "<unset>"),
